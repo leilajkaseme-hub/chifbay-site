@@ -2170,8 +2170,22 @@
     "id": "20261107112710-4f05",
     "format": null,
     "source": "library"
+   },
+   "h24": {
+    "at": "2026-11-29T15:31:36.366Z",
+    "age_hours": 44,
+    "reach": 34,
+    "views": 103,
+    "likes": 4,
+    "comments": 1,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 5,
+    "follows": 0,
+    "profile_visits": 0,
+    "ig_reels_avg_watch_time": null
    }
   }
  },
- "updated_at": "2026-11-28T15:29:29.874Z"
+ "updated_at": "2026-11-29T15:31:36.366Z"
 }
