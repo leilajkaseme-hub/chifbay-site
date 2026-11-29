@@ -1,5 +1,48 @@
 [
   {
+    "slug": "first-time-on-a-small-boat-what-it-feels-like",
+    "title": "Primeira vez num barco pequeno: como é, onde sentar e o que levar",
+    "category": "Experience",
+    "date": "2026-11-29",
+    "description": "Vai andar num barco pequeno pela primeira vez? Enjoo, salpicos, ruído, onde se sentar e o que levar, num passeio no Funchal.",
+    "heroImage": "assets/journal/first-time-passenger-view-from-stern-wake-funchal-madeira.jpg",
+    "heroAlt": "View from the back of the boat over the white wake towards Funchal on a bright morning",
+    "readingMinutes": 5,
+    "keywords": [
+      "what does a small boat feel like",
+      "first time on a small boat",
+      "first boat trip nervous",
+      "small motor boat ride what to expect",
+      "best seat on a boat to avoid motion",
+      "boat trip madeira first time",
+      "is a speed boat bumpy"
+    ],
+    "set": "boat-60",
+    "lang": "pt"
+  },
+  {
+    "slug": "how-to-check-a-boat-tour-operator-in-madeira-is-licensed",
+    "title": "Empresa de passeios de barco na Madeira licenciada? Como confirmar em cinco minutos",
+    "category": "Guide",
+    "date": "2026-11-29",
+    "description": "Antes de pagar um passeio de barco no Funchal, confirme o RNAAT no Visit Madeira e faça quatro perguntas. Um guia de cinco minutos, sem complicações.",
+    "heroImage": "assets/journal/skipper-at-helm-leaving-funchal-harbour-madeira.jpg",
+    "heroAlt": "A skipper seen from behind at the helm, steering a boat out past the Funchal harbour wall",
+    "readingMinutes": 5,
+    "keywords": [
+      "how to check a boat tour operator in Madeira is licensed",
+      "RNAAT number Madeira",
+      "licensed boat tour Madeira",
+      "maritime tourism operator licence Portugal",
+      "Visit Madeira tourist animation directory",
+      "Livro de Reclamações boat tour",
+      "is my Madeira boat tour legal",
+      "boat tour red flags Funchal"
+    ],
+    "set": "boat-60",
+    "lang": "pt"
+  },
+  {
     "slug": "paddle-boarding-on-a-boat-trip-in-madeira",
     "title": "Stand up paddle sob as falésias da Fajã dos Padres: dá para fazer num passeio de barco na Madeira?",
     "category": "Experience",
