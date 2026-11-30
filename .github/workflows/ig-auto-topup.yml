@@ -55,9 +55,8 @@ jobs:
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
-      - name: Install Claude Code
-        run: npm install -g @anthropic-ai/claude-code
-
+      # No Claude in automatic jobs (Theo, 30 Nov 2026): without the `claude` command,
+      # lib/caption.mjs writes each caption from its plain template.
       - name: Install dependencies
         working-directory: ig-auto
         run: npm install --no-audit --no-fund
@@ -81,7 +80,6 @@ jobs:
         id: build
         working-directory: ig-auto
         env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           IG_MAX_PER_RUN: ${{ github.event.inputs.count || '6' }}
         run: |
           node bin/topup.mjs | tee /tmp/topup.log

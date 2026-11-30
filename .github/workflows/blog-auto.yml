@@ -8,7 +8,8 @@ name: Chifbay Journal — publish today's post (from the queue)
 #
 # It runs five times a day. The first run that finds no post dated today publishes one; the
 # others see "ALREADY" and stop. GitHub's cron drifts by hours, so one daily run was not enough.
-# Last resort, queue empty: write one post now with Claude, then publish it.
+# Queue empty: no post that day and the run fails, so the phone gets the alert. No Claude here
+# any more (Theo, 30 Nov 2026: no automatic job may spend Claude tokens).
 on:
   schedule:
     - cron: "10 5 * * *"
@@ -61,19 +62,11 @@ jobs:
           # Only the result line counts: any other line in $out broke the output file (3 Nov 2026, no post for 2 days).
           echo "state=$(echo "$out" | grep -oE '^(PUBLISHED|ALREADY|EMPTY)' | tail -n1)" >> "$GITHUB_OUTPUT"
 
-      # Last resort only: the queue is empty, so a post is written now.
-      - name: Queue empty, write one post now
+      - name: Queue empty
         if: steps.pub.outputs.state == 'EMPTY'
-        env:
-          # Claude API credits (pay per use), not the Claude subscription (Theo, 2 Nov 2026)
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          ANTHROPIC_MODEL: claude-opus-5-5
         run: |
-          npm install -g @anthropic-ai/claude-code
-          node scripts/journal/fill.mjs --today --max 1 --target 1
-          out=$(node scripts/journal/publish.mjs)
-          echo "$out"
-          echo "$out" | grep -q '^PUBLISHED' || { echo "::error::no post today: the queue is empty and none could be written"; exit 1; }
+          echo "::error::no post today: journal-queue/ is empty. Fill it again (journal-fill, now without Claude)."
+          exit 1
 
       - name: Check every article image really exists
         if: steps.pub.outputs.state != 'ALREADY'
