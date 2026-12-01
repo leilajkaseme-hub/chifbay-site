@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T05:20:39.519Z",
+ "generated_at": "2026-12-01T23:23:24.496Z",
  "items": [
   {
    "id": "r15-daytrip",
@@ -762,6 +762,36 @@
    "template": null,
    "priority": 0,
    "created": "2026-11-28T13:49:34.262Z"
+  },
+  {
+   "id": "20261201232322-8fa9",
+   "kind": "feed",
+   "media": "photo",
+   "caption": "Leaving Funchal marina, the town falling away behind.\n\nPrivate boat from Funchal, skipper included, five guests maximum.\n\nBook direct on chifbay.com",
+   "hashtags": [
+    "#funchalmadeira",
+    "#funchal",
+    "#boatrentalmadeira",
+    "#funchalboattrip",
+    "#funchalmarina",
+    "#harbourlife",
+    "#madeiratravel"
+   ],
+   "cover": "https://chifbay.com/ig/20261201232322-8fa9-1.jpg",
+   "video": null,
+   "slides": [
+    "https://chifbay.com/ig/20261201232322-8fa9-1.jpg",
+    "https://chifbay.com/ig/20261201232322-8fa9-2.jpg",
+    "https://chifbay.com/ig/20261201232322-8fa9-3.jpg",
+    "https://chifbay.com/ig/20261201232322-8fa9-4.jpg"
+   ],
+   "plan_index": null,
+   "set": null,
+   "alt": null,
+   "title": null,
+   "template": null,
+   "priority": 0,
+   "created": "2026-12-01T23:23:24.491Z"
   }
  ]
 }
