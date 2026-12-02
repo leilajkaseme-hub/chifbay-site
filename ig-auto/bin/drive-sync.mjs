@@ -259,8 +259,23 @@ async function download(token, file, dest) {
   if (buf.length !== raw.length) {
     console.log(`    stripped ${raw.length - buf.length} bytes of metadata`);
   }
-  fs.writeFileSync(dest, buf);
-  return buf.length;
+  const out = await shrink(buf, dest);
+  fs.writeFileSync(dest, out);
+  return out.length;
+}
+
+/** Drone JPGs are up to 27 MB, and the site is near the GitHub Pages 1 GB limit.
+ *  Anything over 3 MB is resized to 2560 px on the long side (Instagram shows
+ *  1080), which also drops its metadata. Smaller files stay byte for byte. */
+async function shrink(buf, dest) {
+  if (buf.length <= 3 * 1024 ** 2) return buf;
+  const sharp = (await import("sharp")).default;
+  const png = /\.png$/i.test(dest);
+  const img = sharp(buf).rotate()
+    .resize({ width: 2560, height: 2560, fit: "inside", withoutEnlargement: true });
+  const out = await (png ? img.png({ compressionLevel: 9 }) : img.jpeg({ quality: 88, mozjpeg: true })).toBuffer();
+  console.log(`    resized ${(buf.length / 1e6).toFixed(1)} MB -> ${(out.length / 1e6).toFixed(1)} MB`);
+  return out;
 }
 
 // ------------------------------------------------------------------- state
@@ -322,6 +337,15 @@ async function main() {
   }
   for (const f of deep) {
     if (IMAGE_MIME[f.mimeType]) want.push({ file: f, dir: "social-drive", root: DEST });
+  }
+  // .insp is a raw 360 photo (two round fisheye images): never a post. And the
+  // same photo copied into two folders is pulled once (same name, same size).
+  const seenPhotos = new Set();
+  for (let i = want.length - 1; i >= 0; i--) {
+    const f = want[i].file;
+    const k = `${f.name.toLowerCase()}|${f.size}`;
+    if (RAW_360.test(f.name) || seenPhotos.has(k)) want.splice(i, 1);
+    else seenPhotos.add(k);
   }
   // A video is cut into clips once, keyed on its Drive id, and never downloaded again.
   const videos = [...files, ...deep].filter(isVideo);
