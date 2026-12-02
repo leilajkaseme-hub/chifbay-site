@@ -54,6 +54,7 @@ import { fileURLToPath } from "node:url";
 import { stripMetadata } from "../lib/strip-metadata.mjs";
 
 import os from "node:os";
+import { spawnSync } from "node:child_process";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { cutClips, hasFfmpeg, loadReels, saveReels } from "../lib/reels.mjs";
@@ -61,8 +62,20 @@ import { cutClips, hasFfmpeg, loadReels, saveReels } from "../lib/reels.mjs";
 /** Videos become Reels. Raw 360 files (.lrv/.insv) are dual fisheye and need a
  *  person to frame them, so they are left alone; so is anything over 2.5 GB. */
 const VIDEO_RE = /^video\//;
-const RAW_360 = /\.(lrv|insv|insp)$/i;
-const MAX_VIDEO_BYTES = 2.5 * 1024 ** 3;
+// .lrv is the camera's low-res proxy and .insp a 360 photo: never cut.
+// .insv (Insta360 video) IS cut: each lens is first turned into a flat 9:16 view.
+const RAW_360 = /\.(lrv|insp)$/i;
+const INSV = /\.insv$/i;
+const isVideo = (f) => (VIDEO_RE.test(f.mimeType) || INSV.test(f.name)) && !RAW_360.test(f.name);
+// The runner has about 14 GB free: the download plus a flat copy must fit.
+const MAX_VIDEO_BYTES = 6 * 1024 ** 3;
+// One run cuts a few videos, not the whole backlog: about 2 clips a video, so
+// the site (near the 1 GB Pages limit) grows by tens of MB a day, not by GBs.
+const MAX_VIDEOS_PER_RUN = Number(process.env.DRIVE_MAX_VIDEOS || 10);
+const VIDEO_BUDGET_MS = Number(process.env.DRIVE_VIDEO_MINUTES || 40) * 60_000;
+// Bumped when the cutting rules change: videos that gave 0 clips under older
+// rules (short phone clips) get one more try.
+const CUT_RULES = 2;
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const IG_AUTO = path.resolve(HERE, "..");
@@ -293,15 +306,26 @@ async function main() {
       console.log(`  skipped (not a photo or a video): ${f.name} [${f.mimeType}]`);
     }
   }
-  // Videos: the root and every subfolder except the stories album. A video is
-  // cut into clips once, keyed on its Drive id, and never downloaded again.
-  const videos = files.filter((f) => VIDEO_RE.test(f.mimeType) && !RAW_360.test(f.name));
-  for (const sub of subfolders) {
-    if (storyFolder && sub.id === storyFolder.id) continue;
+  // Every subfolder at any depth, except the stories album. Until 2 Dec 2026
+  // only one level was read, so "VIDEOS CLIENTS/30-10" and the drone and 360
+  // folders (130 videos) were never seen. Photos found deeper are feed material.
+  const deep = [];
+  const stack = subfolders.filter((f) => !(storyFolder && f.id === storyFolder.id));
+  const seenFolders = new Set(stack.map((f) => f.id));
+  while (stack.length) {
+    const sub = stack.shift();
     for (const f of await listFolder(token, sub.id)) {
-      if (VIDEO_RE.test(f.mimeType) && !RAW_360.test(f.name)) videos.push(f);
+      if (f.mimeType === FOLDER_MIME) {
+        if (!seenFolders.has(f.id)) { seenFolders.add(f.id); stack.push(f); }
+      } else deep.push(f);
     }
   }
+  for (const f of deep) {
+    if (IMAGE_MIME[f.mimeType]) want.push({ file: f, dir: "social-drive", root: DEST });
+  }
+  // A video is cut into clips once, keyed on its Drive id, and never downloaded again.
+  const videos = [...files, ...deep].filter(isVideo);
+  console.log(`drive: ${seenFolders.size} subfolder(s) read, ${videos.length} video(s) in scope`);
 
   if (storyFolder) {
     const inStory = await listFolder(token, storyFolder.id);
@@ -371,41 +395,90 @@ async function syncVideos(token, videos, state) {
   state.videos ??= {};
   const reels = loadReels();
   const known = new Set(reels.clips.map((c) => c.source));
-  const todo = videos.filter((v) => !state.videos[v.id] && !known.has(v.name));
+  const todo = videos.filter((v) => {
+    const s = state.videos[v.id];
+    if (!s) return !known.has(v.name);
+    if (s.skipped === "too big") return Number(v.size || 0) <= MAX_VIDEO_BYTES;
+    return s.clips === 0 && (s.rules ?? 1) < CUT_RULES;
+  });
+  // Newest first, so a trip dropped yesterday is not stuck behind the backlog.
+  todo.sort((a, b) => (Date.parse(b.createdTime) || 0) - (Date.parse(a.createdTime) || 0));
+  console.log(`  ${todo.length} video(s) to cut, up to ${MAX_VIDEOS_PER_RUN} this run`);
   if (!todo.length) return 0;
   if (!hasFfmpeg()) {
     console.log(`  ${todo.length} new video(s), but ffmpeg is not installed here — skipped`);
     return 0;
   }
-  let made = 0;
+  let made = 0, tried = 0;
+  const t0 = Date.now();
   for (const v of todo) {
+    if (tried >= MAX_VIDEOS_PER_RUN || Date.now() - t0 > VIDEO_BUDGET_MS) {
+      console.log(`  stopping here, the rest is cut in the next runs`);
+      break;
+    }
     if (Number(v.size || 0) > MAX_VIDEO_BYTES) {
-      console.log(`  skipped video over 2.5 GB: ${v.name}`);
+      console.log(`  skipped video over ${MAX_VIDEO_BYTES / 1024 ** 3} GB: ${v.name}`);
       state.videos[v.id] = { name: v.name, skipped: "too big" };
       saveState(state);
       continue;
     }
     const tmp = path.join(os.tmpdir(), `drive-${v.id}${path.extname(v.name) || ".mp4"}`);
+    const flats = [];
+    tried++;
     try {
       const res = await fetch(
         `https://www.googleapis.com/drive/v3/files/${v.id}?alt=media&supportsAllDrives=true`,
         { headers: { authorization: `Bearer ${token}` } });
       if (!res.ok || !res.body) throw new Error(`download ${res.status}`);
       await pipeline(Readable.fromWeb(res.body), fs.createWriteStream(tmp));   // streamed: videos can be GBs
-      const cut = await cutClips(tmp, v.id.slice(0, 8));
+      const key = v.id.slice(0, 8);
+      let cut = [];
+      if (INSV.test(v.name)) {
+        // One flat view per lens: on the boat's bow mount one lens shows the
+        // sea ahead, the other the deck and the guests.
+        for (const [i, flat] of flatten360(tmp).entries()) {
+          flats.push(flat);
+          for (const c of await cutClips(flat, `${key}${"ab"[i]}`)) cut.push({ ...c, from360: true });
+        }
+      } else {
+        cut = await cutClips(tmp, key);
+      }
       for (const c of cut) reels.clips.push({ ...c, source: v.name, driveId: v.id, added: new Date().toISOString() });
       saveReels(reels);
-      state.videos[v.id] = { name: v.name, clips: cut.length, at: new Date().toISOString() };
+      state.videos[v.id] = { name: v.name, clips: cut.length, rules: CUT_RULES, at: new Date().toISOString() };
       saveState(state);
       made += cut.length;
       console.log(`  video ${v.name}: ${cut.length} clip(s)`);
     } catch (err) {
       console.log(`  FAILED video ${v.name}: ${err.message}`);
     } finally {
-      if (fs.existsSync(tmp)) fs.rmSync(tmp);
+      for (const f of [tmp, ...flats]) if (fs.existsSync(f)) fs.rmSync(f);
     }
   }
   return made;
+}
+
+/**
+ * An Insta360 .insv holds one fisheye stream per lens. Each becomes a flat,
+ * level 1080x1920 video (ffmpeg v360, 193 degree lens), first 10 minutes only.
+ * Checked by eye on VID_20260928_183616_00_033: clean deck, guests, canopy.
+ */
+function flatten360(file) {
+  const r = spawnSync("ffprobe", ["-v", "error", "-select_streams", "v",
+    "-show_entries", "stream=index", "-of", "csv=p=0", file], { encoding: "utf8" });
+  const lenses = Math.min(2, (r.stdout || "").trim().split("\n").filter(Boolean).length);
+  if (!lenses) throw new Error("no video stream in the .insv");
+  const out = [];
+  for (let i = 0; i < lenses; i++) {
+    const flat = `${file}.lens${i}.mp4`;
+    const res = spawnSync("ffmpeg", ["-nostdin", "-v", "error", "-y", "-i", file, "-t", "600",
+      "-map", `0:v:${i}`, "-an", "-vf",
+      "v360=fisheye:flat:ih_fov=193:iv_fov=193:h_fov=75:v_fov=110:w=1080:h=1920,format=yuv420p",
+      "-c:v", "libx264", "-crf", "16", "-preset", "veryfast", flat], { encoding: "utf8" });
+    if (res.status !== 0) throw new Error(`360 flatten lens ${i}: ${(res.stderr || "").slice(0, 200)}`);
+    out.push(flat);
+  }
+  return out;
 }
 
 /** Delete the repo copies of photos that have left the Drive folder. */

@@ -20,7 +20,14 @@ const CLIP = 8;          // seconds per clip
 const MIN_CLIP = 6;      // a shorter clean stretch is still worth keeping
 const EDGE_IN = 4;       // title cards live in the first seconds
 const EDGE_OUT = 6;      // and thank-you cards in the last ones
-const MAX_PER_VIDEO = 4;
+// 2, not 4: Theo, 2 Dec 2026, "the content is the same ALL THE TIME". More
+// videos with fewer clips each beats a few videos cut four ways.
+const MAX_PER_VIDEO = 2;
+// Phone clips of 5 to 20 seconds have no title or thank-you cards, and the old
+// 4 s + 6 s edges left nothing of them: 37 of 66 Drive videos gave 0 clips.
+const SHORT_VIDEO = 20;
+const SHORT_MIN_CLIP = 4;
+const SHORT_EDGE = 0.3;
 
 export function loadReels() {
   try { return JSON.parse(readFileSync(REELS_FILE, "utf8")); } catch { return { clips: [] }; }
@@ -69,7 +76,10 @@ function sampleScore(s) {
 
 /** The best non-overlapping single-shot windows, best first. Pure. */
 export function pickWindows({ samples, cuts: sceneCuts }, dur, { clip = CLIP, max = MAX_PER_VIDEO } = {}) {
-  const lo = Math.min(EDGE_IN, dur * 0.1), hi = dur - Math.min(EDGE_OUT, dur * 0.1);
+  const short = dur < SHORT_VIDEO;
+  const minClip = short ? SHORT_MIN_CLIP : MIN_CLIP;
+  const lo = short ? SHORT_EDGE : Math.min(EDGE_IN, dur * 0.1);
+  const hi = dur - (short ? SHORT_EDGE : Math.min(EDGE_OUT, dur * 0.1));
   // Edited videos cross-fade between shots, which the scene filter misses. A
   // sharp jump in light or colour between two half-seconds is a cut too.
   const cuts = [...sceneCuts];
@@ -85,11 +95,11 @@ export function pickWindows({ samples, cuts: sceneCuts }, dur, { clip = CLIP, ma
   const median = sats[Math.floor(sats.length / 2)] ?? 0;
   const glitch = (x) => (x.SATAVG ?? 0) > median * 1.8 + 2;
   const cands = [];
-  for (let start = lo; start + MIN_CLIP <= hi; start += 0.5) {
+  for (let start = lo; start + minClip <= hi; start += 0.5) {
     // Longest length up to `clip` that holds no cut.
     const nextCut = cuts.find((c) => c > start + 0.3);
     const len = Math.min(clip, hi - start, nextCut != null ? nextCut - start - 0.2 : clip);
-    if (len < MIN_CLIP) continue;
+    if (len < minClip) continue;
     const inWin = samples.filter((s) => s.t >= start && s.t < start + len);
     if (inWin.length < len) continue;
     if (inWin.some(glitch)) continue;
@@ -139,7 +149,7 @@ async function focusX(file, win, scaledW, scaledH, ow) {
  */
 export async function cutClips(file, key, { dryRun = false } = {}) {
   const { w, h, dur } = probe(file);
-  if (!w || !h || dur < MIN_CLIP + 2) return [];
+  if (!w || !h || dur < SHORT_MIN_CLIP + 2 * SHORT_EDGE) return [];
   const wins = pickWindows(measure(file), dur);
   const portrait = h > w;
   const [ow, oh] = portrait ? [1080, 1920] : [1080, 1350];
@@ -156,7 +166,7 @@ export async function cutClips(file, key, { dryRun = false } = {}) {
     if (!dryRun) {
       execFileSync("ffmpeg", ["-nostdin", "-v", "error", "-y", "-ss", String(win.start), "-i", file,
         "-t", String(win.len), "-vf", vf, "-an", "-c:v", "libx264", "-profile:v", "high",
-        "-crf", "22", "-preset", "slow", "-maxrate", "8M", "-bufsize", "16M",
+        "-crf", "23", "-preset", "slow", "-maxrate", "5M", "-bufsize", "10M",   // 5M: the site is near the 1 GB Pages limit
         "-movflags", "+faststart", mp4]);
       execFileSync("ffmpeg", ["-nostdin", "-v", "error", "-y", "-ss", String(win.start + win.len / 2),
         "-i", file, "-frames:v", "1", "-vf", vf.replace(",fps=30,format=yuv420p", ""), "-q:v", "3", jpg]);
