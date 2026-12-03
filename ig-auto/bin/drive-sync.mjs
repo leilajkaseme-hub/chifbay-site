@@ -123,8 +123,10 @@ const IMAGE_MIME = {
   "image/jpeg": ".jpg",
   "image/png": ".png",
   "image/webp": ".webp",
-  "image/heic": ".heic",
+  "image/heic": ".jpg",   // iPhone photos: converted to JPG on pull (heicToJpg)
+  "image/heif": ".jpg",
 };
+const HEIF = /^image\/hei[cf]$/;
 
 function need(name) {
   const v = process.env[name];
@@ -174,6 +176,17 @@ async function accessToken() {
   return json.access_token;
 }
 
+/** The access token for every Drive call. A token lives 1 hour and a long
+ *  video run lasts several, so a new one is taken after 45 minutes
+ *  (a 5 hour run on 3 Dec 2026 got 401 on every video after the first hour). */
+let cached = { value: "", at: 0 };
+async function bearer() {
+  if (!cached.value || Date.now() - cached.at > 45 * 60_000) {
+    cached = { value: await accessToken(), at: Date.now() };
+  }
+  return `Bearer ${cached.value}`;
+}
+
 // ------------------------------------------------------------------- drive
 /** Prove the folder is actually reachable BEFORE listing it.
  *
@@ -185,11 +198,11 @@ async function accessToken() {
  *  quiet, so the ambiguity is removed here rather than remembered.
  *
  *  files.get on the same id DOES 404 when there is no access. */
-async function checkFolder(token, folderId) {
+async function checkFolder(folderId) {
   const res = await fetch(
     `https://www.googleapis.com/drive/v3/files/${folderId}` +
     `?fields=id,name,mimeType&supportsAllDrives=true`,
-    { headers: { authorization: `Bearer ${token}` } });
+    { headers: { authorization: await bearer() } });
 
   if (res.status === 404 || res.status === 403) {
     throw new Error(
@@ -210,7 +223,7 @@ async function checkFolder(token, folderId) {
   return folder;
 }
 
-async function listFolder(token, folderId) {
+async function listFolder(folderId) {
   const files = [];
   let pageToken = "";
   do {
@@ -225,7 +238,7 @@ async function listFolder(token, folderId) {
     if (pageToken) params.set("pageToken", pageToken);
 
     const res = await fetch(`https://www.googleapis.com/drive/v3/files?${params}`,
-      { headers: { authorization: `Bearer ${token}` } });
+      { headers: { authorization: await bearer() } });
     if (!res.ok) {
       throw new Error(`drive list ${res.status}: ${(await res.text()).slice(0, 300)}`);
     }
@@ -236,15 +249,16 @@ async function listFolder(token, folderId) {
   return files;
 }
 
-async function download(token, file, dest) {
+async function download(file, dest) {
   const res = await fetch(
     `https://www.googleapis.com/drive/v3/files/${file.id}?alt=media&supportsAllDrives=true`,
-    { headers: { authorization: `Bearer ${token}` } });
+    { headers: { authorization: await bearer() } });
   if (!res.ok) {
     throw new Error(`download ${file.name} ${res.status}`);
   }
-  const raw = Buffer.from(await res.arrayBuffer());
+  let raw = Buffer.from(await res.arrayBuffer());
   if (!raw.length) throw new Error(`${file.name} downloaded as 0 bytes`);
+  if (HEIF.test(file.mimeType)) raw = heicToJpg(raw, file.name);
 
   // Strip metadata on the way in, so nothing personal ever lands in the repo.
   // This repo is public. One photo already arrived carrying GPS coordinates, a
@@ -262,6 +276,25 @@ async function download(token, file, dest) {
   const out = await shrink(buf, dest);
   fs.writeFileSync(dest, out);
   return out.length;
+}
+
+/** Instagram, the site and sharp's Linux build cannot read HEIC. heif-dec
+ *  (or heif-convert, Ubuntu package libheif-examples) does; sips on a Mac. */
+function heicToJpg(buf, name) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "heic-"));
+  const src = path.join(dir, "in.heic"), out = path.join(dir, "out.jpg");
+  try {
+    fs.writeFileSync(src, buf);
+    const tries = [["heif-dec", ["-q", "92", src, out]], ["heif-convert", ["-q", "92", src, out]],
+      ["sips", ["-s", "format", "jpeg", src, "--out", out]]];
+    for (const [cmd, args] of tries) {
+      const r = spawnSync(cmd, args, { encoding: "utf8" });
+      if (r.status === 0 && fs.existsSync(out)) return fs.readFileSync(out);
+    }
+    throw new Error(`${name}: no HEIC converter worked (install libheif-examples)`);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 /** Drone JPGs are up to 27 MB, and the site is near the GitHub Pages 1 GB limit.
@@ -302,9 +335,8 @@ async function main() {
   const state = loadState();
   fs.mkdirSync(DEST, { recursive: true });
 
-  const token = await accessToken();
-  const folder = await checkFolder(token, folderId);
-  const files = await listFolder(token, folderId);
+  const folder = await checkFolder(folderId);
+  const files = await listFolder(folderId);
 
   const FOLDER_MIME = "application/vnd.google-apps.folder";
   const subfolders = files.filter((f) => f.mimeType === FOLDER_MIME);
@@ -329,7 +361,7 @@ async function main() {
   const seenFolders = new Set(stack.map((f) => f.id));
   while (stack.length) {
     const sub = stack.shift();
-    for (const f of await listFolder(token, sub.id)) {
+    for (const f of await listFolder(sub.id)) {
       if (f.mimeType === FOLDER_MIME) {
         if (!seenFolders.has(f.id)) { seenFolders.add(f.id); stack.push(f); }
       } else deep.push(f);
@@ -352,7 +384,7 @@ async function main() {
   console.log(`drive: ${seenFolders.size} subfolder(s) read, ${videos.length} video(s) in scope`);
 
   if (storyFolder) {
-    const inStory = await listFolder(token, storyFolder.id);
+    const inStory = await listFolder(storyFolder.id);
     for (const f of inStory) {
       if (IMAGE_MIME[f.mimeType]) want.push({ file: f, dir: "story-9x16", root: STORY_DEST });
     }
@@ -384,7 +416,7 @@ async function main() {
     const name = safeName(file, IMAGE_MIME[file.mimeType]);
     const dest = path.join(root, name);
     try {
-      const bytes = await download(token, file, dest);
+      const bytes = await download(file, dest);
       state.pulled[file.id] = {
         name, dir, driveName: file.name, bytes,
         createdTime: file.createdTime,
@@ -401,7 +433,7 @@ async function main() {
   }
 
   const removed = prune(state, gone);
-  const clips = await syncVideos(token, videos, state);
+  const clips = await syncVideos(videos, state);
 
   console.log(`pulled ${pulled} new photo(s), removed ${removed}, cut ${clips} new clip(s)`);
   if (pulled) {
@@ -415,7 +447,7 @@ async function main() {
  * the clips do (8 seconds, silent, a few MB each). A crash mid-way is safe:
  * state.videos is written after each video, so the next run resumes.
  */
-async function syncVideos(token, videos, state) {
+async function syncVideos(videos, state) {
   state.videos ??= {};
   const reels = loadReels();
   const known = new Set(reels.clips.map((c) => c.source));
@@ -453,7 +485,7 @@ async function syncVideos(token, videos, state) {
     try {
       const res = await fetch(
         `https://www.googleapis.com/drive/v3/files/${v.id}?alt=media&supportsAllDrives=true`,
-        { headers: { authorization: `Bearer ${token}` } });
+        { headers: { authorization: await bearer() } });
       if (!res.ok || !res.body) throw new Error(`download ${res.status}`);
       await pipeline(Readable.fromWeb(res.body), fs.createWriteStream(tmp));   // streamed: videos can be GBs
       const key = v.id.slice(0, 8);
