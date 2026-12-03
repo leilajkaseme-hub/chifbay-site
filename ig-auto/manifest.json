@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T04:31:27.105Z",
+ "generated_at": "2026-12-03T15:45:02.940Z",
  "items": [
   {
    "id": "r15-daytrip",
@@ -792,23 +792,6 @@
    "template": null,
    "priority": 0,
    "created": "2026-12-01T23:23:24.491Z"
-  },
-  {
-   "id": "20261203043127-d345",
-   "kind": "story",
-   "media": "video",
-   "caption": "",
-   "hashtags": [],
-   "cover": "https://chifbay.com/ig/reel-1XHT-gIk-1.jpg",
-   "video": "https://chifbay.com/ig/reel-1XHT-gIk-1.mp4",
-   "slides": [],
-   "plan_index": null,
-   "set": null,
-   "alt": null,
-   "title": null,
-   "template": null,
-   "priority": 0,
-   "created": "2026-12-03T04:31:27.075Z"
   },
   {
    "id": "20261203043127-5732",
