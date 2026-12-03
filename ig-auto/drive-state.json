@@ -2039,27 +2039,32 @@
     "13pCqgsv6AabTzaKWpPdrEk83MkMAd4AO": {
       "name": "IMG_2823.MOV",
       "clips": 0,
-      "at": "2026-10-03T09:59:56.054Z"
+      "rules": 2,
+      "at": "2026-12-03T13:18:41.065Z"
     },
     "12MAAWHPqw8QfZ0aQhAq3UcVt6i6F_gaK": {
       "name": "IMG_2815.MOV",
       "clips": 0,
-      "at": "2026-10-03T09:59:57.417Z"
+      "rules": 2,
+      "at": "2026-12-03T13:18:39.785Z"
     },
     "11Af8if4qPanHW-9ot9nrqS2wC-XS-5rI": {
       "name": "IMG_2814.MOV",
-      "clips": 0,
-      "at": "2026-10-03T09:59:59.867Z"
+      "clips": 1,
+      "rules": 2,
+      "at": "2026-12-03T13:18:38.421Z"
     },
     "1cktL665jgyfyL6uu6nwU25vjF-KFGJe0": {
       "name": "IMG_2828.MOV",
-      "clips": 0,
-      "at": "2026-10-03T10:00:01.449Z"
+      "clips": 1,
+      "rules": 2,
+      "at": "2026-12-03T13:18:26.790Z"
     },
     "1-3b1HLwN5lQm9UhVbVuLaIC4lzemQobX": {
       "name": "IMG_2832.MOV",
       "clips": 0,
-      "at": "2026-10-03T10:00:03.192Z"
+      "rules": 2,
+      "at": "2026-12-03T13:18:16.640Z"
     },
     "1m2ecW6c96QmAhCiWxcJL9LoUNDkUvZkr": {
       "name": "DJI_20260616164537_0027_D.MP4",
@@ -2267,12 +2272,14 @@
     "1kO2gv1VYAAnzOaOPLAJTStoMfFRiCfDi": {
       "name": "814009287.314303_48561792316499.mp4",
       "clips": 0,
-      "at": "2026-10-19T10:11:00.724Z"
+      "rules": 2,
+      "at": "2026-12-03T13:17:59.287Z"
     },
     "1qukQq0ZbUBBnC-PcZzn_9rpUwZXUnta_": {
       "name": "VIDEO-2026-10-18-13-18-44.mp4",
       "clips": 0,
-      "at": "2026-10-19T10:11:04.697Z"
+      "rules": 2,
+      "at": "2026-12-03T13:17:09.732Z"
     },
     "1lB2qw-3hAL6a9w4JPZS6as1LEwCN97_d": {
       "name": "IMG_5381.MOV",
@@ -2282,12 +2289,14 @@
     "1FBfKFuvOECXtJASBUBa1ELFq0MEFbMTN": {
       "name": "IMG_2903.MOV",
       "clips": 0,
-      "at": "2026-10-21T09:31:30.747Z"
+      "rules": 2,
+      "at": "2026-12-03T13:18:13.181Z"
     },
     "1HFU0NQgmwyO2jYKPCjT-bUYd01xDpJb_": {
       "name": "IMG_2833.MOV",
-      "clips": 0,
-      "at": "2026-10-21T09:31:32.201Z"
+      "clips": 1,
+      "rules": 2,
+      "at": "2026-12-03T13:18:12.099Z"
     },
     "1EBbp31HpqwSfLvconIyIK9TbhH8ntjDb": {
       "name": "IMG_2824.MOV",
@@ -2522,6 +2531,186 @@
       "clips": 4,
       "rules": 2,
       "at": "2026-12-03T12:02:04.501Z"
+    },
+    "14831662VuYMS_FnwfogBlj_xyjpdFI2f": {
+      "name": "VID_20261030_181053_00_203.insv",
+      "clips": 4,
+      "rules": 2,
+      "at": "2026-12-03T12:15:59.240Z"
+    },
+    "1-R3vjZVU-TsdkP_DwLHKKYSF7TOGwIOs": {
+      "name": "VID_20261030_175316_00_195.insv",
+      "clips": 3,
+      "rules": 2,
+      "at": "2026-12-03T12:19:20.083Z"
+    },
+    "19b9YnlkmdfaPzsEdF92flTKV15cgd6fo": {
+      "name": "VID_20261030_180031_00_198.insv",
+      "clips": 3,
+      "rules": 2,
+      "at": "2026-12-03T12:21:56.534Z"
+    },
+    "1AAhcr58w4V735cFv6h9Nij2tMZ8ZbJ42": {
+      "name": "VID_20261030_180117_00_199.insv",
+      "clips": 2,
+      "rules": 2,
+      "at": "2026-12-03T12:23:07.884Z"
+    },
+    "1eoXjTCcfsmKHUCn_xL4LFExH746DJJro": {
+      "name": "VID_20261030_175003_00_192.insv",
+      "clips": 2,
+      "rules": 2,
+      "at": "2026-12-03T12:24:15.829Z"
+    },
+    "1b-ifGd2kInDvi-f-qHpcOoO1mzfMNU1M": {
+      "name": "VID_20261030_175557_00_197.insv",
+      "clips": 0,
+      "rules": 2,
+      "at": "2026-12-03T12:24:27.624Z"
+    },
+    "1Q2a7p5S8KfAnrHsxTq3CUh6BBuyyru3A": {
+      "name": "VID_20261030_175516_00_196.insv",
+      "clips": 2,
+      "rules": 2,
+      "at": "2026-12-03T12:25:28.848Z"
+    },
+    "1KcI5oxWZGNUNUnn0iANUQWkR4dwjigKH": {
+      "name": "VID_20261030_180533_00_201.insv",
+      "clips": 4,
+      "rules": 2,
+      "at": "2026-12-03T12:35:14.460Z"
+    },
+    "1wfH4FkcYYOQmJdQ5KqKuoqveX4aqz1IG": {
+      "name": "VID_20261030_175155_00_193.insv",
+      "clips": 0,
+      "rules": 2,
+      "at": "2026-12-03T12:35:37.209Z"
+    },
+    "17y0wxNfAkNYgYWupNz59iPZS2IoprPg0": {
+      "name": "VID_20261030_180348_00_200.insv",
+      "clips": 2,
+      "rules": 2,
+      "at": "2026-12-03T12:37:14.007Z"
+    },
+    "1pZMmsKLhXpEIyrTaFDKhz9EI5PITuI7H": {
+      "name": "VID_20261030_174209_00_189.insv",
+      "clips": 4,
+      "rules": 2,
+      "at": "2026-12-03T12:43:40.974Z"
+    },
+    "1uTypLOZh08DHA6tYSlkJuTeAbypMdoOg": {
+      "name": "VID_20261030_171444_00_185.insv",
+      "clips": 2,
+      "rules": 2,
+      "at": "2026-12-03T12:44:50.289Z"
+    },
+    "1TNzyBmksXCXN0S7DWsT1rSg28TStgfyy": {
+      "name": "VID_20261030_174652_00_190.insv",
+      "clips": 2,
+      "rules": 2,
+      "at": "2026-12-03T12:46:09.042Z"
+    },
+    "1z8lKPOGP5EbMxEB7R8Grc6xyXMyh7Hkd": {
+      "name": "VID_20261030_171847_00_187.insv",
+      "clips": 4,
+      "rules": 2,
+      "at": "2026-12-03T12:54:05.955Z"
+    },
+    "1dk3w47Hs2s5P5_2J_aj_J75_Lt0H4Eni": {
+      "name": "VID_20261030_171703_00_186.insv",
+      "clips": 3,
+      "rules": 2,
+      "at": "2026-12-03T12:56:16.626Z"
+    },
+    "1GBNeKpWKA34tK1-EYLYQ5PgPyWiF2Cs_": {
+      "name": "VID_20261030_171320_00_184.insv",
+      "clips": 3,
+      "rules": 2,
+      "at": "2026-12-03T12:58:46.506Z"
+    },
+    "1uTEpIOhMZ1vf495cWrF4ZGD5J1j-mKQr": {
+      "name": "VID_20261030_164728_00_182.insv",
+      "clips": 4,
+      "rules": 2,
+      "at": "2026-12-03T13:03:57.550Z"
+    },
+    "1D3BtTMq5T8qCoEKj7NM_oph67eTXqivK": {
+      "name": "VID_20261030_164618_00_181.insv",
+      "clips": 4,
+      "rules": 2,
+      "at": "2026-12-03T13:07:09.748Z"
+    },
+    "1KOFRNqx_SmNBFYui0cW7dXQq5m4MpwFg": {
+      "name": "VID_20261030_162922_00_177.insv",
+      "clips": 4,
+      "rules": 2,
+      "at": "2026-12-03T13:10:28.794Z"
+    },
+    "1gjW9azR3dUeqs33rTND6nI4qIttt0E4z": {
+      "name": "815006340.003512_45271793313544.mp4",
+      "clips": 1,
+      "rules": 2,
+      "at": "2026-12-03T13:11:33.924Z"
+    },
+    "1xVfsXKRBNSPCeHUl0E8bQjBG55n-IY6H": {
+      "name": "815005399.666812_26651793312607.mp4",
+      "clips": 1,
+      "rules": 2,
+      "at": "2026-12-03T13:11:58.826Z"
+    },
+    "1L5eixZOJjvjw6w2ZZdWFQkvdkXuG73qI": {
+      "name": "Chifbay-2026-10-29-Harry-Styles-As-It-Was-Sunny-4K.mp4",
+      "clips": 0,
+      "rules": 2,
+      "at": "2026-12-03T13:12:35.792Z"
+    },
+    "1sTYuau9qRFa_3V39nPwIsOiPgsVy9RFs": {
+      "name": "Chifbay-2026-10-29-Weezer-Island-in-the-Sun-4K.mp4",
+      "clips": 0,
+      "rules": 2,
+      "at": "2026-12-03T13:13:13.075Z"
+    },
+    "1N8gUUT07-3T0pTZOQhMctiW4RK7loKpj": {
+      "name": "Chifbay-2026-10-29-Avicii-The-Nights-4K.mp4",
+      "clips": 0,
+      "rules": 2,
+      "at": "2026-12-03T13:13:51.076Z"
+    },
+    "1qxQtS8Ch4RDJ719mJpHCeuG3cCwIoIA_": {
+      "name": "Chifbay-Madeira-4K.mp4",
+      "clips": 1,
+      "rules": 2,
+      "at": "2026-12-03T13:14:40.399Z"
+    },
+    "1MlQDRkI_47-4ZtLzkJHD_LxPqWavvF5o": {
+      "name": "814875270.926515_186691793182478.mp4",
+      "clips": 1,
+      "rules": 2,
+      "at": "2026-12-03T13:15:57.828Z"
+    },
+    "1YlTXLZ5Z_jlv10zDmMWLdwBXlTM0lnti": {
+      "name": "814881432.945137_234861793188646.mp4",
+      "clips": 0,
+      "rules": 2,
+      "at": "2026-12-03T13:16:17.981Z"
+    },
+    "1uuxdKOd9WakXvan7ZsUKoBsiNGGUeyhR": {
+      "name": "814827276.655097_16181793134483.mp4",
+      "clips": 0,
+      "rules": 2,
+      "at": "2026-12-03T13:16:37.370Z"
+    },
+    "18kKVbcgukqC8m2FzwzwQkblQjsL1mToA": {
+      "name": "814828505.786245_31871793135710.mp4",
+      "clips": 0,
+      "rules": 2,
+      "at": "2026-12-03T13:16:47.158Z"
+    },
+    "16lVJRHTekg_GiqnS8gD90dLov2mNr_OS": {
+      "name": "814880193.434012_210541793187397.mp4",
+      "clips": 1,
+      "rules": 2,
+      "at": "2026-12-03T13:17:06.298Z"
     }
   }
 }
