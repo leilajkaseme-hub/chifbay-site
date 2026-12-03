@@ -1023,7 +1023,10 @@
       "bytes": 3450641,
       "source": "DJI_20261030173351_0012_D.MP4",
       "driveId": "1kiakKCBc57xL2NvFfv3gwlc2HF4s9--e",
-      "added": "2026-12-02T23:49:00.177Z"
+      "added": "2026-12-02T23:49:00.177Z",
+      "used": {
+        "story": 1796272287102
+      }
     },
     {
       "clip": "ig/reel-1yQ3P8El-1.mp4",
@@ -1035,7 +1038,10 @@
       "bytes": 5470990,
       "source": "DJI_20261030173226_0011_D.MP4",
       "driveId": "1yQ3P8ElSPTDRk35-knN_VXUqC7ZXyO9v",
-      "added": "2026-12-02T23:56:16.966Z"
+      "added": "2026-12-02T23:56:16.966Z",
+      "used": {
+        "story": 1796272287097
+      }
     },
     {
       "clip": "ig/reel-1yQ3P8El-2.mp4",
@@ -1059,7 +1065,10 @@
       "bytes": 4424230,
       "source": "DJI_20261030170253_0006_D.MP4",
       "driveId": "13IYBFIAeIu412HgkykXjEiAERrh0-OGx",
-      "added": "2026-12-03T00:01:23.880Z"
+      "added": "2026-12-03T00:01:23.880Z",
+      "used": {
+        "story": 1796272287093
+      }
     },
     {
       "clip": "ig/reel-13IYBFIA-2.mp4",
@@ -1083,7 +1092,10 @@
       "bytes": 5225864,
       "source": "DJI_20261030173040_0008_D.MP4",
       "driveId": "15MzpBpXhR1CBIk1ik99nmVx1dExQf8rF",
-      "added": "2026-12-03T00:06:57.168Z"
+      "added": "2026-12-03T00:06:57.168Z",
+      "used": {
+        "story": 1796272287086
+      }
     },
     {
       "clip": "ig/reel-15MzpBpX-2.mp4",
@@ -1107,7 +1119,10 @@
       "bytes": 5455243,
       "source": "DJI_20261030173155_0010_D.MP4",
       "driveId": "1XWqgmKB1zDiIOz0Ae7NT2Xp_p-tbOSqO",
-      "added": "2026-12-03T00:10:09.794Z"
+      "added": "2026-12-03T00:10:09.794Z",
+      "used": {
+        "story": 1796272287081
+      }
     },
     {
       "clip": "ig/reel-1XWqgmKB-2.mp4",
@@ -1131,7 +1146,10 @@
       "bytes": 5489479,
       "source": "DJI_20261030170206_0005_D.MP4",
       "driveId": "1XHT-gIkZ57Y6-F8pBhqT-FGj5CpZ1hxc",
-      "added": "2026-12-03T00:14:45.028Z"
+      "added": "2026-12-03T00:14:45.028Z",
+      "used": {
+        "story": 1796272287075
+      }
     },
     {
       "clip": "ig/reel-1XHT-gIk-2.mp4",
