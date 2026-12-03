@@ -2222,8 +2222,22 @@
     "id": "20261111122047-7799",
     "format": null,
     "source": "library"
+   },
+   "h24": {
+    "at": "2026-12-03T07:13:23.355Z",
+    "age_hours": 50,
+    "reach": 16,
+    "views": 61,
+    "likes": 3,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 3,
+    "follows": 0,
+    "profile_visits": 1,
+    "ig_reels_avg_watch_time": null
    }
   }
  },
- "updated_at": "2026-12-02T02:20:34.878Z"
+ "updated_at": "2026-12-03T07:13:23.355Z"
 }
