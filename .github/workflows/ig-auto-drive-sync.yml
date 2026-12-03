@@ -11,7 +11,16 @@ name: ig-auto — pull new photos from the Drive publish folder
 on:
   schedule:
     - cron: "30 4 * * *"   # 04:30 UTC, before top-up at 05:00
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      videos:
+        description: "How many videos to cut this run (default 10)"
+        required: false
+        default: "10"
+      minutes:
+        description: "Time budget for cutting, in minutes (default 40)"
+        required: false
+        default: "40"
 
 permissions:
   contents: write
@@ -75,6 +84,8 @@ jobs:
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           DRIVE_PUBLISH_FOLDER_ID: ${{ secrets.DRIVE_PUBLISH_FOLDER_ID }}
+          DRIVE_MAX_VIDEOS: ${{ inputs.videos || '10' }}
+          DRIVE_VIDEO_MINUTES: ${{ inputs.minutes || '40' }}
         run: node bin/drive-sync.mjs
 
       # Proves the queue builder will accept what we just wrote. Better to fail

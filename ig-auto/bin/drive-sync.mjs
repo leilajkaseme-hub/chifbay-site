@@ -216,7 +216,7 @@ async function listFolder(token, folderId) {
   do {
     const params = new URLSearchParams({
       q: `'${folderId}' in parents and trashed = false`,
-      fields: "nextPageToken, files(id, name, mimeType, size, createdTime)",
+      fields: "nextPageToken, files(id, name, mimeType, size, createdTime, modifiedTime)",
       pageSize: "200",
       orderBy: "createdTime",
       supportsAllDrives: "true",
@@ -425,8 +425,9 @@ async function syncVideos(token, videos, state) {
     if (s.skipped === "too big") return Number(v.size || 0) <= MAX_VIDEO_BYTES;
     return s.clips === 0 && (s.rules ?? 1) < CUT_RULES;
   });
-  // Newest first, so a trip dropped yesterday is not stuck behind the backlog.
-  todo.sort((a, b) => (Date.parse(b.createdTime) || 0) - (Date.parse(a.createdTime) || 0));
+  // Newest footage first (date it was filmed, not uploaded), so the latest trip
+  // is cut before the backlog (Theo, 3 Dec 2026).
+  todo.sort((a, b) => Date.parse(shotAt(b)) - Date.parse(shotAt(a)));
   console.log(`  ${todo.length} video(s) to cut, up to ${MAX_VIDEOS_PER_RUN} this run`);
   if (!todo.length) return 0;
   if (!hasFfmpeg()) {
@@ -467,7 +468,7 @@ async function syncVideos(token, videos, state) {
       } else {
         cut = await cutClips(tmp, key);
       }
-      for (const c of cut) reels.clips.push({ ...c, source: v.name, driveId: v.id, added: new Date().toISOString() });
+      for (const c of cut) reels.clips.push({ ...c, source: v.name, driveId: v.id, shot: shotAt(v), added: new Date().toISOString() });
       saveReels(reels);
       state.videos[v.id] = { name: v.name, clips: cut.length, rules: CUT_RULES, at: new Date().toISOString() };
       saveState(state);
@@ -480,6 +481,17 @@ async function syncVideos(token, videos, state) {
     }
   }
   return made;
+}
+
+/**
+ * When a video was filmed. Camera names carry the date (VID_20261030_...,
+ * DJI_20261030..., VIDEO-2026-09-19-...). Otherwise the file's own date, which
+ * Drive keeps from the camera or phone, then the upload date.
+ */
+function shotAt(v) {
+  const m = /(20\d{2})[-_]?(0[1-9]|1[0-2])[-_]?(0[1-9]|[12]\d|3[01])/.exec(v.name || "");
+  if (m) return `${m[1]}-${m[2]}-${m[3]}T12:00:00.000Z`;
+  return v.modifiedTime || v.createdTime || "1970-01-01T00:00:00.000Z";
 }
 
 /**

@@ -12,7 +12,8 @@
       "added": "2026-09-29T21:08:05.925Z",
       "used": {
         "story": 1791716640103
-      }
+      },
+      "shot": "2026-08-14T08:56:33.000Z"
     },
     {
       "clip": "ig/reel-aug13-26-2.mp4",
@@ -27,7 +28,8 @@
       "used": {
         "feed": 1790716548550,
         "story": 1791372267178
-      }
+      },
+      "shot": "2026-08-14T08:56:33.000Z"
     },
     {
       "clip": "ig/reel-aug13-26-3.mp4",
@@ -42,7 +44,8 @@
       "used": {
         "feed": 1790716560839,
         "story": 1791459595948
-      }
+      },
+      "shot": "2026-08-14T08:56:33.000Z"
     },
     {
       "clip": "ig/reel-aug13-26-4.mp4",
@@ -56,12 +59,14 @@
       "added": "2026-09-29T21:08:05.929Z",
       "used": {
         "story": 1791545586721
-      }
+      },
+      "shot": "2026-08-14T08:56:33.000Z"
     },
     {
       "source": "IMG_5394.MOV",
       "clip": null,
-      "rejected": "only empty sea from the bow, checked by eye 29 Sep 2026"
+      "rejected": "only empty sea from the bow, checked by eye 29 Sep 2026",
+      "shot": "2026-08-31T19:46:16.000Z"
     },
     {
       "clip": "ig/reel-1oOzCHix-1.mp4",
@@ -77,7 +82,8 @@
       "used": {
         "story": 1796056103916,
         "feed": 1790853203357
-      }
+      },
+      "shot": "2026-09-20T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1b-Q1XnS-1.mp4",
@@ -92,7 +98,8 @@
       "added": "2026-10-15T09:23:25.297Z",
       "used": {
         "story": 1794657283124
-      }
+      },
+      "shot": "2026-06-06T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1b-Q1XnS-2.mp4",
@@ -104,7 +111,8 @@
       "bytes": 8770076,
       "source": "DJI_20260606200017_0014_D.MP4",
       "driveId": "1b-Q1XnSGniuosGZX5iiJJRJRYcdV6nFN",
-      "added": "2026-10-15T09:23:25.297Z"
+      "added": "2026-10-15T09:23:25.297Z",
+      "shot": "2026-06-06T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1nuIunhl-1.mp4",
@@ -119,7 +127,8 @@
       "added": "2026-10-15T09:25:29.983Z",
       "used": {
         "story": 1794573914733
-      }
+      },
+      "shot": "2026-06-01T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1nuIunhl-2.mp4",
@@ -131,7 +140,8 @@
       "bytes": 8774675,
       "source": "DJI_20260601205023_0010_D.MP4",
       "driveId": "1nuIunhlZARBYcTlnFQIKbqjzoEg8ro1X",
-      "added": "2026-10-15T09:25:29.983Z"
+      "added": "2026-10-15T09:25:29.983Z",
+      "shot": "2026-06-01T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1nuIunhl-3.mp4",
@@ -143,7 +153,8 @@
       "bytes": 7018229,
       "source": "DJI_20260601205023_0010_D.MP4",
       "driveId": "1nuIunhlZARBYcTlnFQIKbqjzoEg8ro1X",
-      "added": "2026-10-15T09:25:29.983Z"
+      "added": "2026-10-15T09:25:29.983Z",
+      "shot": "2026-06-01T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1nuIunhl-4.mp4",
@@ -155,7 +166,8 @@
       "bytes": 7065394,
       "source": "DJI_20260601205023_0010_D.MP4",
       "driveId": "1nuIunhlZARBYcTlnFQIKbqjzoEg8ro1X",
-      "added": "2026-10-15T09:25:29.983Z"
+      "added": "2026-10-15T09:25:29.983Z",
+      "shot": "2026-06-01T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1u9XVHvM-1.mp4",
@@ -170,7 +182,8 @@
       "added": "2026-10-15T09:27:20.290Z",
       "used": {
         "story": 1794490182411
-      }
+      },
+      "shot": "2026-06-04T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1GQSQbvV-1.mp4",
@@ -185,7 +198,8 @@
       "added": "2026-10-15T09:29:42.105Z",
       "used": {
         "story": 1794399658836
-      }
+      },
+      "shot": "2026-06-04T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1slYrl8F-1.mp4",
@@ -200,7 +214,8 @@
       "added": "2026-10-15T09:35:30.046Z",
       "used": {
         "story": 1794316267839
-      }
+      },
+      "shot": "2026-06-06T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1slYrl8F-2.mp4",
@@ -212,7 +227,8 @@
       "bytes": 6965137,
       "source": "DJI_20260606200425_0015_D.MP4",
       "driveId": "1slYrl8FOnr4o1Y_DCxQ8ERrnFHvjH0ck",
-      "added": "2026-10-15T09:35:30.046Z"
+      "added": "2026-10-15T09:35:30.046Z",
+      "shot": "2026-06-06T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1slYrl8F-3.mp4",
@@ -224,7 +240,8 @@
       "bytes": 8771278,
       "source": "DJI_20260606200425_0015_D.MP4",
       "driveId": "1slYrl8FOnr4o1Y_DCxQ8ERrnFHvjH0ck",
-      "added": "2026-10-15T09:35:30.046Z"
+      "added": "2026-10-15T09:35:30.046Z",
+      "shot": "2026-06-06T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1sjHDHB4-1.mp4",
@@ -239,7 +256,8 @@
       "added": "2026-10-15T09:39:02.434Z",
       "used": {
         "story": 1794231126395
-      }
+      },
+      "shot": "2026-05-17T18:52:39.000Z"
     },
     {
       "clip": "ig/reel-1sjHDHB4-2.mp4",
@@ -251,7 +269,8 @@
       "bytes": 7076751,
       "source": "video 1.MP4",
       "driveId": "1sjHDHB4q6IoMWqsMu3wj6o6ruRKpl-nB",
-      "added": "2026-10-15T09:39:02.434Z"
+      "added": "2026-10-15T09:39:02.434Z",
+      "shot": "2026-05-17T18:52:39.000Z"
     },
     {
       "clip": "ig/reel-1sjHDHB4-3.mp4",
@@ -263,7 +282,8 @@
       "bytes": 1077522,
       "source": "video 1.MP4",
       "driveId": "1sjHDHB4q6IoMWqsMu3wj6o6ruRKpl-nB",
-      "added": "2026-10-15T09:39:02.434Z"
+      "added": "2026-10-15T09:39:02.434Z",
+      "shot": "2026-05-17T18:52:39.000Z"
     },
     {
       "clip": "ig/reel-1sjHDHB4-4.mp4",
@@ -275,7 +295,8 @@
       "bytes": 8785366,
       "source": "video 1.MP4",
       "driveId": "1sjHDHB4q6IoMWqsMu3wj6o6ruRKpl-nB",
-      "added": "2026-10-15T09:39:02.434Z"
+      "added": "2026-10-15T09:39:02.434Z",
+      "shot": "2026-05-17T18:52:39.000Z"
     },
     {
       "clip": "ig/reel-1uqPDV39-1.mp4",
@@ -290,7 +311,8 @@
       "added": "2026-10-15T09:40:25.553Z",
       "used": {
         "story": 1794137917593
-      }
+      },
+      "shot": "2026-06-01T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1uqPDV39-2.mp4",
@@ -302,7 +324,8 @@
       "bytes": 6159440,
       "source": "DJI_20260601192422_0009_D.MP4",
       "driveId": "1uqPDV39JQfcO2GFwlLv7d2DGtu2W7BCA",
-      "added": "2026-10-15T09:40:25.553Z"
+      "added": "2026-10-15T09:40:25.553Z",
+      "shot": "2026-06-01T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1kFXctN5-1.mp4",
@@ -317,7 +340,8 @@
       "added": "2026-10-15T09:41:42.110Z",
       "used": {
         "story": 1792142594239
-      }
+      },
+      "shot": "2026-05-17T17:01:54.000Z"
     },
     {
       "clip": "ig/reel-1kFXctN5-2.mp4",
@@ -332,7 +356,8 @@
       "added": "2026-10-15T09:41:42.110Z",
       "used": {
         "story": 1792227271285
-      }
+      },
+      "shot": "2026-05-17T17:01:54.000Z"
     },
     {
       "clip": "ig/reel-1kFXctN5-3.mp4",
@@ -347,7 +372,8 @@
       "added": "2026-10-15T09:41:42.110Z",
       "used": {
         "story": 1792314743797
-      }
+      },
+      "shot": "2026-05-17T17:01:54.000Z"
     },
     {
       "clip": "ig/reel-1GmeDw2N-1.mp4",
@@ -362,7 +388,8 @@
       "added": "2026-10-15T09:42:17.164Z",
       "used": {
         "story": 1792142594233
-      }
+      },
+      "shot": "2026-05-17T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1GmeDw2N-2.mp4",
@@ -377,7 +404,8 @@
       "added": "2026-10-15T09:42:17.164Z",
       "used": {
         "story": 1792142594236
-      }
+      },
+      "shot": "2026-05-17T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1M6Gg8Tf-1.mp4",
@@ -392,7 +420,8 @@
       "added": "2026-10-15T09:43:32.638Z",
       "used": {
         "story": 1792142594230
-      }
+      },
+      "shot": "2026-08-10T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1QgcGuHV-1.mp4",
@@ -407,7 +436,8 @@
       "added": "2026-10-15T09:43:47.658Z",
       "used": {
         "story": 1792142594227
-      }
+      },
+      "shot": "2026-08-10T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1VzTQnDl-1.mp4",
@@ -422,7 +452,8 @@
       "added": "2026-10-18T09:09:09.156Z",
       "used": {
         "story": 1794050838898
-      }
+      },
+      "shot": "2026-08-11T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1VzTQnDl-2.mp4",
@@ -434,7 +465,8 @@
       "bytes": 8718884,
       "source": "DJI_20260811102620_0003_D.MP4",
       "driveId": "1VzTQnDln8DqBJDi85urBBuRD_EwmBsOX",
-      "added": "2026-10-18T09:09:09.156Z"
+      "added": "2026-10-18T09:09:09.156Z",
+      "shot": "2026-08-11T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1VzTQnDl-3.mp4",
@@ -446,7 +478,8 @@
       "bytes": 1617453,
       "source": "DJI_20260811102620_0003_D.MP4",
       "driveId": "1VzTQnDln8DqBJDi85urBBuRD_EwmBsOX",
-      "added": "2026-10-18T09:09:09.156Z"
+      "added": "2026-10-18T09:09:09.156Z",
+      "shot": "2026-08-11T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1jxxfXAn-1.mp4",
@@ -461,7 +494,8 @@
       "added": "2026-10-18T09:10:49.785Z",
       "used": {
         "story": 1793883181179
-      }
+      },
+      "shot": "2026-08-11T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1tS_2QTZ-1.mp4",
@@ -476,7 +510,8 @@
       "added": "2026-10-18T09:13:30.288Z",
       "used": {
         "story": 1792489366332
-      }
+      },
+      "shot": "2026-08-11T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1xPwHgh6-1.mp4",
@@ -491,7 +526,8 @@
       "added": "2026-10-18T09:24:23.659Z",
       "used": {
         "story": 1792411964470
-      }
+      },
+      "shot": "2026-08-11T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1xPwHgh6-2.mp4",
@@ -503,7 +539,8 @@
       "bytes": 8791307,
       "source": "DJI_20260811111635_0005_D.MP4",
       "driveId": "1xPwHgh6nMFkayP4jK5zYZZV2V9LO6ecF",
-      "added": "2026-10-18T09:24:23.659Z"
+      "added": "2026-10-18T09:24:23.659Z",
+      "shot": "2026-08-11T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1xPwHgh6-3.mp4",
@@ -515,7 +552,8 @@
       "bytes": 8733202,
       "source": "DJI_20260811111635_0005_D.MP4",
       "driveId": "1xPwHgh6nMFkayP4jK5zYZZV2V9LO6ecF",
-      "added": "2026-10-18T09:24:23.659Z"
+      "added": "2026-10-18T09:24:23.659Z",
+      "shot": "2026-08-11T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1xPwHgh6-4.mp4",
@@ -527,7 +565,8 @@
       "bytes": 8740699,
       "source": "DJI_20260811111635_0005_D.MP4",
       "driveId": "1xPwHgh6nMFkayP4jK5zYZZV2V9LO6ecF",
-      "added": "2026-10-18T09:24:23.659Z"
+      "added": "2026-10-18T09:24:23.659Z",
+      "shot": "2026-08-11T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1w_FJU8t-1.mp4",
@@ -542,7 +581,8 @@
       "added": "2026-10-18T09:32:33.702Z",
       "used": {
         "story": 1792411964349
-      }
+      },
+      "shot": "2026-08-11T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1w_FJU8t-2.mp4",
@@ -554,7 +594,8 @@
       "bytes": 6698587,
       "source": "DJI_20260811102748_0004_D.MP4",
       "driveId": "1w_FJU8tG8v1y4EgacmyVQCWB3APJ5dZC",
-      "added": "2026-10-18T09:32:33.702Z"
+      "added": "2026-10-18T09:32:33.702Z",
+      "shot": "2026-08-11T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1w_FJU8t-3.mp4",
@@ -566,7 +607,8 @@
       "bytes": 8601871,
       "source": "DJI_20260811102748_0004_D.MP4",
       "driveId": "1w_FJU8tG8v1y4EgacmyVQCWB3APJ5dZC",
-      "added": "2026-10-18T09:32:33.702Z"
+      "added": "2026-10-18T09:32:33.702Z",
+      "shot": "2026-08-11T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1MxxDAcq-1.mp4",
@@ -581,7 +623,8 @@
       "added": "2026-10-18T09:43:43.579Z",
       "used": {
         "story": 1792411964332
-      }
+      },
+      "shot": "2026-08-12T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1MxxDAcq-2.mp4",
@@ -593,7 +636,8 @@
       "bytes": 7085214,
       "source": "DJI_20260812144130_0009_D.MP4",
       "driveId": "1MxxDAcqsH6ujhzKcif2EFPa4mmRTjcuT",
-      "added": "2026-10-18T09:43:43.579Z"
+      "added": "2026-10-18T09:43:43.579Z",
+      "shot": "2026-08-12T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1MxxDAcq-3.mp4",
@@ -605,7 +649,8 @@
       "bytes": 8689699,
       "source": "DJI_20260812144130_0009_D.MP4",
       "driveId": "1MxxDAcqsH6ujhzKcif2EFPa4mmRTjcuT",
-      "added": "2026-10-18T09:43:43.579Z"
+      "added": "2026-10-18T09:43:43.579Z",
+      "shot": "2026-08-12T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1Ux9gjzi-1.mp4",
@@ -620,7 +665,8 @@
       "added": "2026-10-18T09:52:22.401Z",
       "used": {
         "story": 1792405352229
-      }
+      },
+      "shot": "2026-08-13T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1Ux9gjzi-2.mp4",
@@ -632,7 +678,8 @@
       "bytes": 7218622,
       "source": "DJI_20260813191642_0030_D.MP4",
       "driveId": "1Ux9gjziek6wMV8s91oDTO50VInJyGrNV",
-      "added": "2026-10-18T09:52:22.401Z"
+      "added": "2026-10-18T09:52:22.401Z",
+      "shot": "2026-08-13T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1Ux9gjzi-3.mp4",
@@ -644,7 +691,8 @@
       "bytes": 8552995,
       "source": "DJI_20260813191642_0030_D.MP4",
       "driveId": "1Ux9gjziek6wMV8s91oDTO50VInJyGrNV",
-      "added": "2026-10-18T09:52:22.401Z"
+      "added": "2026-10-18T09:52:22.401Z",
+      "shot": "2026-08-13T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1lB2qw-3-1.mp4",
@@ -659,7 +707,8 @@
       "added": "2026-10-21T09:31:29.703Z",
       "used": {
         "story": 1793709208112
-      }
+      },
+      "shot": "2026-08-31T19:48:02.000Z"
     },
     {
       "clip": "ig/reel-1EBbp31H-1.mp4",
@@ -671,7 +720,8 @@
       "bytes": 6899050,
       "source": "IMG_2824.MOV",
       "driveId": "1EBbp31HpqwSfLvconIyIK9TbhH8ntjDb",
-      "added": "2026-10-21T09:31:52.291Z"
+      "added": "2026-10-21T09:31:52.291Z",
+      "shot": "2026-10-02T19:59:51.000Z"
     },
     {
       "clip": "ig/reel-1xAHCMm2-1.mp4",
@@ -686,7 +736,8 @@
       "added": "2026-10-21T09:32:13.863Z",
       "used": {
         "story": 1793624438735
-      }
+      },
+      "shot": "2026-10-02T19:59:51.000Z"
     },
     {
       "clip": "ig/reel-1Qq9qJ8W-1.mp4",
@@ -701,7 +752,8 @@
       "added": "2026-10-21T09:32:36.290Z",
       "used": {
         "story": 1793533045729
-      }
+      },
+      "shot": "2026-10-02T19:59:58.000Z"
     },
     {
       "clip": "ig/reel-17MYCmyK-1.mp4",
@@ -713,7 +765,8 @@
       "bytes": 6764041,
       "source": "IMG_2825.MOV",
       "driveId": "17MYCmyKxLivmR-ujnoCW_Hejr8FRZDrJ",
-      "added": "2026-10-21T09:32:58.184Z"
+      "added": "2026-10-21T09:32:58.184Z",
+      "shot": "2026-10-02T20:00:05.000Z"
     },
     {
       "clip": "ig/reel-1mYBxivA-1.mp4",
@@ -728,7 +781,8 @@
       "added": "2026-10-21T09:33:27.917Z",
       "used": {
         "story": 1793496685720
-      }
+      },
+      "shot": "2026-10-02T20:00:27.000Z"
     },
     {
       "clip": "ig/reel-14DRAr1P-1.mp4",
@@ -743,7 +797,8 @@
       "added": "2026-10-21T09:33:57.556Z",
       "used": {
         "story": 1793496685716
-      }
+      },
+      "shot": "2026-10-18T23:40:27.000Z"
     },
     {
       "clip": "ig/reel-1MXZ4VLb-1.mp4",
@@ -755,7 +810,8 @@
       "bytes": 5436424,
       "source": "7_Madeira_Melhores_Momentos.mp4",
       "driveId": "1MXZ4VLb_EuCCWGvRvD9swez3nkTKMQ52",
-      "added": "2026-12-02T22:48:11.426Z"
+      "added": "2026-12-02T22:48:11.426Z",
+      "shot": "2026-10-31T16:27:59.000Z"
     },
     {
       "clip": "ig/reel-1MXZ4VLb-2.mp4",
@@ -767,7 +823,8 @@
       "bytes": 4350996,
       "source": "7_Madeira_Melhores_Momentos.mp4",
       "driveId": "1MXZ4VLb_EuCCWGvRvD9swez3nkTKMQ52",
-      "added": "2026-12-02T22:48:11.426Z"
+      "added": "2026-12-02T22:48:11.426Z",
+      "shot": "2026-10-31T16:27:59.000Z"
     },
     {
       "clip": "ig/reel-1sDWftDi-1.mp4",
@@ -779,7 +836,8 @@
       "bytes": 4235751,
       "source": "6_Rumo_ao_Funchal.mp4",
       "driveId": "1sDWftDicRJMg2QNCU1UJrJ7q0pskuGmM",
-      "added": "2026-12-02T22:49:03.830Z"
+      "added": "2026-12-02T22:49:03.830Z",
+      "shot": "2026-10-31T16:08:12.000Z"
     },
     {
       "clip": "ig/reel-1sDWftDi-2.mp4",
@@ -791,7 +849,8 @@
       "bytes": 4407158,
       "source": "6_Rumo_ao_Funchal.mp4",
       "driveId": "1sDWftDicRJMg2QNCU1UJrJ7q0pskuGmM",
-      "added": "2026-12-02T22:49:03.830Z"
+      "added": "2026-12-02T22:49:03.830Z",
+      "shot": "2026-10-31T16:08:12.000Z"
     },
     {
       "clip": "ig/reel-1Hru_WFe-1.mp4",
@@ -803,7 +862,8 @@
       "bytes": 4435393,
       "source": "3_Aniversario_33_Anos.mp4",
       "driveId": "1Hru_WFem3y5IBczvfzyssbzcnLFQHmsC",
-      "added": "2026-12-02T22:49:58.908Z"
+      "added": "2026-12-02T22:49:58.908Z",
+      "shot": "2026-10-31T16:06:34.000Z"
     },
     {
       "clip": "ig/reel-1Hru_WFe-2.mp4",
@@ -815,7 +875,8 @@
       "bytes": 5346172,
       "source": "3_Aniversario_33_Anos.mp4",
       "driveId": "1Hru_WFem3y5IBczvfzyssbzcnLFQHmsC",
-      "added": "2026-12-02T22:49:58.908Z"
+      "added": "2026-12-02T22:49:58.908Z",
+      "shot": "2026-10-31T16:06:34.000Z"
     },
     {
       "clip": "ig/reel-1PQNxmII-1.mp4",
@@ -827,7 +888,8 @@
       "bytes": 5464093,
       "source": "4_Melhores_Momentos.mp4",
       "driveId": "1PQNxmIITmjWWZNnAX0FXkheHL90TErW5",
-      "added": "2026-12-02T22:50:54.866Z"
+      "added": "2026-12-02T22:50:54.866Z",
+      "shot": "2026-10-31T13:14:03.000Z"
     },
     {
       "clip": "ig/reel-1PQNxmII-2.mp4",
@@ -839,7 +901,8 @@
       "bytes": 5464874,
       "source": "4_Melhores_Momentos.mp4",
       "driveId": "1PQNxmIITmjWWZNnAX0FXkheHL90TErW5",
-      "added": "2026-12-02T22:50:54.866Z"
+      "added": "2026-12-02T22:50:54.866Z",
+      "shot": "2026-10-31T13:14:03.000Z"
     },
     {
       "clip": "ig/reel-1tl-k-5Y-1.mp4",
@@ -851,7 +914,8 @@
       "bytes": 4326883,
       "source": "5_Instagram_Madeira.mp4",
       "driveId": "1tl-k-5YYdC7gLTuZf7hn35Fqz3F_iEm7",
-      "added": "2026-12-02T22:51:35.791Z"
+      "added": "2026-12-02T22:51:35.791Z",
+      "shot": "2026-10-31T13:15:39.000Z"
     },
     {
       "clip": "ig/reel-1tl-k-5Y-2.mp4",
@@ -863,7 +927,8 @@
       "bytes": 4434469,
       "source": "5_Instagram_Madeira.mp4",
       "driveId": "1tl-k-5YYdC7gLTuZf7hn35Fqz3F_iEm7",
-      "added": "2026-12-02T22:51:35.791Z"
+      "added": "2026-12-02T22:51:35.791Z",
+      "shot": "2026-10-31T13:15:39.000Z"
     },
     {
       "clip": "ig/reel-1XuWW3h2-1.mp4",
@@ -875,7 +940,8 @@
       "bytes": 4368252,
       "source": "1_Por_do_Sol_Madeira.mp4",
       "driveId": "1XuWW3h29jwzo517WGYJHQ4uWMK0CfOQj",
-      "added": "2026-12-02T22:52:27.985Z"
+      "added": "2026-12-02T22:52:27.985Z",
+      "shot": "2026-10-31T13:09:55.000Z"
     },
     {
       "clip": "ig/reel-1XuWW3h2-2.mp4",
@@ -887,7 +953,8 @@
       "bytes": 4359372,
       "source": "1_Por_do_Sol_Madeira.mp4",
       "driveId": "1XuWW3h29jwzo517WGYJHQ4uWMK0CfOQj",
-      "added": "2026-12-02T22:52:27.985Z"
+      "added": "2026-12-02T22:52:27.985Z",
+      "shot": "2026-10-31T13:09:55.000Z"
     },
     {
       "clip": "ig/reel-1oK6pWyQ-1.mp4",
@@ -899,7 +966,8 @@
       "bytes": 4421968,
       "source": "2_Paisagens_e_Pessoas.mp4",
       "driveId": "1oK6pWyQW9PiRmU2SqvgjOi4QJLKK0Nxr",
-      "added": "2026-12-02T22:53:24.547Z"
+      "added": "2026-12-02T22:53:24.547Z",
+      "shot": "2026-10-31T13:12:05.000Z"
     },
     {
       "clip": "ig/reel-1oK6pWyQ-2.mp4",
@@ -911,7 +979,8 @@
       "bytes": 4402847,
       "source": "2_Paisagens_e_Pessoas.mp4",
       "driveId": "1oK6pWyQW9PiRmU2SqvgjOi4QJLKK0Nxr",
-      "added": "2026-12-02T22:53:24.547Z"
+      "added": "2026-12-02T22:53:24.547Z",
+      "shot": "2026-10-31T13:12:05.000Z"
     },
     {
       "clip": "ig/reel-1arDgbBwa-1.mp4",
@@ -924,7 +993,8 @@
       "from360": true,
       "source": "VID_20261030_164832_00_183.insv",
       "driveId": "1arDgbBwdHfPOVXVcwYbay81iMHcyj6jk",
-      "added": "2026-12-02T23:28:04.622Z"
+      "added": "2026-12-02T23:28:04.622Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1arDgbBwa-2.mp4",
@@ -937,7 +1007,8 @@
       "from360": true,
       "source": "VID_20261030_164832_00_183.insv",
       "driveId": "1arDgbBwdHfPOVXVcwYbay81iMHcyj6jk",
-      "added": "2026-12-02T23:28:04.622Z"
+      "added": "2026-12-02T23:28:04.622Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1arDgbBwb-1.mp4",
@@ -950,7 +1021,8 @@
       "from360": true,
       "source": "VID_20261030_164832_00_183.insv",
       "driveId": "1arDgbBwdHfPOVXVcwYbay81iMHcyj6jk",
-      "added": "2026-12-02T23:28:04.622Z"
+      "added": "2026-12-02T23:28:04.622Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1arDgbBwb-2.mp4",
@@ -963,7 +1035,8 @@
       "from360": true,
       "source": "VID_20261030_164832_00_183.insv",
       "driveId": "1arDgbBwdHfPOVXVcwYbay81iMHcyj6jk",
-      "added": "2026-12-02T23:28:04.622Z"
+      "added": "2026-12-02T23:28:04.622Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-13_iggiE-1.mp4",
@@ -975,7 +1048,8 @@
       "bytes": 5272827,
       "source": "DJI_20261030173535_0014_D.MP4",
       "driveId": "13_iggiEuNa5mIm6XLJB4Wfj1YcHd4KE3",
-      "added": "2026-12-02T23:39:51.408Z"
+      "added": "2026-12-02T23:39:51.408Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-13_iggiE-2.mp4",
@@ -987,7 +1061,8 @@
       "bytes": 5417895,
       "source": "DJI_20261030173535_0014_D.MP4",
       "driveId": "13_iggiEuNa5mIm6XLJB4Wfj1YcHd4KE3",
-      "added": "2026-12-02T23:39:51.408Z"
+      "added": "2026-12-02T23:39:51.408Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1zAa_vcj-1.mp4",
@@ -999,7 +1074,8 @@
       "bytes": 5488499,
       "source": "DJI_20261030173408_0013_D.MP4",
       "driveId": "1zAa_vcjunrghKO5Bn-Z4yCYw8FaIPNjb",
-      "added": "2026-12-02T23:47:21.365Z"
+      "added": "2026-12-02T23:47:21.365Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1zAa_vcj-2.mp4",
@@ -1011,7 +1087,8 @@
       "bytes": 4232450,
       "source": "DJI_20261030173408_0013_D.MP4",
       "driveId": "1zAa_vcjunrghKO5Bn-Z4yCYw8FaIPNjb",
-      "added": "2026-12-02T23:47:21.365Z"
+      "added": "2026-12-02T23:47:21.365Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1kiakKCB-1.mp4",
@@ -1026,7 +1103,8 @@
       "added": "2026-12-02T23:49:00.177Z",
       "used": {
         "story": 1796272287102
-      }
+      },
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1yQ3P8El-1.mp4",
@@ -1041,7 +1119,8 @@
       "added": "2026-12-02T23:56:16.966Z",
       "used": {
         "story": 1796272287097
-      }
+      },
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1yQ3P8El-2.mp4",
@@ -1053,7 +1132,8 @@
       "bytes": 5476507,
       "source": "DJI_20261030173226_0011_D.MP4",
       "driveId": "1yQ3P8ElSPTDRk35-knN_VXUqC7ZXyO9v",
-      "added": "2026-12-02T23:56:16.966Z"
+      "added": "2026-12-02T23:56:16.966Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-13IYBFIA-1.mp4",
@@ -1068,7 +1148,8 @@
       "added": "2026-12-03T00:01:23.880Z",
       "used": {
         "story": 1796272287093
-      }
+      },
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-13IYBFIA-2.mp4",
@@ -1080,7 +1161,8 @@
       "bytes": 5432243,
       "source": "DJI_20261030170253_0006_D.MP4",
       "driveId": "13IYBFIAeIu412HgkykXjEiAERrh0-OGx",
-      "added": "2026-12-03T00:01:23.880Z"
+      "added": "2026-12-03T00:01:23.880Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-15MzpBpX-1.mp4",
@@ -1095,7 +1177,8 @@
       "added": "2026-12-03T00:06:57.168Z",
       "used": {
         "story": 1796272287086
-      }
+      },
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-15MzpBpX-2.mp4",
@@ -1107,7 +1190,8 @@
       "bytes": 5448467,
       "source": "DJI_20261030173040_0008_D.MP4",
       "driveId": "15MzpBpXhR1CBIk1ik99nmVx1dExQf8rF",
-      "added": "2026-12-03T00:06:57.168Z"
+      "added": "2026-12-03T00:06:57.168Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1XWqgmKB-1.mp4",
@@ -1122,7 +1206,8 @@
       "added": "2026-12-03T00:10:09.794Z",
       "used": {
         "story": 1796272287081
-      }
+      },
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1XWqgmKB-2.mp4",
@@ -1134,7 +1219,8 @@
       "bytes": 4302252,
       "source": "DJI_20261030173155_0010_D.MP4",
       "driveId": "1XWqgmKB1zDiIOz0Ae7NT2Xp_p-tbOSqO",
-      "added": "2026-12-03T00:10:09.794Z"
+      "added": "2026-12-03T00:10:09.794Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1XHT-gIk-1.mp4",
@@ -1149,7 +1235,8 @@
       "added": "2026-12-03T00:14:45.028Z",
       "used": {
         "story": 1796272287075
-      }
+      },
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1XHT-gIk-2.mp4",
@@ -1161,7 +1248,8 @@
       "bytes": 4303134,
       "source": "DJI_20261030170206_0005_D.MP4",
       "driveId": "1XHT-gIkZ57Y6-F8pBhqT-FGj5CpZ1hxc",
-      "added": "2026-12-03T00:14:45.028Z"
+      "added": "2026-12-03T00:14:45.028Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1c_BwIsd-1.mp4",
@@ -1173,7 +1261,8 @@
       "bytes": 5461466,
       "source": "DJI_20261030170359_0007_D.MP4",
       "driveId": "1c_BwIsdyrGYWShj0X1JgTK6gTp6wZBy-",
-      "added": "2026-12-03T04:11:10.990Z"
+      "added": "2026-12-03T04:11:10.990Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1p6A1-Nu-1.mp4",
@@ -1185,7 +1274,8 @@
       "bytes": 5473237,
       "source": "DJI_20261030165952_0003_D.MP4",
       "driveId": "1p6A1-NuR7h5h6DhruI4ahZlomt1HB86v",
-      "added": "2026-12-03T04:14:18.096Z"
+      "added": "2026-12-03T04:14:18.096Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1p6A1-Nu-2.mp4",
@@ -1197,7 +1287,8 @@
       "bytes": 3977750,
       "source": "DJI_20261030165952_0003_D.MP4",
       "driveId": "1p6A1-NuR7h5h6DhruI4ahZlomt1HB86v",
-      "added": "2026-12-03T04:14:18.096Z"
+      "added": "2026-12-03T04:14:18.096Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1NmIwv0T-1.mp4",
@@ -1209,7 +1300,8 @@
       "bytes": 4331735,
       "source": "DJI_20261030170106_0004_D.MP4",
       "driveId": "1NmIwv0TEbZ7nsY6aQxNKzZW93p5B4Vjw",
-      "added": "2026-12-03T04:17:08.762Z"
+      "added": "2026-12-03T04:17:08.762Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1vMlRdN3-1.mp4",
@@ -1221,7 +1313,8 @@
       "bytes": 2962278,
       "source": "DJI_20261030173135_0009_D.MP4",
       "driveId": "1vMlRdN3CfIoHCe997Q8Ik6I0Vvyjd8JF",
-      "added": "2026-12-03T04:18:27.387Z"
+      "added": "2026-12-03T04:18:27.387Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1WmW87qt-1.mp4",
@@ -1233,7 +1326,8 @@
       "bytes": 5467779,
       "source": "DJI_20261030165837_0002_D.MP4",
       "driveId": "1WmW87qt5jjig0eAHPQlizNG-AMUS4kjL",
-      "added": "2026-12-03T04:23:44.875Z"
+      "added": "2026-12-03T04:23:44.875Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1WmW87qt-2.mp4",
@@ -1245,7 +1339,8 @@
       "bytes": 5464880,
       "source": "DJI_20261030165837_0002_D.MP4",
       "driveId": "1WmW87qt5jjig0eAHPQlizNG-AMUS4kjL",
-      "added": "2026-12-03T04:23:44.875Z"
+      "added": "2026-12-03T04:23:44.875Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1y0eIIJD-1.mp4",
@@ -1257,7 +1352,8 @@
       "bytes": 5453969,
       "source": "DJI_20261030165722_0001_D.MP4",
       "driveId": "1y0eIIJDdCB9WHXD6_vSRcjJHUyXxciN6",
-      "added": "2026-12-03T04:28:26.156Z"
+      "added": "2026-12-03T04:28:26.156Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1y0eIIJD-2.mp4",
@@ -1269,7 +1365,8 @@
       "bytes": 5418370,
       "source": "DJI_20261030165722_0001_D.MP4",
       "driveId": "1y0eIIJDdCB9WHXD6_vSRcjJHUyXxciN6",
-      "added": "2026-12-03T04:28:26.156Z"
+      "added": "2026-12-03T04:28:26.156Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1naWw36pa-1.mp4",
@@ -1282,7 +1379,8 @@
       "from360": true,
       "source": "VID_20261030_161707_00_175.insv",
       "driveId": "1naWw36pXLc1O9x3dKVJW0CaMM8jlMsWM",
-      "added": "2026-12-03T04:30:05.293Z"
+      "added": "2026-12-03T04:30:05.293Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1naWw36pb-1.mp4",
@@ -1295,7 +1393,8 @@
       "from360": true,
       "source": "VID_20261030_161707_00_175.insv",
       "driveId": "1naWw36pXLc1O9x3dKVJW0CaMM8jlMsWM",
-      "added": "2026-12-03T04:30:05.293Z"
+      "added": "2026-12-03T04:30:05.293Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1vdjMPZ3a-1.mp4",
@@ -1308,7 +1407,8 @@
       "from360": true,
       "source": "VID_20261030_162034_00_176.insv",
       "driveId": "1vdjMPZ376_jfec7BfirOAQ8SvcsFvmi0",
-      "added": "2026-12-03T04:33:27.488Z"
+      "added": "2026-12-03T04:33:27.488Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1vdjMPZ3a-2.mp4",
@@ -1321,7 +1421,8 @@
       "from360": true,
       "source": "VID_20261030_162034_00_176.insv",
       "driveId": "1vdjMPZ376_jfec7BfirOAQ8SvcsFvmi0",
-      "added": "2026-12-03T04:33:27.489Z"
+      "added": "2026-12-03T04:33:27.489Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1vdjMPZ3b-1.mp4",
@@ -1334,7 +1435,8 @@
       "from360": true,
       "source": "VID_20261030_162034_00_176.insv",
       "driveId": "1vdjMPZ376_jfec7BfirOAQ8SvcsFvmi0",
-      "added": "2026-12-03T04:33:27.489Z"
+      "added": "2026-12-03T04:33:27.489Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1vdjMPZ3b-2.mp4",
@@ -1347,7 +1449,8 @@
       "from360": true,
       "source": "VID_20261030_162034_00_176.insv",
       "driveId": "1vdjMPZ376_jfec7BfirOAQ8SvcsFvmi0",
-      "added": "2026-12-03T04:33:27.489Z"
+      "added": "2026-12-03T04:33:27.489Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1cC-6W9La-1.mp4",
@@ -1360,7 +1463,8 @@
       "from360": true,
       "source": "VID_20261030_163822_00_179.insv",
       "driveId": "1cC-6W9LMlUCgsBHDaF_45U7hOLg0CyfB",
-      "added": "2026-12-03T04:35:33.038Z"
+      "added": "2026-12-03T04:35:33.038Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1cC-6W9La-2.mp4",
@@ -1373,7 +1477,8 @@
       "from360": true,
       "source": "VID_20261030_163822_00_179.insv",
       "driveId": "1cC-6W9LMlUCgsBHDaF_45U7hOLg0CyfB",
-      "added": "2026-12-03T04:35:33.038Z"
+      "added": "2026-12-03T04:35:33.038Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1cC-6W9Lb-1.mp4",
@@ -1386,7 +1491,8 @@
       "from360": true,
       "source": "VID_20261030_163822_00_179.insv",
       "driveId": "1cC-6W9LMlUCgsBHDaF_45U7hOLg0CyfB",
-      "added": "2026-12-03T04:35:33.038Z"
+      "added": "2026-12-03T04:35:33.038Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1cC-6W9Lb-2.mp4",
@@ -1399,7 +1505,8 @@
       "from360": true,
       "source": "VID_20261030_163822_00_179.insv",
       "driveId": "1cC-6W9LMlUCgsBHDaF_45U7hOLg0CyfB",
-      "added": "2026-12-03T04:35:33.038Z"
+      "added": "2026-12-03T04:35:33.038Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1dxJbTNfa-1.mp4",
@@ -1412,7 +1519,8 @@
       "from360": true,
       "source": "VID_20261030_163435_00_178.insv",
       "driveId": "1dxJbTNfehz8Oex4P-ZbiNpTc2AcqPgON",
-      "added": "2026-12-03T04:39:45.572Z"
+      "added": "2026-12-03T04:39:45.572Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1dxJbTNfa-2.mp4",
@@ -1425,7 +1533,8 @@
       "from360": true,
       "source": "VID_20261030_163435_00_178.insv",
       "driveId": "1dxJbTNfehz8Oex4P-ZbiNpTc2AcqPgON",
-      "added": "2026-12-03T04:39:45.572Z"
+      "added": "2026-12-03T04:39:45.572Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1dxJbTNfb-1.mp4",
@@ -1438,7 +1547,8 @@
       "from360": true,
       "source": "VID_20261030_163435_00_178.insv",
       "driveId": "1dxJbTNfehz8Oex4P-ZbiNpTc2AcqPgON",
-      "added": "2026-12-03T04:39:45.572Z"
+      "added": "2026-12-03T04:39:45.572Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     },
     {
       "clip": "ig/reel-1dxJbTNfb-2.mp4",
@@ -1451,7 +1561,8 @@
       "from360": true,
       "source": "VID_20261030_163435_00_178.insv",
       "driveId": "1dxJbTNfehz8Oex4P-ZbiNpTc2AcqPgON",
-      "added": "2026-12-03T04:39:45.572Z"
+      "added": "2026-12-03T04:39:45.572Z",
+      "shot": "2026-10-30T12:00:00.000Z"
     }
   ]
 }

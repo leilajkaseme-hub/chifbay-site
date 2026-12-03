@@ -225,8 +225,9 @@ function nextClip(kind) {
     !busy.has(`${kind}:${c.clip}`) &&
     !resting.has(c.source) &&
     !((c.used?.[kind] ?? 0) > cutoff));
-  // Newest video first, best stretch of it first.
-  free.sort((a, b) => (Date.parse(b.added) || 0) - (Date.parse(a.added) || 0) || b.score - a.score);
+  // Newest footage first (filming date), best stretch of it first (Theo, 3 Dec 2026).
+  const when = (c) => Date.parse(c.shot) || Date.parse(c.added) || 0;
+  free.sort((a, b) => when(b) - when(a) || b.score - a.score);
   return free[0] ? { reels, clip: free[0] } : null;
 }
 
