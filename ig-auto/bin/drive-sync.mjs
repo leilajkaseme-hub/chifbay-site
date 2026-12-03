@@ -287,11 +287,13 @@ function heicToJpg(buf, name) {
     fs.writeFileSync(src, buf);
     const tries = [["heif-dec", ["-q", "92", src, out]], ["heif-convert", ["-q", "92", src, out]],
       ["sips", ["-s", "format", "jpeg", src, "--out", out]]];
+    const why = [];
     for (const [cmd, args] of tries) {
       const r = spawnSync(cmd, args, { encoding: "utf8" });
       if (r.status === 0 && fs.existsSync(out)) return fs.readFileSync(out);
+      why.push(`${cmd}: ${r.error ? r.error.code : (r.stderr || "").trim().split("\n").pop()}`);
     }
-    throw new Error(`${name}: no HEIC converter worked (install libheif-examples)`);
+    throw new Error(`${name}: no HEIC converter worked (${why.join("; ")})`);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
