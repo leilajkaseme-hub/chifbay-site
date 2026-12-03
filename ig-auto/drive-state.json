@@ -326,14 +326,6 @@
       "createdTime": "2026-09-21T21:48:22.864Z",
       "pulledAt": "2026-09-22T09:25:50.223Z"
     },
-    "1azO-qITdzbortLJnUBSqYHoGLgxY23gt": {
-      "name": "82e8dccb-6d57-4791-931f-636a223e9235-1azO-qIT.jpg",
-      "dir": "social-drive",
-      "driveName": "82e8dccb-6d57-4791-931f-636a223e9235.JPG",
-      "bytes": 377519,
-      "createdTime": "2026-09-21T21:48:22.935Z",
-      "pulledAt": "2026-09-22T09:25:51.155Z"
-    },
     "1XUBZOd1DpCFGgVQDzWXenn3ayX7VcIHF": {
       "name": "0dc04f76-cedf-476f-b354-b0322f3ba22e-1XUBZOd1.jpg",
       "dir": "social-drive",
@@ -341,30 +333,6 @@
       "bytes": 304497,
       "createdTime": "2026-09-21T21:48:22.937Z",
       "pulledAt": "2026-09-22T09:25:52.056Z"
-    },
-    "1cnzHmHQHhPEiPdSsBSWkoMTInVHGSmIa": {
-      "name": "23d41196-4d52-47db-8036-721be7aadf79-1cnzHmHQ.jpg",
-      "dir": "social-drive",
-      "driveName": "23d41196-4d52-47db-8036-721be7aadf79.JPG",
-      "bytes": 340294,
-      "createdTime": "2026-09-21T21:48:22.938Z",
-      "pulledAt": "2026-09-22T09:25:52.825Z"
-    },
-    "1y6wbrc9QB2f5qQfRUv-zgXtjr8PWWXKg": {
-      "name": "4bacc161-676b-402c-93cb-caa36799a2f7-1y6wbrc9.jpg",
-      "dir": "social-drive",
-      "driveName": "4bacc161-676b-402c-93cb-caa36799a2f7.JPG",
-      "bytes": 496800,
-      "createdTime": "2026-09-21T21:48:22.966Z",
-      "pulledAt": "2026-09-22T09:25:54.052Z"
-    },
-    "1ylOhL0o76URo8r9wdwdf7tK4qkA6vwjB": {
-      "name": "3224433f-0991-4caa-bb45-6e843c71da99-1ylOhL0o.jpg",
-      "dir": "social-drive",
-      "driveName": "3224433f-0991-4caa-bb45-6e843c71da99.JPG",
-      "bytes": 295510,
-      "createdTime": "2026-09-21T21:48:23.751Z",
-      "pulledAt": "2026-09-22T09:25:54.877Z"
     },
     "1E9HsLQSso9y0tpM4Ogs-G5tfw3UFbnhT": {
       "name": "3224433f-0991-4caa-bb45-6e843c71da99-1E9HsLQS.jpg",
@@ -1870,22 +1838,6 @@
       "createdTime": "2026-10-18T11:41:20.622Z",
       "pulledAt": "2026-10-19T10:10:03.388Z"
     },
-    "1WW0LH6WVUl8NZH-MzLSrx5HtKPHvfE3v": {
-      "name": "dji-20260517161036-0005-d-1WW0LH6W.jpg",
-      "dir": "social-drive",
-      "driveName": "DJI_20260517161036_0005_D.JPG",
-      "bytes": 27086848,
-      "createdTime": "2026-10-14T15:46:37.292Z",
-      "pulledAt": "2026-12-02T22:46:40.231Z"
-    },
-    "1uC4ggoj6vu_sEF2A5GXJ2Mw8oeTmIKCM": {
-      "name": "dji-20260517161034-0004-d-1uC4ggoj.jpg",
-      "dir": "social-drive",
-      "driveName": "DJI_20260517161034_0004_D.JPG",
-      "bytes": 27340800,
-      "createdTime": "2026-10-14T15:46:56.028Z",
-      "pulledAt": "2026-12-02T22:46:42.801Z"
-    },
     "1IbsBnu9BqrYxDOtSimQa1SBn3KHnSyW-": {
       "name": "dji-20260731104056-0128-d-1IbsBnu9.jpg",
       "dir": "social-drive",
@@ -1957,22 +1909,6 @@
       "bytes": 5275648,
       "createdTime": "2026-10-14T15:48:26.253Z",
       "pulledAt": "2026-12-02T22:46:53.610Z"
-    },
-    "1INXT9dEl5acnKpn80icny697M59Uyjij": {
-      "name": "img-20260928-172706-00-028-1INXT9dE.jpg",
-      "dir": "social-drive",
-      "driveName": "IMG_20260928_172706_00_028.insp",
-      "bytes": 7088046,
-      "createdTime": "2026-10-14T16:10:46.834Z",
-      "pulledAt": "2026-12-02T22:46:55.140Z"
-    },
-    "1sP4nI_dfm5Z5otLo8sw5brBOIIKpJ1nM": {
-      "name": "img-20260928-183440-00-031-1sP4nI_d.jpg",
-      "dir": "social-drive",
-      "driveName": "IMG_20260928_183440_00_031.insp",
-      "bytes": 15631370,
-      "createdTime": "2026-10-14T16:11:15.618Z",
-      "pulledAt": "2026-12-02T22:46:56.791Z"
     },
     "140w-ByjwCS_lDfwD8eRAWuaVGbDjiFcQ": {
       "name": "img-20261002-173029-00-062-140w-Byj.jpg",
@@ -2430,6 +2366,54 @@
       "clips": 4,
       "rules": 2,
       "at": "2026-12-02T23:28:04.623Z"
+    },
+    "13_iggiEuNa5mIm6XLJB4Wfj1YcHd4KE3": {
+      "name": "DJI_20261030173535_0014_D.MP4",
+      "clips": 2,
+      "rules": 2,
+      "at": "2026-12-02T23:39:51.410Z"
+    },
+    "1zAa_vcjunrghKO5Bn-Z4yCYw8FaIPNjb": {
+      "name": "DJI_20261030173408_0013_D.MP4",
+      "clips": 2,
+      "rules": 2,
+      "at": "2026-12-02T23:47:21.366Z"
+    },
+    "1kiakKCBc57xL2NvFfv3gwlc2HF4s9--e": {
+      "name": "DJI_20261030173351_0012_D.MP4",
+      "clips": 1,
+      "rules": 2,
+      "at": "2026-12-02T23:49:00.180Z"
+    },
+    "1yQ3P8ElSPTDRk35-knN_VXUqC7ZXyO9v": {
+      "name": "DJI_20261030173226_0011_D.MP4",
+      "clips": 2,
+      "rules": 2,
+      "at": "2026-12-02T23:56:16.966Z"
+    },
+    "13IYBFIAeIu412HgkykXjEiAERrh0-OGx": {
+      "name": "DJI_20261030170253_0006_D.MP4",
+      "clips": 2,
+      "rules": 2,
+      "at": "2026-12-03T00:01:23.882Z"
+    },
+    "15MzpBpXhR1CBIk1ik99nmVx1dExQf8rF": {
+      "name": "DJI_20261030173040_0008_D.MP4",
+      "clips": 2,
+      "rules": 2,
+      "at": "2026-12-03T00:06:57.170Z"
+    },
+    "1XWqgmKB1zDiIOz0Ae7NT2Xp_p-tbOSqO": {
+      "name": "DJI_20261030173155_0010_D.MP4",
+      "clips": 2,
+      "rules": 2,
+      "at": "2026-12-03T00:10:09.794Z"
+    },
+    "1XHT-gIkZ57Y6-F8pBhqT-FGj5CpZ1hxc": {
+      "name": "DJI_20261030170206_0005_D.MP4",
+      "clips": 2,
+      "rules": 2,
+      "at": "2026-12-03T00:14:45.028Z"
     }
   }
 }
