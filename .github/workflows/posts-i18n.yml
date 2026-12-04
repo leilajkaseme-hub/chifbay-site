@@ -91,6 +91,8 @@ jobs:
           node scripts/add-brand-mentions.mjs --write
           # the menu in the new page's own language (the model copies the English one)
           node scripts/set-main-nav.mjs --write --skip '^(?!(fr|de|pt|es|it)/posts/)'
+          # the Re:solve credit in the new page's own language (the model copies the English footer)
+          node scripts/add-rs-credit.mjs --write
           node scripts/sitemap-lastmod.mjs --write
 
       # A run that translated nothing new must not create an empty commit —

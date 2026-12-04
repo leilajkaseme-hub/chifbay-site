@@ -32,6 +32,10 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node i18n-build.mjs
 
+      # the Re:solve credit in each page's own language
+      - name: Re:solve credit in the footer
+        run: node scripts/add-rs-credit.mjs --write
+
       - name: Publish translations live
         run: |
           git config user.name "github-actions[bot]"

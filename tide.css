@@ -757,3 +757,22 @@ a.bcard:hover h3{color:#104a7c}
   [data-lzbg].lzin,:root:not([data-theme]) [data-lzbg]{background-image:var(--bgw,var(--bg))!important}
 }
 picture{display:contents}
+
+/* « Website by Re:solve » credit (scripts/add-rs-credit.mjs), the last item of the footer's
+   bottom strip. Small and calm: the line in the footer's muted colour, the wordmark in its
+   text colour, the colon in Re:solve blue (lighter on the dark theme). */
+.rs-credit{display:inline-flex;align-items:center;gap:8px;margin-left:auto;color:var(--muted);
+  font-family:var(--sans);font-size:.78rem;line-height:1;text-decoration:none;white-space:nowrap}
+.rs-credit .rs-logo{display:block;height:15px;width:auto;color:var(--paper);transition:transform .25s var(--t-ease)}
+.rs-credit .rs-c{fill:#7aa2ff}
+:root[data-theme="light"] .rs-credit .rs-c{fill:#0055ff}
+.rs-credit:hover span,.rs-credit:focus-visible span{color:var(--paper);text-decoration:underline}
+.rs-credit:hover .rs-logo,.rs-credit:focus-visible .rs-logo{transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){.rs-credit .rs-logo{transition:none}}
+@media(max-width:620px){.fbot .rs-credit{margin-left:0;margin-top:6px}}
+/* room under the strip, so the floating WhatsApp button and « Leave a review » pill never sit
+   on the credit (or on the copyright line) when the page is scrolled to the very bottom */
+footer,.atlas footer{padding-bottom:96px}
+/* pages with no footer (404): a slim centred strip */
+.rs-foot{display:flex;justify-content:center;padding:28px 20px 96px}
+.rs-foot .rs-credit{margin:0}

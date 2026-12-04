@@ -87,6 +87,7 @@ jobs:
           node scripts/build-blog-index.mjs
           node scripts/add-money-links.mjs --write
           node scripts/add-brand-mentions.mjs --write
+          node scripts/add-rs-credit.mjs --write
           node scripts/sitemap-lastmod.mjs --write
           if grep -q "FAILED" native.log; then echo "::warning::some articles were refused, see the log"; fi
 
