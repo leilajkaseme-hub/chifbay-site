@@ -811,7 +811,10 @@
       "source": "7_Madeira_Melhores_Momentos.mp4",
       "driveId": "1MXZ4VLb_EuCCWGvRvD9swez3nkTKMQ52",
       "added": "2026-12-02T22:48:11.426Z",
-      "shot": "2026-10-31T16:27:59.000Z"
+      "shot": "2026-10-31T16:27:59.000Z",
+      "used": {
+        "story": 1796363000053
+      }
     },
     {
       "clip": "ig/reel-1MXZ4VLb-2.mp4",
@@ -837,7 +840,10 @@
       "source": "6_Rumo_ao_Funchal.mp4",
       "driveId": "1sDWftDicRJMg2QNCU1UJrJ7q0pskuGmM",
       "added": "2026-12-02T22:49:03.830Z",
-      "shot": "2026-10-31T16:08:12.000Z"
+      "shot": "2026-10-31T16:08:12.000Z",
+      "used": {
+        "story": 1796363000057
+      }
     },
     {
       "clip": "ig/reel-1sDWftDi-2.mp4",
