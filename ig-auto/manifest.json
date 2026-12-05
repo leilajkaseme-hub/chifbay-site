@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T21:12:08.565Z",
+ "generated_at": "2026-12-05T13:58:36.467Z",
  "items": [
   {
    "id": "r15-daytrip",
@@ -864,6 +864,53 @@
    "template": null,
    "priority": 0,
    "created": "2026-12-04T05:43:20.057Z"
+  },
+  {
+   "id": "20261205135833-ddc9",
+   "kind": "feed",
+   "media": "photo",
+   "caption": "Behind the scenes: the skipper, the route, reading the sea that morning.\n\nPrivate boat from Funchal, skipper included, five guests maximum.\n\nBook direct on chifbay.com",
+   "hashtags": [
+    "#madeiraportugal",
+    "#portugal",
+    "#seaday",
+    "#privateboatmadeira",
+    "#skipper",
+    "#localbusiness",
+    "#slowtravel"
+   ],
+   "cover": "https://chifbay.com/ig/20261205135833-ddc9-1.jpg",
+   "video": null,
+   "slides": [
+    "https://chifbay.com/ig/20261205135833-ddc9-1.jpg",
+    "https://chifbay.com/ig/20261205135833-ddc9-2.jpg",
+    "https://chifbay.com/ig/20261205135833-ddc9-3.jpg",
+    "https://chifbay.com/ig/20261205135833-ddc9-4.jpg"
+   ],
+   "plan_index": null,
+   "set": null,
+   "alt": null,
+   "title": null,
+   "template": null,
+   "priority": 0,
+   "created": "2026-12-05T13:58:36.458Z"
+  },
+  {
+   "id": "20261205135836-cab5",
+   "kind": "story",
+   "media": "video",
+   "caption": "",
+   "hashtags": [],
+   "cover": "https://chifbay.com/ig/reel-1Hru_WFe-1.jpg",
+   "video": "https://chifbay.com/ig/reel-1Hru_WFe-1.mp4",
+   "slides": [],
+   "plan_index": null,
+   "set": null,
+   "alt": null,
+   "title": null,
+   "template": null,
+   "priority": 0,
+   "created": "2026-12-05T13:58:36.465Z"
   }
  ]
 }

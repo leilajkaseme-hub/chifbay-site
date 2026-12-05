@@ -869,7 +869,10 @@
       "source": "3_Aniversario_33_Anos.mp4",
       "driveId": "1Hru_WFem3y5IBczvfzyssbzcnLFQHmsC",
       "added": "2026-12-02T22:49:58.908Z",
-      "shot": "2026-10-31T16:06:34.000Z"
+      "shot": "2026-10-31T16:06:34.000Z",
+      "used": {
+        "story": 1796479116465
+      }
     },
     {
       "clip": "ig/reel-1Hru_WFe-2.mp4",
