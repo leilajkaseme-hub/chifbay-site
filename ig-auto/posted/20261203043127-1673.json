@@ -9,5 +9,14 @@
   "url": "https://chifbay.com/ig/reel-15MzpBpX-1.mp4",
   "cover_url": "https://chifbay.com/ig/reel-15MzpBpX-1.jpg",
   "angle": "video",
-  "priority": 0
+  "priority": 0,
+  "posted_at": "2026-12-05T20:45:15.839Z",
+  "result": {
+    "transport": "graph",
+    "media_id": "18029012051950595",
+    "confirmed": true,
+    "permalink": "https://www.instagram.com/stories/chifbay/4045686882691316880",
+    "media_type": "VIDEO",
+    "timestamp": "2026-12-05T20:45:11+0000"
+  }
 }
