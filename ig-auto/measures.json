@@ -2212,6 +2212,20 @@
     "follows": 0,
     "profile_visits": 0,
     "ig_reels_avg_watch_time": null
+   },
+   "d7": {
+    "at": "2026-12-05T15:36:39.351Z",
+    "age_hours": 188,
+    "reach": 35,
+    "views": 109,
+    "likes": 4,
+    "comments": 1,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 5,
+    "follows": 0,
+    "profile_visits": 0,
+    "ig_reels_avg_watch_time": null
    }
   },
   "18110373599637010": {
@@ -2237,7 +2251,17 @@
     "profile_visits": 1,
     "ig_reels_avg_watch_time": null
    }
+  },
+  "18104905814413947": {
+   "posted_at": "2026-12-04T19:21:23+0000",
+   "permalink": "https://www.instagram.com/p/DgicWmZDZuS/",
+   "type": "carousel",
+   "ours": {
+    "id": "20261114115432-9e56",
+    "format": null,
+    "source": "library"
+   }
   }
  },
- "updated_at": "2026-12-04T14:49:44.517Z"
+ "updated_at": "2026-12-05T15:36:39.351Z"
 }
