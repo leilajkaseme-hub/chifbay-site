@@ -36167,7 +36167,7 @@
    "created": "2026-12-03",
    "md5": "839080b3a9b9253eb24abffcdfe0957b",
    "version": 1,
-   "scanned_at": "2026-12-04T17:35:50Z",
+   "scanned_at": "2026-12-05T17:31:30Z",
    "w": 1920,
    "h": 1080,
    "fps": 30.0,
@@ -36694,8 +36694,120 @@
      100
     ]
    },
-   "error": "'list' object has no attribute 'get'",
-   "tries": 1
+   "boat": true,
+   "camera": "edit",
+   "light": "overcast",
+   "summary": "Edited compilation of drone shots featuring the boat at sea and dramatic Madeira coastal cliffs.",
+   "model": "gemini-3.6-flash",
+   "moments": [
+    {
+     "start": 0.0,
+     "end": 3.5,
+     "peak": 1.5,
+     "score": 7,
+     "hook": 7,
+     "what": "Topdown drone view of the white motorboat floating on clear deep blue ocean.",
+     "tags": [
+      "boat_hero",
+      "aerial",
+      "topdown",
+      "calm"
+     ],
+     "x": 0.35,
+     "x2": 0.45,
+     "people": "medium",
+     "issues": []
+    },
+    {
+     "start": 3.5,
+     "end": 11.0,
+     "peak": 7.0,
+     "score": 7,
+     "hook": 6,
+     "what": "High drone shot orbiting around the boat drifting in open sea.",
+     "tags": [
+      "boat_hero",
+      "aerial",
+      "open_sea",
+      "orbit"
+     ],
+     "x": 0.5,
+     "x2": 0.5,
+     "people": "medium",
+     "issues": []
+    },
+    {
+     "start": 11.0,
+     "end": 19.5,
+     "peak": 15.0,
+     "score": 8,
+     "hook": 7,
+     "what": "Topdown drone overhead shot of the boat gently rotating on the calm water surface.",
+     "tags": [
+      "boat_hero",
+      "aerial",
+      "topdown",
+      "calm"
+     ],
+     "x": 0.45,
+     "x2": 0.45,
+     "people": "medium",
+     "issues": []
+    },
+    {
+     "start": 19.5,
+     "end": 33.5,
+     "peak": 26.0,
+     "score": 7,
+     "hook": 6,
+     "what": "Drone panning shot across dramatic vertical volcanic cliffs along the Madeira coast.",
+     "tags": [
+      "aerial",
+      "cliffs",
+      "reveal"
+     ],
+     "x": 0.5,
+     "x2": 0.5,
+     "people": "none",
+     "issues": []
+    },
+    {
+     "start": 39.5,
+     "end": 46.0,
+     "peak": 43.0,
+     "score": 6,
+     "hook": 5,
+     "what": "Panoramic drone shot moving along dark sea and steep coastal cliffs under cloudy skies.",
+     "tags": [
+      "aerial",
+      "cliffs",
+      "open_sea"
+     ],
+     "x": 0.5,
+     "x2": 0.5,
+     "people": "none",
+     "issues": []
+    },
+    {
+     "start": 59.5,
+     "end": 85.33,
+     "peak": 63.0,
+     "score": 8,
+     "hook": 8,
+     "what": "Direct topdown view of the boat deck with passengers sunbathing and chatting.",
+     "tags": [
+      "boat_hero",
+      "aerial",
+      "topdown",
+      "guests_happy",
+      "couple"
+     ],
+     "x": 0.5,
+     "x2": 0.5,
+     "people": "medium",
+     "issues": []
+    }
+   ]
   }
  }
 }
