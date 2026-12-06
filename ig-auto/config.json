@@ -53,6 +53,8 @@
   "story_reuse_days": 21,
   "_comment_approval": "Since the audit of 2 Oct 2026 the account runs on its own: require_approval false. A post goes out when it passed its checks (Reels: make.py validate(); photos: the top-up checks). Theo keeps a veto ('skipped' on the portal or the board), can pin a post to a day ('approved'), and has an emergency pause (portal button, board, or a PAUSE file in ig-auto). Nothing posts when the pause and veto list cannot be read.",
   "require_approval": false,
+  "_comment_hand_picked": "Since 6 Dec 2026 (Theo: « stop posting random photos / videos, our stories / videos have to be chosen meticulously »): only queue items with hand_picked true go out, the top-up adds nothing, Reels from reels-plan.json are left out, and a day with nothing hand-picked is quiet. Approved shorts (shorts-post.mjs) are unchanged: they were already approved one by one.",
+  "hand_picked_only": true,
   "approvals_url": "https://chifbay-booking-api.chifandcopt.workers.dev/v1/ig/approvals",
   "_comment_reels": "Reels are cut on the Mac from client footage (stores/chifbay/reels/make.py -> reels-plan.json, with checks) and published by the robot through the API, with the clean cover as cover_url and our own sound (sea or the clip's own). Test formats (split) stay out of the rotation unless allow_test_reels is true. auto_feed_reels false keeps the old silent 6 s clips out of the queue.",
   "auto_feed_reels": false,

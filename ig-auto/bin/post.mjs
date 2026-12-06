@@ -105,7 +105,11 @@ async function main() {
     return;
   }
 
-  const queue = listQueue(KIND);
+  // Hand-picked mode (Theo, 6 Dec 2026: « our stories / videos have to be chosen
+  // meticulously »): only items marked hand_picked go out, no Reel from the auto
+  // plan, and an empty day is quiet, not an alert.
+  const handOnly = config.hand_picked_only === true;
+  const queue = listQueue(KIND).filter((i) => !handOnly || i.hand_picked === true);
   let item;
   if (config.require_approval !== false) {
     // The old gated mode: only items Theo approved, on their day.
@@ -145,16 +149,21 @@ async function main() {
     const posted = postedIds();
     if (KIND === "story") {
       item = chooseNext(queue.filter((i) => !ctl.skipped.has(i.id) && !posted.has(i.id)));
+      if (!item && handOnly) {
+        console.log("not posting: no hand-picked story left");
+        console.log("POSTED=false");
+        return;
+      }
       if (!item) {
         await alert("CHIFBAY Instagram story queue is EMPTY", "No story qualified today. Run the top-up workflow.");
         console.log("POSTED=false");
         return;
       }
     } else {
-      const pick = pickFeed({ plan: readReelPlan(), queue, ctl, posted, chooseQueued: chooseNext });
+      const pick = pickFeed({ plan: handOnly ? { reels: [] } : readReelPlan(), queue, ctl, posted, chooseQueued: chooseNext });
       if (!pick.item) {
         console.log(`not posting: ${pick.why}`);
-        if (slotFor() !== "rest") {
+        if (slotFor() !== "rest" && !handOnly) {
           await alert("CHIFBAY Instagram: nothing qualified", `${pick.why}. No filler was posted. Add footage or run the top-up.`);
         }
         console.log("POSTED=false");

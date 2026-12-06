@@ -339,6 +339,12 @@ async function buildOne({ hashes, cooldown, context, kind }) {
 async function main() {
   ensureDirs();
 
+  // Hand-picked mode: nothing is chosen by the robot any more (Theo, 6 Dec 2026).
+  if (config.hand_picked_only === true) {
+    console.log("hand_picked_only: the robot adds nothing, stories and posts are chosen by hand");
+    return;
+  }
+
   // What Theo turned down on the portal leaves the queue, so a fresh one can
   // take its place. If the list cannot be read, nothing is dropped.
   try {

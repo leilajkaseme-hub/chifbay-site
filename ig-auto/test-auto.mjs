@@ -27,14 +27,14 @@ const REEL = (id, extra = {}) => ({
 });
 
 /** A temp copy of ig-auto with an empty history and the given reels. */
-function sandbox({ reels = [REEL("r15-daytrip"), REEL("r01-jump")], queue = [], state = {}, pauseFile = false, shorts = false } = {}) {
+function sandbox({ reels = [REEL("r15-daytrip"), REEL("r01-jump")], queue = [], state = {}, pauseFile = false, shorts = false, hand = false } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "igauto-"));
   for (const f of ["bin", "lib", "config.json", "brand.json", "look.json", "package.json", "test-fake-fetch.mjs"]) {
     cpSync(join(HERE, f), join(dir, f), { recursive: true });
   }
   // These tests are about this robot's own week. reels_by_shorts (Reels posted by bin/shorts-post.mjs) is set per test.
   const cfg = JSON.parse(readFileSync(join(dir, "config.json"), "utf8"));
-  writeFileSync(join(dir, "config.json"), JSON.stringify({ ...cfg, reels_by_shorts: shorts }, null, 2));
+  writeFileSync(join(dir, "config.json"), JSON.stringify({ ...cfg, reels_by_shorts: shorts, hand_picked_only: hand }, null, 2));
   if (existsSync(join(HERE, "node_modules"))) symlinkSync(join(HERE, "node_modules"), join(dir, "node_modules"));
   mkdirSync(join(dir, "queue")); mkdirSync(join(dir, "posted"));
   writeFileSync(join(dir, "ledger.jsonl"), "");
@@ -107,6 +107,32 @@ await check("restart: a second run the same day posts nothing, the next Reel day
   assert.equal(count(again.calls, /media_publish/), 0);
   const wed = await run(dir, "bin/post.mjs", {}, { IG_TODAY: "2026-10-07" });
   assert.equal(wed.ledger.filter((e) => e.ok).map((e) => e.id).join(), "r15-daytrip,r01-jump");
+  rmSync(dir, { recursive: true });
+});
+
+const STORY = (id, extra = {}) => ({
+  id, kind: "story", media: "photo", created: `2026-10-0${id.length % 9}T00:00:00Z`, source: "library", angle: "deck",
+  origin: `stories/${id}.jpg`, image: `stories/${id}.jpg`, url: `https://chifbay.com/stories/${id}.jpg`, ...extra,
+});
+
+await check("hand_picked_only: a random story never goes out, a hand-picked one does", async () => {
+  const dir = sandbox({ hand: true, queue: [STORY("random1"), STORY("picked1", { hand_picked: true })] });
+  const r = await run(dir, "bin/post.mjs", {}, { IG_KIND: "story" });
+  assert.equal(r.code, 0, r.out);
+  assert.equal(count(r.calls, /media_publish/), 1);
+  assert.equal(r.ledger.at(-1).id, "picked1");
+  rmSync(dir, { recursive: true });
+});
+
+await check("hand_picked_only: no Reel from the auto plan, nothing hand-picked = quiet, no alert", async () => {
+  const dir = sandbox({ hand: true, queue: [STORY("random1")] });
+  const feed = await run(dir, "bin/post.mjs", {});
+  assert.equal(count(feed.calls, /media_publish/), 0, feed.out);
+  assert.equal(count(feed.calls, /ntfy/), 0, feed.out);
+  const story = await run(dir, "bin/post.mjs", {}, { IG_KIND: "story" });
+  assert.equal(count(story.calls, /media_publish/), 0, story.out);
+  assert.equal(count(story.calls, /ntfy/), 0, story.out);
+  assert.match(story.out, /no hand-picked story/);
   rmSync(dir, { recursive: true });
 });
 

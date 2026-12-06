@@ -82,7 +82,10 @@ if (!gated) {
     problems.push(`the pause and veto list could not be read (${err.message}), so nothing can post`);
   }
 }
-const reelsLeft = ctl ? qualifiedReels(readReelPlan(), ctl, postedIds(ledger)).length : 0;
+// Hand-picked mode: only hand-picked items count, and a kind with none queued
+// is quiet on purpose (Theo chooses every story and video, 6 Dec 2026).
+const handOnly = config.hand_picked_only === true;
+const reelsLeft = ctl && !handOnly ? qualifiedReels(readReelPlan(), ctl, postedIds(ledger)).length : 0;
 const hoursFor = (kind) => kind === "story"
   ? config.heartbeat_max_hours_since_story ?? maxHours
   : maxHours;
@@ -93,7 +96,7 @@ for (const [kind, target, low] of [
   ["feed", config.queue_target, config.queue_low_alert],
   ["story", config.story_queue_target, config.story_queue_low_alert],
 ]) {
-  const queue = listQueue(kind);
+  const queue = listQueue(kind).filter((i) => !handOnly || i.hand_picked === true);
   const waiting = queue.length + (kind === "feed" ? reelsLeft : 0);
   const last = st[lastPostKey(kind)] ?? null;
   const daysSince = last
@@ -111,8 +114,8 @@ for (const [kind, target, low] of [
     if (overdue.length) {
       problems.push(`${overdue.length} approved ${kind} post(s) are past their day and did not go out`);
     }
-  } else if (ctl?.paused) {
-    // Paused by Theo: silence is the expected result, not a fault.
+  } else if (ctl?.paused || (handOnly && !queue.length)) {
+    // Paused by Theo, or nothing hand-picked for this kind: silence is expected.
   } else if (!last) {
     // Not an alert on a fresh install — there is genuinely nothing to report.
     console.log(`            nothing posted yet — run the ${kind} workflow once to start`);
@@ -126,7 +129,9 @@ for (const [kind, target, low] of [
     problems.push(`no ${kind} post for ${daysSince} days`);
   }
 
-  if (waiting === 0) {
+  if (handOnly && !queue.length) {
+    // Nothing hand-picked queued: not a fault in this mode.
+  } else if (waiting === 0) {
     problems.push(`the ${kind} queue is empty — the next run has nothing to send`);
   } else if (waiting <= low) {
     problems.push(`only ${waiting} ${kind} post(s) left to send`);
