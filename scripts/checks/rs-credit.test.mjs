@@ -10,11 +10,11 @@ const page = (lang) => `<html lang="${lang}"><body><footer><div class="wrap"><di
 const count = (h) => h.split("<!-- rs-credit -->").length - 1;
 const WORD = '<b>Re<span class="rs-dots">:</span>solve</b>';   // the colon in its own span: neon dots (6 Dec 2026)
 
-test("each language gets its own line and resolvestudio.pt link", () => {
+test("each language gets its own line and weresolve.co link", () => {
   const want = {
-    en: ["Website by", "https://resolvestudio.pt/?"], pt: ["Site criado por", "https://resolvestudio.pt/?"],
-    fr: ["Site créé par", "https://resolvestudio.pt/fr/?"], de: ["Website von", "https://resolvestudio.pt/de/?"],
-    es: ["Web creada por", "https://resolvestudio.pt/es/?"], it: ["Sito creato da", "https://resolvestudio.pt/it/?"],
+    en: ["Website by", "https://weresolve.co/?"], pt: ["Site criado por", "https://weresolve.co/?"],
+    fr: ["Site créé par", "https://weresolve.co/fr/?"], de: ["Website von", "https://weresolve.co/de/?"],
+    es: ["Web creada por", "https://weresolve.co/es/?"], it: ["Sito creato da", "https://weresolve.co/it/?"],
   };
   for (const [lang, [line, link]] of Object.entries(want)) {
     const h = withCredit(page(lang));
@@ -42,7 +42,7 @@ test("a page copied from another language gets its own language back", () => {
   const copied = withCredit(page("en")).replace('lang="en"', 'lang="de"');
   const fixed = withCredit(copied);
   assert.equal(count(fixed), 1);
-  assert.ok(fixed.includes(`>Website von ${WORD}</a>`) && fixed.includes("resolvestudio.pt/de/?"));
+  assert.ok(fixed.includes(`>Website von ${WORD}</a>`) && fixed.includes("weresolve.co/de/?"));
 });
 
 test("404 gets a slim strip after its content; pages with no footer stay as they are", () => {
