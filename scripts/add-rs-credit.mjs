@@ -2,6 +2,8 @@
 // add-rs-credit.mjs: the « Website by Re:solve » credit at the bottom of every public page.
 // Re:solve built this site. One small text link in the footer's last row (.fbot), in the page's
 // language: « Website by <b>Re:solve</b> ». Text only, no logo (Theo, 4 Dec 2026: « plus minimaliste »).
+// The colon of « Re:solve » sits in its own span (.rs-dots) for the neon look (Theo, 6 Dec 2026):
+// blue « Re:solve » with black dots on the light footer, white with blue dots on the dark one.
 // It links to resolvestudio.pt, in the page's language when that site has it (fr, de, es, it),
 // else the root (en, pt).
 //
@@ -37,7 +39,7 @@ export const langOf = (html) => (html.match(/<html[^>]*\blang="([a-z]{2})/) || [
 
 export function credit(lang) {
   const href = `https://resolvestudio.pt/${PATH[lang] || ""}?${UTM}`;
-  return `<a class="rs-credit" href="${href}" rel="noopener" target="_blank">${LINE[lang] || LINE.en} <b>Re:solve</b></a>`;
+  return `<a class="rs-credit" href="${href}" rel="noopener" target="_blank">${LINE[lang] || LINE.en} <b>Re<span class="rs-dots">:</span>solve</b></a>`;
 }
 
 // a balanced <div ...> block that starts at index i

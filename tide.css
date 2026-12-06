@@ -764,6 +764,12 @@ picture{display:contents}
 .rs-credit{margin-left:auto;font-family:var(--sans);font-size:.6rem;font-weight:600;letter-spacing:.1em;
   line-height:1.7;color:var(--muted);opacity:.9;text-decoration:none;white-space:nowrap}
 .rs-credit b{font-weight:700}
+/* neon look (Theo, 6 Dec 2026: « white resolve blue dots on dark. blue resolve and black dots on white »).
+   The footer is white by default: blue « Re:solve », black dots. Dark theme: white neon word, blue neon dots. */
+.rs-credit b{color:#0b64ff;text-shadow:0 0 2px rgba(11,100,255,.3),0 0 7px rgba(11,100,255,.3)}
+.rs-credit .rs-dots{color:#0b0d12;text-shadow:none}
+:root[data-theme="dark"] .rs-credit b{color:#fff;text-shadow:0 0 1px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.5),0 0 9px rgba(255,255,255,.25),0 0 16px rgba(200,225,255,.18)}
+:root[data-theme="dark"] .rs-credit .rs-dots{color:#59c6ff;text-shadow:0 0 1px #d6f2ff,0 0 4px #2b9bff,0 0 9px #1a6dff,0 0 15px rgba(26,109,255,.85)}
 .rs-credit:hover,.rs-credit:focus-visible{text-decoration:underline}
 @media(max-width:620px){.fbot .rs-credit{margin-left:0}}
 /* room under the strip, so the floating WhatsApp button and « Leave a review » pill never sit
