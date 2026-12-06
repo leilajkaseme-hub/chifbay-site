@@ -1,0 +1,53 @@
+name: Chifbay Instagram — frames pack for choosing stories
+
+# Manual only. Builds frames, contact sheets and small photos of the whole
+# Drive PUBLISH folder (ig-auto/bin/frames-pack.mjs) and keeps them as a
+# short-lived artifact: the stories are chosen from it by hand (6 Dec 2026).
+on:
+  workflow_dispatch:
+    inputs:
+      every:
+        description: "seconds between frames"
+        default: "3"
+      max:
+        description: "most frames per video"
+        default: "30"
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install deps
+        working-directory: ig-auto
+        run: npm install --no-audit --no-fund
+
+      - name: Install ffmpeg and HEIC tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libheif-examples libheif-plugin-libde265 fonts-dejavu-core
+
+      - name: Build the pack
+        working-directory: ig-auto
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          DRIVE_PUBLISH_FOLDER_ID: ${{ secrets.DRIVE_PUBLISH_FOLDER_ID }}
+          PACK_DIR: ${{ runner.temp }}/pack
+          PACK_EVERY: ${{ inputs.every }}
+          PACK_MAX: ${{ inputs.max }}
+        run: node bin/frames-pack.mjs
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stories-pack
+          path: ${{ runner.temp }}/pack
+          retention-days: 2   # guests' faces: kept only as long as the choice takes
