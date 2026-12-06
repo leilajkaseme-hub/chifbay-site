@@ -12,9 +12,13 @@ on:
       max:
         description: "most frames per video"
         default: "30"
+      resume_run:
+        description: "run id of an earlier pack to complete (empty = start fresh)"
+        default: ""
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   pack:
@@ -35,6 +39,15 @@ jobs:
 
       - name: Install ffmpeg and HEIC tools
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libheif-examples libheif-plugin-libde265 fonts-dejavu-core
+
+      - name: Earlier pack to complete
+        if: inputs.resume_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: stories-pack
+          path: ${{ runner.temp }}/pack
+          run-id: ${{ inputs.resume_run }}
+          github-token: ${{ github.token }}
 
       - name: Build the pack
         working-directory: ig-auto

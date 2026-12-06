@@ -97,15 +97,34 @@ async function walk(folderId, prefix = "") {
 
 const mediaUrl = (id) => `https://www.googleapis.com/drive/v3/files/${id}?alt=media&supportsAllDrives=true`;
 const slug = (s) => s.toLowerCase().replace(/\.[a-z0-9]+$/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
-const isVideo = (f) => /^video\//.test(f.mimeType) || /\.(insv|mp4|mov)$/i.test(f.name);
+// .lrv / .lrf are the cameras' low-quality preview copies of a video: left out.
+const isVideo = (f) => !/\.(lrv|lrf)$/i.test(f.name) && (/^video\//.test(f.mimeType) || /\.(insv|mp4|mov)$/i.test(f.name));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/** Drive answers 403 / 429 when a burst of requests goes too fast: wait and try again (30 s, 60 s, 120 s, 240 s). */
+const BUSY = /\b(403|429|500|502|503)\b/;
+async function retry(what, fn) {
+  for (let k = 0; ; k++) {
+    try { return await fn(); } catch (err) {
+      if (k >= 4 || !BUSY.test(err.message)) throw err;
+      console.log(`  ${what}: ${err.message.slice(-60)}, waiting ${30 * 2 ** k} s`);
+      await sleep(30_000 * 2 ** k);
+    }
+  }
+}
 const isPhoto = (f) => /^image\/(jpeg|heic|heif)$/.test(f.mimeType) || /\.(jpe?g|heic)$/i.test(f.name);
 
 async function probe(id) {
   const r = spawnSync("ffprobe", ["-v", "error", "-headers", `Authorization: Bearer ${await token()}\r\n`,
-    "-show_entries", "stream=index,codec_type,width,height:stream_side_data=rotation:format=duration",
+    "-show_entries", "stream=index,codec_type,width,height,duration:stream_side_data=rotation:format=duration",
     "-of", "json", mediaUrl(id)], { encoding: "utf8", timeout: 120_000 });
   if (r.status !== 0) throw new Error(`ffprobe: ${(r.stderr || "").trim().split("\n").pop()}`);
-  return JSON.parse(r.stdout);
+  const j = JSON.parse(r.stdout);
+  // Insta360 files often carry no container duration: take the stream's.
+  if (!Number(j.format?.duration)) {
+    const d = (j.streams || []).map((x) => Number(x.duration)).find((x) => x > 0);
+    if (d) j.format = { ...j.format, duration: d };
+  }
+  return j;
 }
 
 /** One frame at time t, small, as JPEG. lens = stream index for an .insv (made flat), else null. */
@@ -117,6 +136,7 @@ async function frameAt(id, t, lens, dest) {
     "-ss", String(t), "-i", mediaUrl(id), ...(lens === null ? [] : ["-map", `0:v:${lens}`]),
     "-frames:v", "1", "-vf", vf, "-q:v", "5", dest];
   const r = spawnSync("ffmpeg", args, { encoding: "utf8", timeout: 180_000 });
+  if (r.status !== 0 && BUSY.test(r.stderr || "")) throw new Error(`frame: ${(r.stderr || "").trim().split("\n").pop()}`);
   return r.status === 0 && fs.existsSync(dest);
 }
 
@@ -160,14 +180,20 @@ async function main() {
   const all = await walk(root);
   const videos = all.filter(isVideo), photos = all.filter((f) => !isVideo(f) && isPhoto(f));
   console.log(`${all.length} files: ${videos.length} videos, ${photos.length} photos`);
-  const manifest = { built: new Date().toISOString(), every_seconds: EVERY, videos: [], photos: [], failed: [] };
-  const used = new Set();
+  // Resume: a pack from an earlier run (PACK_DIR already holds it) keeps what it has, only the rest is made.
+  const old = fs.existsSync(path.join(OUT, "manifest.json")) ? JSON.parse(fs.readFileSync(path.join(OUT, "manifest.json"), "utf8")) : null;
+  const manifest = { built: new Date().toISOString(), every_seconds: EVERY, videos: old?.videos ?? [], photos: old?.photos ?? [], failed: [] };
+  const done = new Set([...manifest.videos, ...manifest.photos].map((x) => x.drive_id));
+  const used = new Set([...manifest.videos, ...manifest.photos].map((x) => x.key));
+  let blocked = 0;   // items Drive refused even after waiting; 3 = stop, the rest is made by a resumed run
+  if (old) console.log(`resuming: ${done.size} already in the pack`);
   const uniq = (s) => { let k = s, n = 2; while (used.has(k)) k = `${s}-${n++}`; used.add(k); return k; };
 
   for (const [n, v] of videos.entries()) {
     const key = uniq(slug(v.name));
     try {
-      const p = await probe(v.id);
+      if (done.has(v.id)) continue;
+      const p = await retry("probe", () => probe(v.id));
       const dur = Number(p.format?.duration || 0);
       const vs = (p.streams || []).filter((s) => s.codec_type === "video");
       if (!dur || !vs.length) throw new Error("no duration or no video stream");
@@ -180,7 +206,7 @@ async function main() {
       for (const t of times) for (const lens of lenses) {
         const name = `t${t.toFixed(1).padStart(6, "0")}${lens === null ? "" : `-lens${lens}`}.jpg`;
         const file = path.join(OUT, "frames", key, name);
-        if (await frameAt(v.id, t, lens, file)) {
+        if (await retry("frame", () => frameAt(v.id, t, lens, file))) {
           frames.push({ file, rel: `frames/${key}/${name}`, t, lens, label: `${t.toFixed(1)}s${lens === null ? "" : ` L${lens}`}` });
         }
       }
@@ -193,6 +219,7 @@ async function main() {
       });
       console.log(`[${n + 1}/${videos.length}] ${v.path}: ${frames.length} frames`);
     } catch (err) {
+      if (BUSY.test(err.message) && ++blocked >= 3) { console.log("Drive keeps refusing: stopping, resume later"); break; }
       manifest.failed.push({ name: v.name, drive_path: v.path, why: err.message });
       console.log(`[${n + 1}/${videos.length}] FAILED ${v.path}: ${err.message}`);
     }
@@ -201,10 +228,12 @@ async function main() {
   for (const [n, f] of photos.entries()) {
     const key = uniq(slug(f.name));
     try {
-      const size = await photo(f, path.join(OUT, "photos", `${key}.jpg`));
+      if (done.has(f.id)) continue;
+      const size = await retry("photo", () => photo(f, path.join(OUT, "photos", `${key}.jpg`)));
       manifest.photos.push({ key, name: f.name, drive_path: f.path, drive_id: f.id, trip_day: f.path.split("/")[0],
         file: `photos/${key}.jpg`, ...size });
     } catch (err) {
+      if (BUSY.test(err.message) && ++blocked >= 3) { console.log("Drive keeps refusing: stopping, resume later"); break; }
       manifest.failed.push({ name: f.name, drive_path: f.path, why: err.message });
       console.log(`photo FAILED ${f.path}: ${err.message}`);
     }
