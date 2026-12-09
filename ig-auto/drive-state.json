@@ -3319,6 +3319,52 @@
       "clips": 4,
       "rules": 2,
       "at": "2026-12-08T16:36:00.024Z"
+    },
+    "1wjADFOB2ajYdDhhOM0a988faqIoDuJyg": {
+      "name": "VID_20261002_174038_00_066.insv",
+      "clips": 2,
+      "rules": 2,
+      "at": "2026-12-09T18:23:10.316Z"
+    },
+    "1l84Rlb1kK7ypDW_kGR9i4YHVsUhOi8HJ": {
+      "name": "VID_20261002_174727_00_070.insv",
+      "clips": 2,
+      "rules": 2,
+      "at": "2026-12-09T18:24:09.111Z"
+    },
+    "1hE1bIdX1Nmfuph9dC7tzkCzkSbaooa4J": {
+      "name": "VID_20261002_175611_00_074.insv",
+      "clips": 4,
+      "rules": 2,
+      "at": "2026-12-09T18:34:35.613Z"
+    },
+    "11uUTkf2aUaa8d3_9aXvjqjCJ6wGDuBt5": {
+      "name": "VID_20261002_180306_00_076.insv",
+      "clips": 4,
+      "rules": 2,
+      "at": "2026-12-09T18:51:59.595Z"
+    },
+    "1wJKuSS8GA61nhudGsOvCj21qsgXqeg8w": {
+      "name": "VID_20261002_180731_00_077.insv",
+      "skipped": "too big"
+    },
+    "1CjB81ItMgNNdFpz9FRrb0Vom1K04Jv-Z": {
+      "name": "VID_20260928_183457_00_032.insv",
+      "clips": 3,
+      "rules": 2,
+      "at": "2026-12-09T18:55:47.606Z"
+    },
+    "1oIrgw6nkzpgRmejpxx8Ezk7k0xUOn45f": {
+      "name": "VID_20260928_183616_00_033.insv",
+      "clips": 4,
+      "rules": 2,
+      "at": "2026-12-09T18:58:59.945Z"
+    },
+    "1Z13B3yu6MXP7bpx7UZTIxmIVGYcrO5Iz": {
+      "name": "VID_20260928_185057_00_034.insv",
+      "clips": 4,
+      "rules": 2,
+      "at": "2026-12-09T19:03:15.647Z"
     }
   }
 }
