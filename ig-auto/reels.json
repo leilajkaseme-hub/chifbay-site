@@ -4741,6 +4741,62 @@
       "driveId": "1gRuZyldX3kEN4idZQVacNezwl7_rMhD-",
       "shot": "2026-09-28T12:00:00.000Z",
       "added": "2026-12-11T21:40:55.133Z"
+    },
+    {
+      "clip": "ig/reel-1QRiIgZ5a-1.mp4",
+      "cover": "ig/reel-1QRiIgZ5a-1.jpg",
+      "start": 332,
+      "len": 8,
+      "score": 20.6,
+      "shape": "9:16",
+      "bytes": 5400157,
+      "from360": true,
+      "source": "VID_20260928_193214_00_040.insv",
+      "driveId": "1QRiIgZ5_RQ1iWWB10tUjk1TsleLtxv_a",
+      "shot": "2026-09-28T12:00:00.000Z",
+      "added": "2026-12-12T20:59:00.693Z"
+    },
+    {
+      "clip": "ig/reel-1QRiIgZ5a-2.mp4",
+      "cover": "ig/reel-1QRiIgZ5a-2.jpg",
+      "start": 321,
+      "len": 8,
+      "score": 19.5,
+      "shape": "9:16",
+      "bytes": 5396026,
+      "from360": true,
+      "source": "VID_20260928_193214_00_040.insv",
+      "driveId": "1QRiIgZ5_RQ1iWWB10tUjk1TsleLtxv_a",
+      "shot": "2026-09-28T12:00:00.000Z",
+      "added": "2026-12-12T20:59:00.693Z"
+    },
+    {
+      "clip": "ig/reel-1QRiIgZ5b-1.mp4",
+      "cover": "ig/reel-1QRiIgZ5b-1.jpg",
+      "start": 341.5,
+      "len": 6.8,
+      "score": 24,
+      "shape": "9:16",
+      "bytes": 4731710,
+      "from360": true,
+      "source": "VID_20260928_193214_00_040.insv",
+      "driveId": "1QRiIgZ5_RQ1iWWB10tUjk1TsleLtxv_a",
+      "shot": "2026-09-28T12:00:00.000Z",
+      "added": "2026-12-12T20:59:00.693Z"
+    },
+    {
+      "clip": "ig/reel-1QRiIgZ5b-2.mp4",
+      "cover": "ig/reel-1QRiIgZ5b-2.jpg",
+      "start": 74,
+      "len": 8,
+      "score": 23.1,
+      "shape": "9:16",
+      "bytes": 5464219,
+      "from360": true,
+      "source": "VID_20260928_193214_00_040.insv",
+      "driveId": "1QRiIgZ5_RQ1iWWB10tUjk1TsleLtxv_a",
+      "shot": "2026-09-28T12:00:00.000Z",
+      "added": "2026-12-12T20:59:00.693Z"
     }
   ]
 }
