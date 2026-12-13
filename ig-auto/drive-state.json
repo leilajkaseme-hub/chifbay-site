@@ -2446,17 +2446,21 @@
     },
     "1gMGo-TgitWRFBhqLjujXw8x9GtV8OiA1": {
       "name": "DJI_20260924185451_0079_D.MP4",
-      "clips": 0,
-      "at": "2026-09-30T10:41:09.098Z"
+      "clips": 1,
+      "rules": 2,
+      "at": "2026-12-13T19:29:05.497Z"
     },
     "1Qs5gLKLXNnBpStivKw6QTCpdTPpVLx2-": {
       "name": "DJI_20260924185527_0080_D.MP4",
-      "skipped": "too big"
+      "clips": 2,
+      "rules": 2,
+      "at": "2026-12-13T19:49:12.963Z"
     },
     "1--mKE285UjrN9TD0hP7CTjr9W35Tsu4J": {
       "name": "DJI_20260924185451_0079_D (1).MP4",
-      "clips": 0,
-      "at": "2026-09-30T10:41:11.745Z"
+      "clips": 1,
+      "rules": 2,
+      "at": "2026-12-13T19:49:56.927Z"
     },
     "1ViaZgVT3EHgG-p75duFalHM61B_9M688": {
       "name": "IMG_2789.MOV",
@@ -2681,12 +2685,15 @@
     },
     "1TNTFRaHXQxl7uZqJWQvuyICM1jVkjdeZ": {
       "name": "DJI_20260924185451_0079_D.MP4",
-      "clips": 0,
-      "at": "2026-10-18T09:24:27.493Z"
+      "clips": 1,
+      "rules": 2,
+      "at": "2026-12-13T19:50:41.778Z"
     },
     "1HgzKcdvbdFf5Q50HFepqYeZDXGWVkd5D": {
       "name": "DJI_20260924185527_0080_D.MP4",
-      "skipped": "too big"
+      "clips": 2,
+      "rules": 2,
+      "at": "2026-12-13T20:10:47.525Z"
     },
     "1w_FJU8tG8v1y4EgacmyVQCWB3APJ5dZC": {
       "name": "DJI_20260811102748_0004_D.MP4",
@@ -3443,6 +3450,18 @@
       "clips": 4,
       "rules": 2,
       "at": "2026-12-12T20:59:00.694Z"
+    },
+    "1o_D4ADSsfQdn00H3MRYvZT91ftOdH6n2": {
+      "name": "VID_20260928_202050_00_044.insv",
+      "clips": 2,
+      "rules": 2,
+      "at": "2026-12-13T19:27:26.529Z"
+    },
+    "1WRBgR9I-eYIm4frF0jtyLVqgezmpjykp": {
+      "name": "Chifbay - best of 24 sept 2026 (drone).mp4",
+      "clips": 2,
+      "rules": 2,
+      "at": "2026-12-13T19:28:21.207Z"
     }
   }
 }
