@@ -100,6 +100,7 @@ export function waiting(channel, { days = config.crosspost?.days_back ?? 3, now 
   const seen = new Set();
   return igLedger
     .filter((e) => e.ok && e.id && (e.kind === "feed" || e.kind === "story") && e.transport !== "dry-run")
+    .filter((e) => !e.instagram_only) // approved for Instagram alone
     .filter((e) => now - Date.parse(e.at) < days * 86_400_000)
     .filter((e) => Date.parse(e.at) >= Date.parse(config.crosspost?.since ?? 0)) // nothing from before the channel started
     .filter((e) => (channel === "threads" ? e.kind === "feed" : true))

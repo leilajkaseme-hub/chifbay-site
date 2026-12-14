@@ -16,7 +16,7 @@
 // inside a sensible window costs nothing and looks like a person.
 import {
   alreadyPostedToday, appendLedger, config, ensureDirs, kindOf, lastPostKey,
-  listQueue, markPosted, recentPosts, saveState, today, withLock,
+  listQueue, markPosted, nextDated, recentPosts, saveState, today, withLock,
 } from "../lib/queue.mjs";
 import { assertImageIsLive, findRecentPost, publish, slideUrls, verifyMedia } from "../lib/publish.mjs";
 import { alert, inbox } from "../lib/notify.mjs";
@@ -26,6 +26,9 @@ import { writeManifest } from "../lib/manifest.mjs";
 
 // IG_TEST_FAST is for test-auto.mjs only: same code path, no real waiting.
 const sleep = (ms) => new Promise((r) => setTimeout(r, process.env.IG_TEST_FAST === "1" ? 1 : ms));
+
+/** How early a run may start for a dated item; it then waits for the exact time. */
+const SOON_MS = 20 * 60_000;
 
 const KIND = process.env.IG_KIND === "story" ? "story" : "feed";
 
@@ -109,7 +112,9 @@ async function main() {
   // meticulously »): only items marked hand_picked go out, no Reel from the auto
   // plan, and an empty day is quiet, not an alert.
   const handOnly = config.hand_picked_only === true;
-  const queue = listQueue(KIND).filter((i) => !handOnly || i.hand_picked === true);
+  const all = listQueue(KIND).filter((i) => !handOnly || i.hand_picked === true);
+  // Items with a date never enter the undated rotation: they go out at their time or not at all.
+  const queue = all.filter((i) => !i.due_at);
   let item;
   if (config.require_approval !== false) {
     // The old gated mode: only items Theo approved, on their day.
@@ -147,7 +152,14 @@ async function main() {
       return;
     }
     const posted = postedIds();
-    if (KIND === "story") {
+    // The calendar first. A run may start a few minutes early and wait for the exact time.
+    // GitHub's own timer often fires at night: a late item then waits for the morning.
+    const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: config.timezone, hour: "2-digit", hourCycle: "h23" }).format(new Date()));
+    const awake = process.env.IG_TEST_FAST === "1" || (hour >= 9 && hour < 23);
+    const dated = awake && nextDated(all.filter((i) => !ctl.skipped.has(i.id)), posted, { soonMs: SOON_MS });
+    if (dated) {
+      item = dated;
+    } else if (KIND === "story") {
       item = chooseNext(queue.filter((i) => !ctl.skipped.has(i.id) && !posted.has(i.id)));
       if (!item && handOnly) {
         console.log("not posting: no hand-picked story left");
@@ -183,7 +195,12 @@ async function main() {
   try {
     // Jitter first, then check the image — the wait doubles as extra time for a
     // very recently queued image to finish deploying to Pages.
-    await jitter();
+    if (item.due_at) {
+      const early = Date.parse(item.due_at) - Date.now();
+      if (early > 0) { console.log(`waiting ${Math.ceil(early / 60_000)} min for ${item.due_at}`); await sleep(early); }
+    } else {
+      await jitter();
+    }
     // A dry run is for checking wiring locally, before the image has ever been
     // pushed, so the liveness check would always fail and prove nothing.
     if ((process.env.IG_TRANSPORT || config.transport) !== "dry-run") {
@@ -198,7 +215,12 @@ async function main() {
     // the last attempt went out after all (a timeout can hide a success).
     const startedAt = Date.now();
     let lastErr;
-    for (let attempt = 1; attempt <= 3; attempt++) {
+    // A dated feed post whose record was lost (push refused after publishing) is found by its caption.
+    if (item.due_at && KIND === "feed") {
+      const already = await findRecentPost(item, Date.parse(item.due_at));
+      if (already) result = { transport: "graph", media_id: already, confirmed: true, recovered: true };
+    }
+    for (let attempt = 1; attempt <= 3 && !result; attempt++) {
       try {
         result = await publish(item);
         break;
@@ -252,6 +274,7 @@ async function main() {
     plan_cover: item.plan_cover,
     plan_index: item.plan_index,
     media: item.media ?? "photo",
+    ...(item.instagram_only ? { instagram_only: true } : {}),
     cover_url: item.cover_url,
     slides: (item.slides ?? []).map((s) => s.origin).filter(Boolean),
     ...result,

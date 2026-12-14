@@ -109,6 +109,15 @@ for (const [kind, target, low] of [
   );
 
   const at = lastOkAt(kind);
+  // Calendar items have their own hour: the only fault is one that is late. Older than two days is
+  // let go (a missed story never goes out), or it would alert for ever.
+  const dated = queue.filter((i) => i.due_at);
+  if (dated.length && !ctl?.paused) {
+    const late = dated.map((i) => [i.id, (Date.now() - Date.parse(i.due_at)) / HOUR]).filter(([, h]) => h > 3 && h < 48);
+    for (const [id, h] of late) problems.push(`${kind} ${id} is ${Math.floor(h)} hours late`);
+    console.log(`            calendar: ${dated.length} to come, ${late.length} late`);
+    continue;
+  }
   if (gated) {
     const overdue = queue.filter((i) => approvals?.get(i.id)?.day < today());
     if (overdue.length) {

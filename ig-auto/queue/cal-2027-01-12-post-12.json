@@ -1,0 +1,29 @@
+{
+  "id": "cal-2027-01-12-post-12",
+  "kind": "feed",
+  "media": "photo",
+  "due_at": "2027-01-12T18:00:00.000Z",
+  "caption": "Three, two, one. Straight off the bow in Madeira.\n\nThe Day Trip has a real swim stop, in deep clear water below the cliffs.\n\nJump or ladder, be honest.\n\nDay Trip on chifbay.com, link in bio.",
+  "hashtags": [
+    "#madeira",
+    "#oceanswim",
+    "#boattrip",
+    "#funchal",
+    "#visitmadeira"
+  ],
+  "rendered_caption": "Three, two, one. Straight off the bow in Madeira.\n\nThe Day Trip has a real swim stop, in deep clear water below the cliffs.\n\nJump or ladder, be honest.\n\nDay Trip on chifbay.com, link in bio.\n\n#madeira #oceanswim #boattrip #funchal #visitmadeira",
+  "angle": "swimstop",
+  "origin": "feed-pack/12_post_bow_dive",
+  "note": "12_post_bow_dive",
+  "slides": [
+    {
+      "url": "https://chifbay-ig-media.pages.dev/cal-2027-01-12-post-12-1.jpg",
+      "origin": "feed-pack/feed_fondu/12_post_bow_dive.jpg"
+    }
+  ],
+  "url": "https://chifbay-ig-media.pages.dev/cal-2027-01-12-post-12-1.jpg",
+  "created": "2026-12-14T12:00:00.000Z",
+  "source": "calendar",
+  "hand_picked": true,
+  "instagram_only": true
+}

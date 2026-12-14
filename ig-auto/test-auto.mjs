@@ -136,6 +136,50 @@ await check("hand_picked_only: no Reel from the auto plan, nothing hand-picked =
   rmSync(dir, { recursive: true });
 });
 
+const HOUR = 3_600_000;
+const at = (h) => new Date(Date.now() + h * HOUR).toISOString();
+const DATED = (id, due_at, extra = {}) => ({
+  id, kind: "feed", media: "photo", hand_picked: true, instagram_only: true, created: "2026-12-14T00:00:00Z", source: "calendar", angle: "deck",
+  origin: `plan/${id}.jpg`, url: `https://chifbay.com/plan/${id}.jpg`, caption: id, rendered_caption: `Caption ${id}`, due_at, ...extra,
+});
+
+await check("dated post: nothing before its time, then exactly one, on a rest day too", async () => {
+  const dir = sandbox({ hand: true, queue: [DATED("early", at(5))] });
+  const before = await run(dir, "bin/post.mjs", {}, { IG_TODAY: "2026-10-04" });
+  assert.equal(count(before.calls, /media_publish/), 0, before.out);
+  writeFileSync(join(dir, "queue", "early.json"), JSON.stringify(DATED("early", at(-0.1))));
+  writeFileSync(join(dir, "queue", "next.json"), JSON.stringify(DATED("next", at(-0.05))));
+  const due = await run(dir, "bin/post.mjs", {}, { IG_TODAY: "2026-10-04" });
+  assert.equal(count(due.calls, /media_publish/), 1, due.out);
+  assert.equal(due.ledger.at(-1).id, "early");
+  assert.equal(due.ledger.at(-1).instagram_only, true);
+  const again = await run(dir, "bin/post.mjs", {}, { IG_TODAY: "2026-10-04" });
+  assert.equal(count(again.calls, /media_publish/), 0, again.out);
+  rmSync(dir, { recursive: true });
+});
+
+await check("dated story: an old one never goes out, a new-post one waits for its post", async () => {
+  const story = (id, due, extra) => DATED(id, due, { kind: "story", ...extra });
+  const dir = sandbox({ hand: true, queue: [story("old", at(-49)), story("new", at(0), { after: "thepost" })] });
+  const r = await run(dir, "bin/post.mjs", {}, { IG_KIND: "story" });
+  assert.equal(count(r.calls, /media_publish/), 0, r.out);
+  writeFileSync(join(dir, "ledger.jsonl"), JSON.stringify({ at: at(0), ok: true, kind: "feed", id: "thepost" }) + "\n");
+  const r2 = await run(dir, "bin/post.mjs", {}, { IG_KIND: "story" });
+  assert.equal(count(r2.calls, /media_publish/), 1, r2.out);
+  assert.equal(r2.ledger.at(-1).id, "new");
+  rmSync(dir, { recursive: true });
+});
+
+await check("heartbeat: a calendar item on time is quiet, a late one alerts", async () => {
+  const dir = sandbox({ hand: true, queue: [DATED("soon", at(30))] });
+  const quiet = await run(dir, "bin/heartbeat.mjs", {});
+  assert.equal(count(quiet.calls, /ntfy/), 0, quiet.out);
+  writeFileSync(join(dir, "queue", "late.json"), JSON.stringify(DATED("late", at(-5))));
+  const late = await run(dir, "bin/heartbeat.mjs", {});
+  assert.match(late.out + late.calls, /late is 5 hours late|late is 4 hours late/);
+  rmSync(dir, { recursive: true });
+});
+
 await check("pause from the portal: nothing is published", async () => {
   const dir = sandbox();
   const r = await run(dir, "bin/post.mjs", { paused: true });

@@ -1,6 +1,7 @@
 {
  "_comment": "Posting of the short videos (ig-auto/bin/shorts-post.mjs, workflow shorts-post.yml). live=false: nothing posts. Slots are Madeira time; each day drifts by up to jitter_minutes so the time is not fixed. Only videos approved on the review page go out.",
- "live": true,
+ "live": false,
+ "_comment_live": "Off since 14 Dec 2026: the Instagram calendar (ig-auto/queue/cal-*) fills the grid until 27 Jan 2027. An extra Reel a day would break its order. These videos were already stopped by the PAUSE file since 6 Dec.",
  "timezone": "Atlantic/Madeira",
  "slots": [
   "19:00"

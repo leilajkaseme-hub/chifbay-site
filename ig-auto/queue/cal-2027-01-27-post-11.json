@@ -1,0 +1,41 @@
+{
+  "id": "cal-2027-01-27-post-11",
+  "kind": "feed",
+  "media": "photo",
+  "due_at": "2027-01-27T18:00:00.000Z",
+  "caption": "This is what a day with your friends looks like in Madeira.\n\nFull speed, wet hair, far too much laughing. The whole boat is yours, up to 5 guests, one flat price.\n\nWho is in? Tag your crew.\n\nBook on chifbay.com, link in bio.",
+  "hashtags": [
+    "#madeira",
+    "#friendstrip",
+    "#boatday",
+    "#privateboat",
+    "#funchal"
+  ],
+  "rendered_caption": "This is what a day with your friends looks like in Madeira.\n\nFull speed, wet hair, far too much laughing. The whole boat is yours, up to 5 guests, one flat price.\n\nWho is in? Tag your crew.\n\nBook on chifbay.com, link in bio.\n\n#madeira #friendstrip #boatday #privateboat #funchal",
+  "angle": "onboard",
+  "origin": "feed-pack/11_carousel_charter_day",
+  "note": "11_carousel_charter_day",
+  "slides": [
+    {
+      "url": "https://chifbay-ig-media.pages.dev/cal-2027-01-27-post-11-1.jpg",
+      "origin": "feed-pack/feed_fondu/11_carousel_charter_day/slide_1.jpg"
+    },
+    {
+      "url": "https://chifbay-ig-media.pages.dev/cal-2027-01-27-post-11-2.jpg",
+      "origin": "feed-pack/feed_fondu/11_carousel_charter_day/slide_2.jpg"
+    },
+    {
+      "url": "https://chifbay-ig-media.pages.dev/cal-2027-01-27-post-11-3.jpg",
+      "origin": "feed-pack/feed_fondu/11_carousel_charter_day/slide_3.jpg"
+    },
+    {
+      "url": "https://chifbay-ig-media.pages.dev/cal-2027-01-27-post-11-4.jpg",
+      "origin": "feed-pack/feed_fondu/11_carousel_charter_day/slide_4.jpg"
+    }
+  ],
+  "url": "https://chifbay-ig-media.pages.dev/cal-2027-01-27-post-11-1.jpg",
+  "created": "2026-12-14T12:00:00.000Z",
+  "source": "calendar",
+  "hand_picked": true,
+  "instagram_only": true
+}

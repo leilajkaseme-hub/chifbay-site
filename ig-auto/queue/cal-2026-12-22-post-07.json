@@ -1,0 +1,29 @@
+{
+  "id": "cal-2026-12-22-post-07",
+  "kind": "feed",
+  "media": "photo",
+  "due_at": "2026-12-22T18:00:00.000Z",
+  "caption": "The best table in Funchal moves around.\n\nShade above, cold drinks on the table, open sea behind you. Food and drinks are part of every trip.\n\nLink in bio to pick your date.",
+  "hashtags": [
+    "#madeira",
+    "#funchal",
+    "#boatday",
+    "#privateboat",
+    "#visitmadeira"
+  ],
+  "rendered_caption": "The best table in Funchal moves around.\n\nShade above, cold drinks on the table, open sea behind you. Food and drinks are part of every trip.\n\nLink in bio to pick your date.\n\n#madeira #funchal #boatday #privateboat #visitmadeira",
+  "angle": "onboard",
+  "origin": "feed-pack/07_post_cold_drinks",
+  "note": "07_post_cold_drinks",
+  "slides": [
+    {
+      "url": "https://chifbay-ig-media.pages.dev/cal-2026-12-22-post-07-1.jpg",
+      "origin": "feed-pack/feed_fondu/07_post_cold_drinks.jpg"
+    }
+  ],
+  "url": "https://chifbay-ig-media.pages.dev/cal-2026-12-22-post-07-1.jpg",
+  "created": "2026-12-14T12:00:00.000Z",
+  "source": "calendar",
+  "hand_picked": true,
+  "instagram_only": true
+}

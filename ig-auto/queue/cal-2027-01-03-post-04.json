@@ -1,0 +1,41 @@
+{
+  "id": "cal-2027-01-03-post-04",
+  "kind": "feed",
+  "media": "photo",
+  "due_at": "2027-01-03T18:00:00.000Z",
+  "caption": "The coast of Madeira you cannot see from the road.\n\nGreen terraces, small houses under the cliff, and the light at the end of the day. Swipe to follow the coast with us.\n\nWhich one is your favourite, 1, 2, 3 or 4?\n\nchifbay.com, link in bio.",
+  "hashtags": [
+    "#madeira",
+    "#madeiraisland",
+    "#fajadospadres",
+    "#cabogirao",
+    "#coastline"
+  ],
+  "rendered_caption": "The coast of Madeira you cannot see from the road.\n\nGreen terraces, small houses under the cliff, and the light at the end of the day. Swipe to follow the coast with us.\n\nWhich one is your favourite, 1, 2, 3 or 4?\n\nchifbay.com, link in bio.\n\n#madeira #madeiraisland #fajadospadres #cabogirao #coastline",
+  "angle": "cliffs",
+  "origin": "feed-pack/04_carousel_cliffs_coast",
+  "note": "04_carousel_cliffs_coast",
+  "slides": [
+    {
+      "url": "https://chifbay-ig-media.pages.dev/cal-2027-01-03-post-04-1.jpg",
+      "origin": "feed-pack/feed_fondu/04_carousel_cliffs_coast/slide_2.jpg"
+    },
+    {
+      "url": "https://chifbay-ig-media.pages.dev/cal-2027-01-03-post-04-2.jpg",
+      "origin": "feed-pack/feed_fondu/04_carousel_cliffs_coast/slide_1.jpg"
+    },
+    {
+      "url": "https://chifbay-ig-media.pages.dev/cal-2027-01-03-post-04-3.jpg",
+      "origin": "feed-pack/feed_fondu/04_carousel_cliffs_coast/slide_3.jpg"
+    },
+    {
+      "url": "https://chifbay-ig-media.pages.dev/cal-2027-01-03-post-04-4.jpg",
+      "origin": "feed-pack/feed_fondu/04_carousel_cliffs_coast/slide_4.jpg"
+    }
+  ],
+  "url": "https://chifbay-ig-media.pages.dev/cal-2027-01-03-post-04-1.jpg",
+  "created": "2026-12-14T12:00:00.000Z",
+  "source": "calendar",
+  "hand_picked": true,
+  "instagram_only": true
+}

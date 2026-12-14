@@ -1,0 +1,14 @@
+{
+  "id": "cal-2027-01-02-story",
+  "kind": "story",
+  "media": "video",
+  "due_at": "2027-01-02T12:00:00.000Z",
+  "url": "https://chifbay-ig-media.pages.dev/cal-2027-01-02-story.mp4",
+  "angle": "guests",
+  "origin": "site/ig/stories/s01.mp4",
+  "note": "Le bateau en vitesse, puis les invités",
+  "created": "2026-12-14T12:00:00.000Z",
+  "source": "calendar",
+  "hand_picked": true,
+  "instagram_only": true
+}

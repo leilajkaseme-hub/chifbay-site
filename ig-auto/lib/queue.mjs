@@ -81,6 +81,21 @@ export function listQueue(kind = null) {
     .sort((a, b) => String(a.created).localeCompare(String(b.created)));
 }
 
+/**
+ * Dated items (the calendar Theo approved on 14 Dec 2026) carry `due_at`, an ISO time.
+ * Returns the one to send now, or null. A story only makes sense on its own day, and an
+ * "our new post" story only once that post is out (`after`). A late feed post still goes
+ * out on a later day, oldest first, so one missed evening never breaks the order.
+ */
+export function nextDated(items, posted = new Set(), { now = Date.now(), soonMs = 0 } = {}) {
+  const day = (t) => new Intl.DateTimeFormat("en-CA", { timeZone: config.timezone }).format(new Date(t));
+  return items
+    .filter((i) => i.due_at && !posted.has(i.id) && Date.parse(i.due_at) <= now + soonMs)
+    .filter((i) => kindOf(i) !== "story" || day(i.due_at) === day(now))
+    .filter((i) => !i.after || posted.has(i.after))
+    .sort((a, b) => a.due_at.localeCompare(b.due_at))[0] ?? null;
+}
+
 export function writeItem(item) {
   mkdirSync(QUEUE_DIR, { recursive: true });
   writeFileSync(join(QUEUE_DIR, `${item.id}.json`), JSON.stringify(item, null, 2) + "\n");
