@@ -2,7 +2,7 @@ name: Google Business Profile (reviews, photos, videos, posts)
 
 # The main profile "Chifbay, Marina do Funchal" through the Business Profile API (access granted Oct 2026, project
 # chifbay-gbp). Four times a day: answer new 4 and 5 star reviews (1 to 3 stars go to Theo's phone with a draft).
-# Once a day (the first run that finds nothing sent today; GitHub's clock drifts by hours): 1 good Instagram photo for the gallery, the videos Theo approved on chifbay.com/shorts/review.html, and the
+# Once a day (the first run that finds nothing sent today; GitHub's clock drifts by hours): 1 good Instagram photo for the gallery (3 a day, one per run, while gbp/tiles.json has tiles left), the videos Theo approved on chifbay.com/shorts/review.html, and the
 # day's Journal article as a "What's new" post with a good Instagram photo (gbp/ig-photos.json). Does nothing until GBP_REFRESH_TOKEN exists.
 on:
   schedule:

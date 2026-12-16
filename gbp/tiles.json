@@ -1,0 +1,14 @@
+{
+ "_about": "Poster tiles for the gallery only, never for posts (Theo's OK, 16 Dec 2026). They go up before gbp/ig-photos.json, one per run, 3 a day at most.",
+ "photos": [
+  "social-gbp/tile-01-sunset.jpg",
+  "social-gbp/tile-02-citrus.jpg",
+  "social-gbp/tile-03-zip.jpg",
+  "social-gbp/tile-04-ice.jpg",
+  "social-gbp/tile-05-rocks.jpg",
+  "social-gbp/tile-06-glasses.jpg",
+  "social-gbp/tile-07-salt.jpg",
+  "social-gbp/tile-08-paper-boat.jpg",
+  "social-gbp/tile-09-towel.jpg"
+ ]
+}

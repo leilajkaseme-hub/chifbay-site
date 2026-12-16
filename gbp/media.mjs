@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // media.mjs: add good Instagram photos and approved videos to the main profile (profiles with fresh photos get more calls and routes).
 //
-//   node gbp/media.mjs --photos 1        the next good Instagram photo not yet in the gallery (gbp/ig-photos.json)
+//   node gbp/media.mjs --photos 1        the next picture not yet in the gallery: first the poster tiles (gbp/tiles.json), then
+//                                        the good Instagram photos (gbp/ig-photos.json)
+//   node gbp/media.mjs --daily ...       stop when today's share is up: 3 while there are tiles left (one per run), then 1
 //   node gbp/media.mjs --videos          the short videos Theo approved on the review page, not yet on Google
 //   node gbp/media.mjs --dry ...         say what would go, send nothing
 //
@@ -20,11 +22,11 @@ const MEDIA = "https://chifbay-media.chifandcopt.workers.dev";
 
 const sent = () => new Set(ledger().filter((e) => e.kind === "media" && e.ok).map((e) => e.source));
 
-// Only the good Instagram photos, the same list as the posts; never a raw trip photo (Theo, 16 Dec 2026).
-function photos(n) {
-  const done = sent();
-  return JSON.parse(readFileSync(join(ROOT, "ig-photos.json"), "utf8")).photos.map((p) => `https://chifbay.com/${p.photo}`).filter((u) => !done.has(u)).slice(0, n);
-}
+const list = (file) => JSON.parse(readFileSync(join(ROOT, file), "utf8")).photos.map((p) => `https://chifbay.com/${p.photo ?? p}`);
+const unsent = (file) => { const done = sent(); return list(file).filter((u) => !done.has(u)); };
+
+// The poster tiles first, then only the good Instagram photos, the same list as the posts; never a raw trip photo (Theo, 16 Dec 2026).
+const photos = (n) => [...unsent("tiles.json"), ...unsent("ig-photos.json")].slice(0, n);
 
 async function approvedVideos() {
   const r = await fetch(`${MEDIA}/approvals`, { headers: { Authorization: `Bearer ${syncSecret()}`, "User-Agent": "chifbay-gbp/1.0" } });
@@ -38,8 +40,10 @@ async function approvedVideos() {
 
 async function main() {
   const today = new Date().toISOString().slice(0, 10);
-  if (args.includes("--daily") && ledger().some((e) => e.kind === "media" && e.ok && e.at.slice(0, 10) === today)) {
-    console.log("photos already added today"); return;
+  const share = unsent("tiles.json").length ? 3 : 1;
+  const upToday = ledger().filter((e) => e.kind === "media" && e.ok && e.at.slice(0, 10) === today).length;
+  if (args.includes("--daily") && upToday >= share) {
+    console.log(`photos already added today (${upToday} of ${share})`); return;
   }
   const at = await where();
   const items = photos(nPhotos).map((url) => ({ url, format: "PHOTO" }));
