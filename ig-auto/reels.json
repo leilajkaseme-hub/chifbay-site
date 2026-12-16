@@ -4942,6 +4942,58 @@
       "driveId": "1HgzKcdvbdFf5Q50HFepqYeZDXGWVkd5D",
       "shot": "2026-09-24T12:00:00.000Z",
       "added": "2026-12-13T20:10:47.523Z"
+    },
+    {
+      "clip": "ig/reel-1QqHaHkd-1.mp4",
+      "cover": "ig/reel-1QqHaHkd-1.jpg",
+      "start": 6,
+      "len": 8,
+      "score": 24.9,
+      "shape": "4:5",
+      "bytes": 5414873,
+      "source": "DJI_20260921100338_0078_D.MP4",
+      "driveId": "1QqHaHkdOrCYyZqHG28XBx4SQ6ggQ5Ynr",
+      "shot": "2026-09-21T12:00:00.000Z",
+      "added": "2026-12-16T15:52:17.765Z"
+    },
+    {
+      "clip": "ig/reel-1QqHaHkd-2.mp4",
+      "cover": "ig/reel-1QqHaHkd-2.jpg",
+      "start": 36,
+      "len": 8,
+      "score": 18.1,
+      "shape": "4:5",
+      "bytes": 5201408,
+      "source": "DJI_20260921100338_0078_D.MP4",
+      "driveId": "1QqHaHkdOrCYyZqHG28XBx4SQ6ggQ5Ynr",
+      "shot": "2026-09-21T12:00:00.000Z",
+      "added": "2026-12-16T15:52:17.765Z"
+    },
+    {
+      "clip": "ig/reel-1e-Nx5-Y-1.mp4",
+      "cover": "ig/reel-1e-Nx5-Y-1.jpg",
+      "start": 0.3,
+      "len": 5.3,
+      "score": 4,
+      "shape": "9:16",
+      "bytes": 2865665,
+      "source": "VIDEO-2026-09-20-12-51-16.mp4",
+      "driveId": "1e-Nx5-YMwlfCCm0wMNsdyMiNlYAyYFb4",
+      "shot": "2026-09-20T12:00:00.000Z",
+      "added": "2026-12-16T15:52:26.986Z"
+    },
+    {
+      "clip": "ig/reel-1RMIiqmn-1.mp4",
+      "cover": "ig/reel-1RMIiqmn-1.jpg",
+      "start": 0.3,
+      "len": 6.3,
+      "score": 13.2,
+      "shape": "9:16",
+      "bytes": 4397581,
+      "source": "VIDEO-2026-09-19-21-08-18.mp4",
+      "driveId": "1RMIiqmnYZGiOCT5vP_V2MR-amDZ9VvJr",
+      "shot": "2026-09-19T12:00:00.000Z",
+      "added": "2026-12-16T15:52:38.375Z"
     }
   ]
 }

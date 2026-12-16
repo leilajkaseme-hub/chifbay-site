@@ -2426,13 +2426,15 @@
   "videos": {
     "1RMIiqmnYZGiOCT5vP_V2MR-amDZ9VvJr": {
       "name": "VIDEO-2026-09-19-21-08-18.mp4",
-      "clips": 0,
-      "at": "2026-09-30T10:40:49.892Z"
+      "clips": 1,
+      "rules": 2,
+      "at": "2026-12-16T15:52:38.376Z"
     },
     "1e-Nx5-YMwlfCCm0wMNsdyMiNlYAyYFb4": {
       "name": "VIDEO-2026-09-20-12-51-16.mp4",
-      "clips": 0,
-      "at": "2026-09-30T10:40:50.996Z"
+      "clips": 1,
+      "rules": 2,
+      "at": "2026-12-16T15:52:26.987Z"
     },
     "1oOzCHixg_EoECj_8xamd5_mFH_bdiiRZ": {
       "name": "VIDEO-2026-09-20-12-51-19.mp4",
@@ -2442,7 +2444,8 @@
     "1loLPxi5TKlr4riIPl4nNh7w4V23egIjh": {
       "name": "VIDEO-2026-09-20-12-51-19.mp4",
       "clips": 0,
-      "at": "2026-09-30T10:41:05.527Z"
+      "rules": 2,
+      "at": "2026-12-16T15:52:27.946Z"
     },
     "1gMGo-TgitWRFBhqLjujXw8x9GtV8OiA1": {
       "name": "DJI_20260924185451_0079_D.MP4",
@@ -2592,7 +2595,8 @@
     "1ajP0zjulaMElAVdBfoe6I0g59Tomn6sK": {
       "name": "DJI_20260731104328_0130_D.MP4",
       "clips": 0,
-      "at": "2026-10-15T09:43:49.648Z"
+      "rules": 2,
+      "at": "2026-12-16T15:52:39.971Z"
     },
     "19WCmhNN9PUZChqtQKTipj6gPLRvim7iB": {
       "name": "DJI_20260921095312_0076_D.MP4",
@@ -2651,22 +2655,26 @@
     "1ykPnYgrslX0_aMZxzFZZ4dk66iEdbb7-": {
       "name": "DJI_20260921094926_0069_D.MP4",
       "clips": 0,
-      "at": "2026-10-18T09:00:31.366Z"
+      "rules": 2,
+      "at": "2026-12-16T15:35:57.186Z"
     },
     "1gcjvpju7sECF1JcVFRmZLgXqVd4RI7Ts": {
       "name": "DJI_20260921094949_0071_D.MP4",
       "clips": 0,
-      "at": "2026-10-18T09:00:32.024Z"
+      "rules": 2,
+      "at": "2026-12-16T15:35:57.988Z"
     },
     "1U5VPS9Okgn384YqWq5IVYYsvqWLzDfAJ": {
       "name": "DJI_20260921095135_0074_D.MP4",
       "clips": 0,
-      "at": "2026-10-18T09:00:32.762Z"
+      "rules": 2,
+      "at": "2026-12-16T15:35:58.703Z"
     },
     "1aFxvt2ZrguXmfnAxbDWkQel8qWw7zFJL": {
       "name": "DJI_20260921095124_0073_D.MP4",
       "clips": 0,
-      "at": "2026-10-18T09:00:33.470Z"
+      "rules": 2,
+      "at": "2026-12-16T15:35:59.259Z"
     },
     "1VzTQnDln8DqBJDi85urBBuRD_EwmBsOX": {
       "name": "DJI_20260811102620_0003_D.MP4",
@@ -2680,7 +2688,9 @@
     },
     "1QqHaHkdOrCYyZqHG28XBx4SQ6ggQ5Ynr": {
       "name": "DJI_20260921100338_0078_D.MP4",
-      "skipped": "too big"
+      "clips": 2,
+      "rules": 2,
+      "at": "2026-12-16T15:52:17.768Z"
     },
     "1tS_2QTZr6IpahsjjQ1-jqDTU5PFsyrsP": {
       "name": "DJI_20260811102512_0002_D.MP4",
