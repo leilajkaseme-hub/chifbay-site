@@ -2284,8 +2284,22 @@
     "id": "cal-2026-12-16-post-01",
     "format": null,
     "source": "calendar"
+   },
+   "h24": {
+    "at": "2026-12-16T17:13:06.577Z",
+    "age_hours": 25,
+    "reach": 78,
+    "views": 103,
+    "likes": 6,
+    "comments": 0,
+    "shares": 0,
+    "saved": 1,
+    "total_interactions": 7,
+    "follows": null,
+    "profile_visits": null,
+    "ig_reels_avg_watch_time": 4609
    }
   }
  },
- "updated_at": "2026-12-16T02:18:28.414Z"
+ "updated_at": "2026-12-16T17:13:06.577Z"
 }
