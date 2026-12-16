@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// media.mjs: add real photos and approved videos to the main profile (profiles with fresh photos get more calls and routes).
+// media.mjs: add good Instagram photos and approved videos to the main profile (profiles with fresh photos get more calls and routes).
 //
-//   node gbp/media.mjs --photos 6        the next 6 library photos never sent to Google (social-drive/, real trips)
+//   node gbp/media.mjs --photos 1        the next good Instagram photo not yet in the gallery (gbp/ig-photos.json)
 //   node gbp/media.mjs --videos          the short videos Theo approved on the review page, not yet on Google
 //   node gbp/media.mjs --dry ...         say what would go, send nothing
 //
@@ -14,20 +14,16 @@ import { ROOT, api, ledger, record, syncSecret, v4, where } from "./lib.mjs";
 
 const args = process.argv.slice(2);
 const DRY = args.includes("--dry");
-const nPhotos = args.includes("--photos") ? Number(args[args.indexOf("--photos") + 1] || 6) : 0;
+const nPhotos = args.includes("--photos") ? Number(args[args.indexOf("--photos") + 1] || 1) : 0;
 const SITE = join(ROOT, "..");
 const MEDIA = "https://chifbay-media.chifandcopt.workers.dev";
 
 const sent = () => new Set(ledger().filter((e) => e.kind === "media" && e.ok).map((e) => e.source));
 
-// Only the hand-checked real photos of gbp/photos.json: social-drive also holds AI renders, never for Google.
-export function realPhotos() {
-  return JSON.parse(readFileSync(join(ROOT, "photos.json"), "utf8")).photos.map((p) => (p.startsWith("https://") ? p : `https://chifbay.com/${p}`));
-}
-
+// Only the good Instagram photos, the same list as the posts; never a raw trip photo (Theo, 16 Dec 2026).
 function photos(n) {
-  const done = new Set([...sent(), ...ledger().filter((e) => e.kind === "post").map((e) => e.photo)]);
-  return realPhotos().filter((u) => !done.has(u)).slice(0, n);
+  const done = sent();
+  return JSON.parse(readFileSync(join(ROOT, "ig-photos.json"), "utf8")).photos.map((p) => `https://chifbay.com/${p.photo}`).filter((u) => !done.has(u)).slice(0, n);
 }
 
 async function approvedVideos() {

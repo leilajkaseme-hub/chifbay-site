@@ -61,6 +61,6 @@ for name, cy, tags in PHOTOS:
     file = f"{OUT}/{name.replace('cal-', 'ig-')}.jpg"
     im.crop((0, top, w, top + ch)).resize((1200, 900), Image.LANCZOS).save(file, quality=88, optimize=True, progressive=True)
     out.append({"photo": file, "tags": tags.split()})
-json.dump({"_about": "Photos of the Google posts: the good Instagram posts and stories, cut to 4:3 (Theo, 16 Dec 2026: never the raw trip photos). Made by gbp/ig-photos.py, do not edit by hand.",
+json.dump({"_about": "Photos of the Google posts and gallery: the good Instagram posts and stories, cut to 4:3 (Theo, 16 Dec 2026: never the raw trip photos). Made by gbp/ig-photos.py, do not edit by hand.",
            "photos": out}, open("gbp/ig-photos.json", "w"), ensure_ascii=False, indent=1)
 print(len(out), "photos,", sum(os.path.getsize(p["photo"]) for p in out) // 1024, "KB")

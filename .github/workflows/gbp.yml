@@ -2,7 +2,7 @@ name: Google Business Profile (reviews, photos, videos, posts)
 
 # The main profile "Chifbay, Marina do Funchal" through the Business Profile API (access granted Oct 2026, project
 # chifbay-gbp). Four times a day: answer new 4 and 5 star reviews (1 to 3 stars go to Theo's phone with a draft).
-# Once a day (the first run that finds nothing sent today; GitHub's clock drifts by hours): 3 real trip photos, the videos Theo approved on chifbay.com/shorts/review.html, and the
+# Once a day (the first run that finds nothing sent today; GitHub's clock drifts by hours): 1 good Instagram photo for the gallery, the videos Theo approved on chifbay.com/shorts/review.html, and the
 # day's Journal article as a "What's new" post with a good Instagram photo (gbp/ig-photos.json). Does nothing until GBP_REFRESH_TOKEN exists.
 on:
   schedule:
@@ -58,7 +58,7 @@ jobs:
         run: node gbp/reviews.mjs $DRY
       - name: Photos and approved videos
         if: steps.on.outputs.on == 'yes' && (env.WHAT == 'scheduled' || env.WHAT == 'media' || env.WHAT == 'all')
-        run: node gbp/media.mjs --photos 3 --videos --daily $DRY
+        run: node gbp/media.mjs --photos 1 --videos --daily $DRY
       - name: Post of the day
         if: steps.on.outputs.on == 'yes' && (env.WHAT == 'scheduled' || env.WHAT == 'post' || env.WHAT == 'all')
         run: node gbp/post.mjs --journal $DRY
