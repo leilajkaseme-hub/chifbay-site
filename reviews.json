@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T07:16:37.583Z",
+  "updatedAt": "2026-12-17T07:16:47.187Z",
   "aggregate": {
     "rating": 5,
     "count": 65
@@ -12,7 +12,7 @@
       "author": "Stacey James-Thong",
       "country": "",
       "countryFlag": "",
-      "date": "2026-11-16",
+      "date": "2026-11-17",
       "text": "Fantastic boat trip from start to finish! The boat itself was lovely, the crew were so friendly, and there was a great selection of drinks and snacks on board. We loved having access to paddle boards and snorkels, plenty of relaxed swimming time, and some incredible views along the way. The information about the local area was really interesting too. Highly recommend! 🚤☀️🌊",
       "photos": [
         "assets/reviews/google/google-d2f320972758e0fa-1.jpg",
@@ -35,7 +35,7 @@
       "author": "Guilherme Nóbrega",
       "country": "",
       "countryFlag": "",
-      "date": "2026-10-17",
+      "date": "2026-10-18",
       "text": "Absolutely amazing experience from start to finish! 🌅 The boat trip to watch the sunset was beautiful, and everything was perfect. The service was impeccable, and the whole team was incredibly friendly, welcoming and attentive. They made us feel very comfortable and made the experience even more special. I highly recommend this experience to anyone looking for a beautiful and memorable way to enjoy the sunset! ✨🚤🌅",
       "photos": [
         "assets/reviews/google/google-cf87487c54baa661-1.jpg"
@@ -355,6 +355,27 @@
       "translation": null
     },
     {
+      "id": "google-e1707c388194f625",
+      "source": "google",
+      "rating": 5,
+      "author": "Lane End Chandlery",
+      "country": "",
+      "countryFlag": "",
+      "date": "2026-08-19",
+      "text": "What a wonderful day! We opted for the three hour trip which was very reasonably priced. Luigi and family (including Dad who made the best Guacamole ever - secret ingredient honey!) were so friendly and welcoming and couldn’t do enough for us. We saw some sights, swam in the sea with the SUP board and snorkels, had a lovely lunch and as many drinks as we wanted. The boat itself was pristine - the best boat for this price I have been on. We ended the day at the front of the boat whilst the driver drove us very fast - the kids loved it! Thanks ever so much I would highly recommend but book directly if you can as if you book via a site, they take an exorbitant amount of money. Thanks again! Rebecca and family!",
+      "photos": [
+        "assets/reviews/google/google-e1707c388194f625-1.jpg",
+        "assets/reviews/google/google-e1707c388194f625-2.jpg"
+      ],
+      "tourId": null,
+      "tourName": null,
+      "tourUrl": "https://www.google.com/maps/place/?q=place_id:ChIJLUOnXLFhYAwRzK7dtdeu8Js",
+      "reply": {
+        "text": "Tank you so much, Rebecca, for this wonderful review. The whole Chifbay team was delighted to welcome you and your family on board. Knowing that you had such a great day means a lot to us. We hope to see you again for another aventure Chifbay team⚓️ Chifbay.com"
+      },
+      "translation": null
+    },
+    {
       "id": "google-7b024a0503fbc242",
       "source": "google",
       "rating": 5,
@@ -373,27 +394,6 @@
       "tourUrl": "https://www.google.com/maps/place/?q=place_id:ChIJLUOnXLFhYAwRzK7dtdeu8Js",
       "reply": {
         "text": "Sabrina, it means so much to us that you chose our boat for such a special moment. Congratulations on your engagement 🤗 We’re so happy to have been part of this beautiful memory, and hope to welcome you both back on board one day. The Chifbay team⚓️ Chifbay.com"
-      },
-      "translation": null
-    },
-    {
-      "id": "google-e1707c388194f625",
-      "source": "google",
-      "rating": 5,
-      "author": "Lane End Chandlery",
-      "country": "",
-      "countryFlag": "",
-      "date": "2026-08-18",
-      "text": "What a wonderful day! We opted for the three hour trip which was very reasonably priced. Luigi and family (including Dad who made the best Guacamole ever - secret ingredient honey!) were so friendly and welcoming and couldn’t do enough for us. We saw some sights, swam in the sea with the SUP board and snorkels, had a lovely lunch and as many drinks as we wanted. The boat itself was pristine - the best boat for this price I have been on. We ended the day at the front of the boat whilst the driver drove us very fast - the kids loved it! Thanks ever so much I would highly recommend but book directly if you can as if you book via a site, they take an exorbitant amount of money. Thanks again! Rebecca and family!",
-      "photos": [
-        "assets/reviews/google/google-e1707c388194f625-1.jpg",
-        "assets/reviews/google/google-e1707c388194f625-2.jpg"
-      ],
-      "tourId": null,
-      "tourName": null,
-      "tourUrl": "https://www.google.com/maps/place/?q=place_id:ChIJLUOnXLFhYAwRzK7dtdeu8Js",
-      "reply": {
-        "text": "Tank you so much, Rebecca, for this wonderful review. The whole Chifbay team was delighted to welcome you and your family on board. Knowing that you had such a great day means a lot to us. We hope to see you again for another aventure Chifbay team⚓️ Chifbay.com"
       },
       "translation": null
     },
