@@ -10,5 +10,14 @@
   "created": "2026-12-14T12:00:00.000Z",
   "source": "calendar",
   "hand_picked": true,
-  "instagram_only": true
+  "instagram_only": true,
+  "posted_at": "2026-12-18T12:00:43.737Z",
+  "result": {
+    "transport": "graph",
+    "media_id": "18135931345792003",
+    "confirmed": true,
+    "permalink": "https://www.instagram.com/stories/chifbay/4054844927564727183",
+    "media_type": "VIDEO",
+    "timestamp": "2026-12-18T12:00:37+0000"
+  }
 }
