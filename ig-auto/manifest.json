@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T12:00:43.742Z",
+ "generated_at": "2026-12-19T18:00:56.650Z",
  "items": [
   {
    "id": "r15-daytrip",
@@ -612,34 +612,6 @@
     "at": "2026-10-20T15:09:33"
    },
    "posted": false
-  },
-  {
-   "id": "cal-2026-12-19-post-02",
-   "kind": "feed",
-   "media": "photo",
-   "caption": "Sunset drinks on a private boat in Madeira.\n\nWe leave Funchal 1 h 15 before the sun goes down. You sit, we pour, and the sky does the rest.\n\nSave this for your trip.\n\nSunset Trip on chifbay.com, link in bio.",
-   "hashtags": [
-    "#madeira",
-    "#madeirasunset",
-    "#funchal",
-    "#sunsetcruise",
-    "#boattrip"
-   ],
-   "cover": "https://chifbay-ig-media.pages.dev/cal-2026-12-19-post-02-1.jpg",
-   "video": null,
-   "slides": [
-    "https://chifbay-ig-media.pages.dev/cal-2026-12-19-post-02-1.jpg",
-    "https://chifbay-ig-media.pages.dev/cal-2026-12-19-post-02-2.jpg",
-    "https://chifbay-ig-media.pages.dev/cal-2026-12-19-post-02-3.jpg",
-    "https://chifbay-ig-media.pages.dev/cal-2026-12-19-post-02-4.jpg"
-   ],
-   "plan_index": null,
-   "set": null,
-   "alt": null,
-   "title": null,
-   "template": null,
-   "priority": null,
-   "created": "2026-12-14T12:00:00.000Z"
   },
   {
    "id": "cal-2026-12-19-story",
