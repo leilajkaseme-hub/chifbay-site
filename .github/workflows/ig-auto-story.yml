@@ -65,6 +65,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
+      - name: Apply Feedroom dates before choosing an item
+        working-directory: ig-auto
+        env:
+          FEEDROOM_SYNC: ${{ secrets.FEEDROOM_SYNC }}
+        run: node bin/feedroom.mjs
+
       - name: Post the story
         id: post
         working-directory: ig-auto
@@ -99,6 +105,13 @@ jobs:
           fi
           git commit -m "Instagram story: $(date -u +%Y-%m-%d)"
           scripts/ci-push.sh
+
+      - name: Refresh Feedroom after the record is saved
+        working-directory: ig-auto
+        env:
+          FEEDROOM_SYNC: ${{ secrets.FEEDROOM_SYNC }}
+        run: node bin/feedroom.mjs
+        continue-on-error: true
 
       # Facebook Page and Threads get the same post a minute after Instagram has it. A failure here
       # never fails this job (Instagram is already safe): it is written in crosspost-ledger.jsonl

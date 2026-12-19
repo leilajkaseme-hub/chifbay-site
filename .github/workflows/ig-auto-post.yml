@@ -63,6 +63,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
+      - name: Apply Feedroom dates before choosing an item
+        working-directory: ig-auto
+        env:
+          FEEDROOM_SYNC: ${{ secrets.FEEDROOM_SYNC }}
+        run: node bin/feedroom.mjs
+
       - name: Post to Instagram
         id: post
         working-directory: ig-auto
@@ -95,6 +101,13 @@ jobs:
           fi
           git commit -m "Instagram: posted $(date -u +%Y-%m-%d)"
           scripts/ci-push.sh
+
+      - name: Refresh Feedroom after the record is saved
+        working-directory: ig-auto
+        env:
+          FEEDROOM_SYNC: ${{ secrets.FEEDROOM_SYNC }}
+        run: node bin/feedroom.mjs
+        continue-on-error: true
 
       # No Claude in automatic jobs (Theo, 30 Nov 2026): the `claude` command is not installed, so
       # ig-auto/lib/voice.mjs falls back to the plain adaptation of the Instagram caption. No missed post.
