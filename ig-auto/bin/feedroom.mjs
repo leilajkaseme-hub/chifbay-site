@@ -3,12 +3,15 @@ import {readFileSync,writeFileSync} from "node:fs";
 import {join} from "node:path";
 import {listQueue,writeItem,readLedger} from "../lib/queue.mjs";
 import {pathToFileURL} from "node:url";
+const madeiraTime = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Atlantic/Madeira", hourCycle: "h23", hour: "2-digit", minute: "2-digit", second: "2-digit",
+});
 export function applyDates(rows, dates, write) {
   const updates = [], seen = new Set();
   for (const row of rows) {
     const next = dates[row.id];
     if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:00\.000Z$/.test(next) ||
-        new Date(next).toISOString() !== next || next.slice(10) !== row.due_at.slice(10)) {
+        new Date(next).toISOString() !== next || madeiraTime.format(Date.parse(next)) !== madeiraTime.format(Date.parse(row.due_at))) {
       throw Error("Unexpected Feedroom slot for " + row.id);
     }
     const key = row.kind + next.slice(0,10);
