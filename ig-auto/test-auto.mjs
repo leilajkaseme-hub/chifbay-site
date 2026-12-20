@@ -143,6 +143,27 @@ const DATED = (id, due_at, extra = {}) => ({
   origin: `plan/${id}.jpg`, url: `https://chifbay.com/plan/${id}.jpg`, caption: id, rendered_caption: `Caption ${id}`, due_at, ...extra,
 });
 
+for (const [kind,media] of [["story","video"],["story","photo"],["feed","carousel"],["feed","video"],["feed","photo"]]) {
+  await check("Feedroom "+kind+" "+media+" publishes once without saving private URLs", async()=>{
+    const dir=sandbox({hand:true});
+    const id="fr-"+crypto.randomUUID();
+    writeFileSync(join(dir,"feedroom-slots.json"),JSON.stringify([{id,kind,due_at:at(-0.00001)}]));
+    const env={FEEDROOM_SYNC:"fake",RUNNER_TEMP:dir,IG_KIND:kind};
+    const url="https://feedroom-private.chifandcopt.workers.dev/delivery/"+crypto.randomUUID();
+    const upload={url,media,caption:"Private example",rendered_caption:"Private example",slides:media==="carousel"?[{url,media:"photo"},{url,media:"video"}]:[]};
+    const first=await run(dir,"bin/post.mjs",{upload},env);
+    assert.equal(first.code,0,first.out);
+    assert.equal(count(first.calls,/media_publish/),1,first.out);
+    assert.equal(first.ledger.at(-1).instagram_only,true);
+    assert.equal(first.ledger.at(-1).id,id);
+    assert.ok(!JSON.stringify(first.ledger).includes("delivery/"));
+    if(media==="carousel") assert.ok(first.calls.some(x=>x.includes("video_url") && x.includes("VIDEO")));
+    const again=await run(dir,"bin/post.mjs",{upload},{...env,IG_TODAY:"2026-10-06"});
+    assert.equal(count(again.calls,/media_publish/),0);
+    rmSync(dir,{recursive:true});
+  });
+}
+
 await check("dated post: nothing before its time, then exactly one, on a rest day too", async () => {
   const dir = sandbox({ hand: true, queue: [DATED("early", at(5))] });
   const before = await run(dir, "bin/post.mjs", {}, { IG_TODAY: "2026-10-04" });

@@ -22,6 +22,7 @@ import { assertImageIsLive, findRecentPost, publish, slideUrls, verifyMedia } fr
 import { alert, inbox } from "../lib/notify.mjs";
 import { dueApproved, readApprovals } from "../lib/approval.mjs";
 import { pickFeed, postedIds, readControls, readReelPlan, slotFor } from "../lib/autopilot.mjs";
+import { privateSlots, fetchUpload } from "./feedroom.mjs";
 import { writeManifest } from "../lib/manifest.mjs";
 
 // IG_TEST_FAST is for test-auto.mjs only: same code path, no real waiting.
@@ -112,7 +113,7 @@ async function main() {
   // meticulously »): only items marked hand_picked go out, no Reel from the auto
   // plan, and an empty day is quiet, not an alert.
   const handOnly = config.hand_picked_only === true;
-  const all = listQueue(KIND).filter((i) => !handOnly || i.hand_picked === true);
+  const all = listQueue(KIND).concat(privateSlots(KIND)).filter((i) => !handOnly || i.hand_picked === true);
   // Items with a date never enter the undated rotation: they go out at their time or not at all.
   const queue = all.filter((i) => !i.due_at);
   let item;
@@ -201,6 +202,7 @@ async function main() {
     } else {
       await jitter();
     }
+    if (item.source === "feedroom") Object.assign(item, await fetchUpload(item));
     // A dry run is for checking wiring locally, before the image has ever been
     // pushed, so the liveness check would always fail and prove nothing.
     if ((process.env.IG_TRANSPORT || config.transport) !== "dry-run") {
@@ -240,7 +242,7 @@ async function main() {
     if (!result) throw lastErr;
   } catch (err) {
     // The item stays in the queue on purpose — tomorrow's run picks it up again.
-    const why = String(err?.message ?? err);
+    const why = item.source === "feedroom" ? "Private upload failed. Check the publishing run." : String(err?.message ?? err);
     appendLedger({ ok: false, kind: KIND, id: item.id, error: why });
     await alert(
       `CHIFBAY Instagram ${KIND} FAILED`,
@@ -259,7 +261,7 @@ async function main() {
   }
 
   // A Reel lives in reels-plan.json, not in queue/: the ledger is its record.
-  if (item.source !== "reel") markPosted(item, result);
+  if (item.source !== "reel" && item.source !== "feedroom") markPosted(item, result);
   appendLedger({
     ok: true,
     kind: KIND,
@@ -269,8 +271,8 @@ async function main() {
     source: item.source,
     angle: item.angle,
     hashtags: item.hashtags,
-    caption: item.caption,
-    url: item.url,
+    caption: item.source === "feedroom" ? undefined : item.caption,
+    url: item.source === "feedroom" ? undefined : item.url,
     plan_cover: item.plan_cover,
     plan_index: item.plan_index,
     media: item.media ?? "photo",

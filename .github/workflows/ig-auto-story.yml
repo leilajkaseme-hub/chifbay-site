@@ -83,6 +83,7 @@ jobs:
             ${{ (github.event_name == 'workflow_dispatch'
                  || github.event.schedule == '0 15 * * *') && '1' || '0' }}
           IG_KIND: story
+          FEEDROOM_SYNC: ${{ secrets.FEEDROOM_SYNC }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: |

@@ -1,5 +1,7 @@
 // Feedroom supplies dates only. The reviewed media, captions and publishing controls stay here.
-import {listQueue,writeItem} from "../lib/queue.mjs";
+import {readFileSync,writeFileSync} from "node:fs";
+import {join} from "node:path";
+import {listQueue,writeItem,readLedger} from "../lib/queue.mjs";
 import {pathToFileURL} from "node:url";
 export function applyDates(rows, dates, write) {
   const updates = [], seen = new Set();
@@ -29,13 +31,39 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     result=await fetch("https://feedroom-private.chifandcopt.workers.dev/robot/chifbay",{
     method:"PUT",redirect:"error",signal:AbortSignal.timeout(20000),
     headers:{Authorization:"Bearer "+process.env.FEEDROOM_SYNC,"Content-Type":"application/json"},
-    body:JSON.stringify({rows})
+    body:JSON.stringify({rows,posted:readLedger().filter(x=>x.ok && x.id?.startsWith("fr-")).map(x=>x.id)})
   }).catch(()=>null);
     if(result && result.status<500) break;
   }
   if(!result)throw Error("Calendar sync unavailable");
   if(!result.ok)throw Error("Calendar sync failed: "+result.status);
-  const {dates,rev}=await result.json();
+  const {dates,rev,uploads=[]}=await result.json();
+  if(process.env.RUNNER_TEMP) writeFileSync(join(process.env.RUNNER_TEMP,"feedroom-slots.json"),JSON.stringify(uploads),{mode:0o600});
   const changed=applyDates(rows,dates,writeItem);
+  console.log("Private Feedroom slots: %d",uploads.length);
   console.log("Feedroom revision %d, %d items, %d dates updated",rev,rows.length,changed);
+}
+
+// Only timing and opaque IDs enter the runner before selection. No upload goes into git.
+export function privateSlots(kind) {
+  if(!process.env.FEEDROOM_SYNC) return [];
+  const slots=JSON.parse(readFileSync(join(process.env.RUNNER_TEMP,"feedroom-slots.json"),"utf8"));
+  return slots.filter(x=>x.kind===kind && /^fr-[a-f0-9-]{36}$/i.test(x.id)).map(({id,due_at})=>({
+    id,due_at,kind,source:"feedroom",hand_picked:true,instagram_only:true,origin:"Feedroom",angle:"Instagram"
+  }));
+}
+
+export async function fetchUpload({id,due_at}) {
+  const r=await fetch("https://feedroom-private.chifandcopt.workers.dev/handoff/chifbay",{
+    method:"PUT",redirect:"error",signal:AbortSignal.timeout(20000),
+    headers:{Authorization:"Bearer "+process.env.FEEDROOM_SYNC,"Content-Type":"application/json"},
+    body:JSON.stringify({id,due_at})
+  });
+  if(!r.ok) throw Error("Feedroom media unavailable ("+r.status+")");
+  const data=await r.json();
+  for(const url of [data.url,...data.slides.map(s=>s.url)]) {
+    if(!/^https:\/\/feedroom-private\.chifandcopt\.workers\.dev\/delivery\/[a-f0-9-]{36}$/.test(url)) throw Error("Invalid media URL");
+    if(process.env.GITHUB_ACTIONS) console.log("::add-mask::"+url);
+  }
+  return data;
 }

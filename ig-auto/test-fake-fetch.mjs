@@ -14,6 +14,11 @@ let published = null;
 globalThis.fetch = async (input, init = {}) => {
   const url = new URL(String(input));
   const method = init.method ?? "GET";
+  if (url.hostname === "feedroom-private.chifandcopt.workers.dev") {
+    if(url.pathname === "/handoff/chifbay" && S.upload) return res(S.upload);
+    if(url.pathname.startsWith("/delivery/") && method==="HEAD") return new Response(null,{status:200});
+    throw Error("Unexpected Feedroom call");
+  }
   if (url.hostname === "ntfy.sh") { log(`ntfy ${init.headers?.Title ?? ""}`); return new Response("ok"); }
   if (url.pathname === "/v1/ig/approvals") {
     log("GET approvals");

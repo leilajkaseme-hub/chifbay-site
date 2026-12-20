@@ -184,16 +184,17 @@ async function imageContainer(user, body, alt) {
   }
 }
 
-async function carouselContainer(user, token, urls, caption, alts = []) {
+async function carouselContainer(user, token, urls, caption, alts = [], slides = []) {
   if (urls.length > 10) throw new Error(`a carousel takes at most 10 photos, got ${urls.length}`);
 
   const children = [];
   for (const [i, image_url] of urls.entries()) {
+    const video = slides[i]?.media === "video";
     const child = await imageContainer(user, {
-      image_url,
+      ...(video ? {media_type:"VIDEO",video_url:image_url} : {image_url}),
       is_carousel_item: true,
       access_token: token,
-    }, alts[i]);
+    }, video ? null : alts[i]);
     if (!child.id) throw new Error(`no container id for slide ${i + 1}: ${JSON.stringify(child).slice(0, 200)}`);
     await waitForContainer(child.id, token);
     children.push(child.id);
@@ -247,7 +248,7 @@ async function graph(item) {
     if (!container.id) throw new Error(`no video container id: ${JSON.stringify(container).slice(0, 200)}`);
     await waitForContainer(container.id, token, { timeoutMs: 600_000, everyMs: 10_000 });
   } else if (!isStory && urls.length > 1) {
-    container = { id: await carouselContainer(user, token, urls, item.rendered_caption, urls.map((_, i) => altFor(item, i))) };
+    container = { id: await carouselContainer(user, token, urls, item.rendered_caption, urls.map((_, i) => altFor(item, i)), item.slides) };
   } else {
     const makeImage = (place) => imageContainer(user, {
       image_url: urls[0],
@@ -307,9 +308,12 @@ export async function findRecentPost(item, sinceMs) {
     const hit = (s.data ?? []).find((x) => x.timestamp && after(x.timestamp));
     return hit ? hit.id : null;
   }
-  const head = String(item.rendered_caption ?? "").slice(0, 80);
-  const m = await graphCall(`/${user}/media`, { fields: "id,caption,timestamp", limit: "8", access_token: token }, "GET");
-  const hit = (m.data ?? []).find((x) => x.timestamp && after(x.timestamp) && head && String(x.caption ?? "").startsWith(head));
+  const head = String(item.rendered_caption ?? "").trim().slice(0, 80);
+  const captionless = !head && item.source === "feedroom";
+  const expectedType = item.media === "video" ? "VIDEO" : item.media === "carousel" ? "CAROUSEL_ALBUM" : "IMAGE";
+  const m = await graphCall(`/${user}/media`, { fields: captionless ? "id,caption,timestamp,media_type" : "id,caption,timestamp", limit: "8", access_token: token }, "GET");
+  const hit = (m.data ?? []).find((x) => x.timestamp && after(x.timestamp) &&
+    (captionless ? !x.caption && x.media_type === expectedType : head && String(x.caption ?? "").trim().startsWith(head)));
   return hit ? hit.id : null;
 }
 
