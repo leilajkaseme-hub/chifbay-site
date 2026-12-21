@@ -2308,8 +2308,22 @@
     "id": "cal-2026-12-19-post-02",
     "format": null,
     "source": "calendar"
+   },
+   "h24": {
+    "at": "2026-12-21T15:12:24.152Z",
+    "age_hours": 45,
+    "reach": 24,
+    "views": 83,
+    "likes": 7,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 7,
+    "follows": 0,
+    "profile_visits": 0,
+    "ig_reels_avg_watch_time": null
    }
   }
  },
- "updated_at": "2026-12-20T12:10:39.457Z"
+ "updated_at": "2026-12-21T15:12:24.152Z"
 }
