@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T12:00:44.255Z",
+ "generated_at": "2026-12-22T18:00:10.023Z",
  "items": [
   {
    "id": "r15-daytrip",
@@ -612,31 +612,6 @@
     "at": "2026-10-20T15:09:33"
    },
    "posted": false
-  },
-  {
-   "id": "cal-2026-12-22-post-07",
-   "kind": "feed",
-   "media": "photo",
-   "caption": "The best table in Funchal moves around.\n\nShade above, cold drinks on the table, open sea behind you. Food and drinks are part of every trip.\n\nLink in bio to pick your date.",
-   "hashtags": [
-    "#madeira",
-    "#funchal",
-    "#boatday",
-    "#privateboat",
-    "#visitmadeira"
-   ],
-   "cover": "https://chifbay-ig-media.pages.dev/cal-2026-12-22-post-07-1.jpg",
-   "video": null,
-   "slides": [
-    "https://chifbay-ig-media.pages.dev/cal-2026-12-22-post-07-1.jpg"
-   ],
-   "plan_index": null,
-   "set": null,
-   "alt": null,
-   "title": null,
-   "template": null,
-   "priority": null,
-   "created": "2026-12-14T12:00:00.000Z"
   },
   {
    "id": "cal-2026-12-22-story",

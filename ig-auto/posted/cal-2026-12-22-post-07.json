@@ -25,5 +25,14 @@
   "created": "2026-12-14T12:00:00.000Z",
   "source": "calendar",
   "hand_picked": true,
-  "instagram_only": true
+  "instagram_only": true,
+  "posted_at": "2026-12-22T18:00:10.018Z",
+  "result": {
+    "transport": "graph",
+    "media_id": "18119791330841194",
+    "confirmed": true,
+    "permalink": "https://www.instagram.com/p/DhQpXpOD6eo/",
+    "media_type": "IMAGE",
+    "timestamp": "2026-12-22T18:00:07+0000"
+  }
 }
