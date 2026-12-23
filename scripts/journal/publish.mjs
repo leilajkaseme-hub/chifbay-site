@@ -89,13 +89,15 @@ export function publish({ day = today(), log = console.log, perDay = Number(proc
     return { state: "already", slug: posts[0].slug };
   }
   const items = queueItems().filter((i) => !posts.some((p) => p.slug === i.slug));
-  const item = items.find((i) => i.images) || items[0];
+  // Among the posts of the best priority only: photos never let a general post jump the line.
+  const best = items.filter((i) => (i.meta.priority ?? 3) === (items[0].meta.priority ?? 3));
+  const item = best.find((i) => i.images) || items[0];
   if (!item) { log("EMPTY"); return { state: "empty" }; }
 
   const { slug, dir, meta } = item;
   let html = redate(readFileSync(join(dir, "post.draft"), "utf8"), meta.written, day);
   const entry = { ...meta, date: day };
-  for (const k of ["written", "images", "queued", "imagePrompts", "photo"]) delete entry[k];
+  for (const k of ["written", "images", "queued", "imagePrompts", "photo", "priority"]) delete entry[k];
   if (item.images) {
     mkdirSync(join(ROOT, "assets", "journal"), { recursive: true });
     const alts = [0, 1, 2].map((i) => meta.images?.[i]?.alt || (i ? meta.title : meta.heroAlt || meta.title));

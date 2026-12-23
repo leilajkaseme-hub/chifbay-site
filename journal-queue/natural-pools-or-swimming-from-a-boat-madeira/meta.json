@@ -33,5 +33,6 @@
       "alt": "The lava rock swimming pools of Porto Moniz seen from above"
     }
   ],
-  "set": "boat-60-2"
+  "set": "boat-60-2",
+  "priority": 1
 }

@@ -31,5 +31,6 @@
       "alt": "The new promenade around Marina do Funchal in early morning light"
     }
   ],
-  "set": "boat-60-2"
+  "set": "boat-60-2",
+  "priority": 2
 }

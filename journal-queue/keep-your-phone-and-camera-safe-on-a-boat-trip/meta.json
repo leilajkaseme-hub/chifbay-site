@@ -32,5 +32,6 @@
       "alt": "A small drone hovering above the boat near Cabo Girão to film the trip"
     }
   ],
-  "set": "boat-60-2"
+  "set": "boat-60-2",
+  "priority": 2
 }

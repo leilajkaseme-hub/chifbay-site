@@ -27,7 +27,16 @@ are in `/posts/` and are written in English.
 2. Read `posts/posts.json` — note the recent titles and categories so you do NOT repeat a topic.
 3. Read `assets/blog-manifest.json` — pick ONE image whose `tags` fit your topic. Avoid the
    `heroImage` used by the 2 most recent posts.
-4. Choose a topic in a category you have NOT used recently. Rotate across:
+4. Choose a topic that brings customers, not only readers (Theo, 23 Dec 2026). Blog posts on food, plants and
+   history brought 95% of the Google clicks and about 1% of those readers opened a booking page. Out of every
+   5 posts: 2 honest comparisons (A or B, for someone about to choose), 1 "best X in Y" (a real shortlist with
+   named places), 1 local question about a place on our route or near the marina, 1 free choice from the list
+   below. In a comparison, say plainly when the boat is NOT the right choice. Never make "private boat tour
+   Madeira", "sunset cruise Madeira", "boat trips Madeira" or "boat rental Funchal" the main keyword: the
+   sales pages own those. Put the link to the matching trip page in the first third of the article.
+   In meta.json (queue) set "priority": 1 for comparisons and booking questions, 2 for the coast, the sea and
+   the boat, 3 for the rest: the publisher takes the lowest number first.
+   For the free choice, use a category you have NOT used recently:
    - **Top 10** (ranked list: things to do / viewpoints / beaches / hidden gems / restaurants)
    - **Guide** (best time to visit, getting around, weather, what to pack, neighbourhoods)
    - **What's On** (Madeira news / events / seasonal — **use the WebSearch tool** for current facts)

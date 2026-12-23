@@ -24,11 +24,11 @@ function site() {
 }
 
 /** A queued post made from the latest real article, renamed. */
-function queue(dir, slug, { queued = "2026-10-01T00:00:00Z", photos = false } = {}) {
+function queue(dir, slug, { queued = "2026-10-01T00:00:00Z", photos = false, priority } = {}) {
   const q = join(dir, "journal-queue", slug);
   mkdirSync(q, { recursive: true });
   writeFileSync(join(q, "post.draft"), modelHtml.split(model.slug).join(slug));
-  writeFileSync(join(q, "meta.json"), JSON.stringify({ ...model, slug, written: model.date, queued,
+  writeFileSync(join(q, "meta.json"), JSON.stringify({ ...model, slug, written: model.date, queued, priority,
     images: [{ prompt: "p", alt: "Hero alt" }, { prompt: "p", alt: "Inside one" }, { prompt: "p", alt: "Inside two" }] }));
   if (photos) for (const n of ["hero", "inline-1", "inline-2"]) writeFileSync(join(q, `${n}.jpg`), "jpg");
   return q;
@@ -65,6 +65,13 @@ check("publishes the post that has its photos, dated today, photos wired in", (d
   assert.ok(readFileSync(join(dir, "sitemap.xml"), "utf8").includes("<loc>https://chifbay.com/posts/newer-with-photos</loc>"));
   assert.ok(!existsSync(join(dir, "journal-queue/newer-with-photos")), "queue folder removed");
   assert.ok(existsSync(join(dir, "journal-queue/older-no-photos")), "the other stays queued");
+});
+
+check("a post close to booking goes before an older general one, even one with photos", (dir) => {
+  queue(dir, "general", { queued: "2026-10-01T00:00:00Z", photos: true });
+  queue(dir, "compare", { queued: "2026-10-09T00:00:00Z", priority: 1 });
+  assert.match(run(dir, "2026-10-20").stdout, /PUBLISHED compare/);
+  assert.ok(!("priority" in JSON.parse(readFileSync(join(dir, "posts/posts.json"), "utf8"))[0]), "priority stripped");
 });
 
 check("two posts a day: the second waits until 15:00 UTC, a third never comes", (dir) => {

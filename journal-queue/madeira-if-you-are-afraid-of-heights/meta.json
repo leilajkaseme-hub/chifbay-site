@@ -32,5 +32,6 @@
       "alt": "A road tunnel entrance on Madeira's expressway along the south coast"
     }
   ],
-  "set": "boat-60-2"
+  "set": "boat-60-2",
+  "priority": 2
 }

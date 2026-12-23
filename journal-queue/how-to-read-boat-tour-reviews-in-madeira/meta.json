@@ -32,5 +32,6 @@
       "alt": "A booking confirmation, sunglasses and a hat on a grey boat cushion"
     }
   ],
-  "set": "boat-60-2"
+  "set": "boat-60-2",
+  "priority": 1
 }

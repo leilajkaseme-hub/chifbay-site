@@ -31,5 +31,6 @@
       "alt": "Boat deck at night with a coiled rope and distant fireworks blurred in the background"
     }
   ],
-  "set": "boat-60-2"
+  "set": "boat-60-2",
+  "priority": 2
 }

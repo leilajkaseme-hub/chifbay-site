@@ -8,9 +8,9 @@
 // to the statue, 15 minutes early), route distances (the tide:route block), what is included. Change a fact on the
 // trip pages, change it here. Nothing here about paying or deposits: the booking pages own that.
 
-export function localPages({ ed, opts, feat, faq, reserve, P }) {
+export function localPages({ ed, opts, feat, faq, reserve, prose, CMP_CSS, P }) {
   const de = {
-    slug: "de/bootstour-funchal", lang: "de", group: "local", modified: "2026-11-21",
+    slug: "de/bootstour-funchal", lang: "de", group: "local", modified: "2026-12-23", css: CMP_CSS,
     title: "Bootstour Funchal: privat ab der Marina, ab 400 € | Chifbay",
     description: `Private Bootstour ab Funchal: Start an der Marina do Funchal, Steg C. Tagestour mit Baden um 10:00 oder 14:00, Sonnenuntergang am Abend. Ab ${P.sunset2} € pro Boot.`,
     heroImg: "hero", heroAlt: "Bootstour ab Funchal: das private Chifbay Boot vor der Südküste von Madeira",
@@ -29,13 +29,15 @@ export function localPages({ ed, opts, feat, faq, reserve, P }) {
     crumbs: [["Startseite", "/de/"], ["Erlebnisse", "/de/experiences"], ["Bootstour Funchal", "/de/bootstour-funchal"]],
     sbar: { aria: "Datum wählen", k: "Ab", v: `€${P.sunset2}`, live: "sunset", href: "/book?lang=de", label: "Jetzt buchen" },
     faq: {
-      n: "04", label: "Gut zu wissen", h2: "Fragen zur Bootstour ab Funchal",
+      n: "05", label: "Gut zu wissen", h2: "Fragen zur Bootstour ab Funchal",
       items: [
         ["Wo startet die Bootstour in Funchal?", "An der Marina do Funchal, Steg C, neben der Statue, mitten in der Stadt und wenige Gehminuten von der Altstadt. Bitte seien Sie 15 Minuten vor der Abfahrt da."],
         ["Was kostet eine Bootstour ab Funchal?", `Ein fester Preis für das ganze Boot, bis zu 5 Gäste: ${P.sunset2} € für 2 Std. zum Sonnenuntergang, ${P.sunset25} € für 2,5 Std. (Sonnenuntergang oder Tagestour) und ${P.day3} € für die Tagestour mit 3 Std. Nie pro Person: zu fünft sind es 80 € pro Person für die Abendfahrt.`],
         ["Wann fahren die Boote ab?", "Die Tagestour startet um 10:00 oder 14:00 Uhr. Mit 2,5 Std. sind Sie um 12:30 oder 16:30 Uhr zurück, mit 3 Std. um 13:00 oder 17:00 Uhr. Die Fahrt zum Sonnenuntergang startet 1 Std. 15 Min. vor Sonnenuntergang, gegen 16:45 Uhr im Dezember und 20:00 Uhr im Juni. Der Buchungskalender zeigt die genaue Zeit für Ihr Datum."],
         ["Kann man bei der Bootstour baden?", "Ja, auf der Tagestour: an der Fajã dos Padres (schwimmen, vom Boot springen, Paddleboard) und ein zweites Mal vor Ribeira Brava. Am Abend ist das Wasser zu kalt, die Fahrt zum Sonnenuntergang ist eine reine Fahrt an der Küste."],
         ["Was ist inklusive?", "Essen und Getränke an Bord, auf beiden Touren. Auf jeder Fahrt außerdem ein Insta360-360°-Video, Drohnenaufnahmen von oben (wenn das Wetter es erlaubt) und hochwertige Fotos mit einer echten Kamera."],
+        ["Sieht man auf der Bootstour Delfine?", "Manchmal, aber nie auf Bestellung. Delfine leben das ganze Jahr vor Madeira, und wir fahren langsamer, wenn sie auftauchen. Wenn Ihnen die Tiere am wichtigsten sind, passt eine Tour zur Wal- und Delfinbeobachtung besser."],
+        ["Wann bezahle ich?", "An Bord, am Tag der Tour. Sie buchen online, ohne etwas zu zahlen."],
         ["Kann ich stornieren?", "Ja, kostenlos bis 24 Stunden vor der Abfahrt."],
       ],
     },
@@ -64,6 +66,16 @@ export function localPages({ ed, opts, feat, faq, reserve, P }) {
         "Ab Funchal fahren auch große Ausflugsschiffe, dort teilen Sie das Deck mit vielen Fremden. Bei Chifbay buchen Sie das ganze Boot für 1 bis 5 Gäste, wir mischen nie Gruppen. Sie bestimmen das Tempo: länger baden, langsamer an den Klippen, schneller auf dem Heimweg.",
         "Delfine sind ein Geschenk, wenn sie auftauchen, aber nie versprochen. Alles über das Boot, die Crew und die Preise im Vergleich: <a href=\"/de/private-boat-tour-madeira\">private Bootstour auf Madeira</a>.",
       ], img: "charter", alt: "Gäste auf dem Bug des privaten Chifbay Boots vor Funchal", cap: "Nur Ihre Gruppe an Bord" }),
+      prose("04", "Preise", "Was die Bootstour pro Person kostet", `    <p class="reveal d1" style="max-width:60ch;color:var(--mist)">Das Boot hat einen festen Preis. Je mehr Gäste, desto günstiger wird es für jeden.</p>
+    <div class="cmp-wrap reveal">
+      <table class="cmp-t">
+        <thead><tr><th>Tour</th><th>Ganzes Boot</th><th>2 Gäste</th><th>3 Gäste</th><th>4 Gäste</th><th>5 Gäste</th></tr></thead>
+        <tbody>
+${[["Sonnenuntergang 2 Std.", P.sunset2], ["Abend oder Tag 2,5 Std.", P.day25], ["Tagestour 3 Std.", P.day3]].map(([n, c]) => `          <tr><td>${n}</td><td>${c} €</td>${[2, 3, 4, 5].map((k) => `<td>${Math.round(c / k)} € pro Person</td>`).join("")}</tr>`).join("\n")}
+        </tbody>
+      </table>
+    </div>
+    <p class="cmp-note reveal">Eine Fahrt auf einem geteilten Boot kostete auf Madeira im Mittel 59 € pro Person (Median aus <a href="/posts/madeira-boat-tour-prices-2026">58 Angeboten auf GetYourGuide</a>, August 2026). Allein oder zu zweit ist das günstiger. Ab etwa vier Personen liegt das Privatboot preislich viel näher, und niemand sonst ist an Bord.</p>`),
       faq(de.faq),
       t.media,
       reserve(p, { img: "hero", lbl: "Marina do Funchal · Steg C", h2: "Ihre Bootstour <em>ab Funchal</em>", p: `Freie Termine prüfen und das ganze Boot in wenigen Minuten buchen. Nur Ihre Gruppe, ab ${P.sunset2} €.`, book: "/book?lang=de", bookLabel: "Termine prüfen &amp; buchen", wa: "WhatsApp an die Skipper", call: "Oder direkt anrufen" }),

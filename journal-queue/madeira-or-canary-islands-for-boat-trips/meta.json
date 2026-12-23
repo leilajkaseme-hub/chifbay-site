@@ -33,5 +33,6 @@
       "alt": "Small wave washing over the dark pebbles of a Madeira shore below a cliff"
     }
   ],
-  "set": "boat-60-2"
+  "set": "boat-60-2",
+  "priority": 1
 }

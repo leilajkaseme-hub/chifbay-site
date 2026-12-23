@@ -89,6 +89,9 @@ const TARGETS = [
       es: [/\b(?:excursi(?:ón|ones)|paseos?|salidas?) en barco (?:desde|en) Funchal\b/i, /\b(?:excursi(?:ón|ones)|paseos?|salidas?) en barco desde Madeira\b/i, /\b(?:excursi(?:ón|ones)|paseos?|salidas?) en barco\b/i],
       it: [/\b(?:gita|gite|escursion[ei]|uscit[ae]|tour) in barca (?:da|intorno a) (?:Madeira|Funchal)\b/i, /\b(?:gita|gite|escursion[ei]|uscit[ae]|tour) in barca a Funchal\b/i, /\b(?:gita|gite|escursion[ei]|uscit[ae]) in barca\b/i],
     } },
+  // "Bootstour Funchal" and "passeio de barco no Funchal" have their own page (23 Dec 2026: Google showed the home page for them)
+  { id: "local", url: (l) => ({ de: "/de/bootstour-funchal", pt: "/pt/passeio-de-barco-funchal" })[l] || null,
+    pat: { de: [/\bBoots(?:tour|ausflug|fahrt)(?:en|e)? (?:ab|von|in) Funchal\b/], pt: [/\bpasseios? de barco (?:no|a partir do|desde o) Funchal\b/i] } },
   { id: "rental", enOnly: true, url: (l) => (l === "en" ? "/boat-rental-with-skipper-funchal" : null),
     pat: { en: [/\b(?:boat (?:rentals?|hire)|rent(?:ing)? a boat|hir(?:e|ing) a (?:private )?boat|skippered (?:boats?|charters?)|boats? with (?:a )?skipper)\b/i] } },
   // the "boat trips in Madeira" guide, in every language (native pages since 18 Oct 2026): the general phrase goes here
@@ -103,7 +106,7 @@ const TARGETS = [
     } },
 ];
 // topical pages first; the home page always gets a slot when it has a match
-const ORDER = ["private", "sunset", "day", "faja", "cabo", "rental", "best"];
+const ORDER = ["local", "private", "sunset", "day", "faja", "cabo", "rental", "best"];
 
 const files = [];
 for (const l of LANGS) {

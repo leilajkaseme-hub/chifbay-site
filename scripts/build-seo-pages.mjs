@@ -712,7 +712,7 @@ PAGES.push(...nyePages({ ed, timeline, faq, reserve, WA }));
 PAGES.push(...guidePages({ prose, faq, reserve, P, CMP_CSS }));
 
 // 9. "Boat trip from Funchal" in German and Portuguese (scripts/data/funchal-local.mjs), group "local"
-PAGES.push(...localPages({ ed, opts, feat, faq, reserve, P }));
+PAGES.push(...localPages({ ed, opts, feat, faq, reserve, P, prose, CMP_CSS }));
 
 // ---------------------------------------------------------------- write
 let changed = 0;

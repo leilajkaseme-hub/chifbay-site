@@ -32,5 +32,6 @@
       "alt": "A guest pointing along the coast while talking to the skipper"
     }
   ],
-  "set": "boat-60-2"
+  "set": "boat-60-2",
+  "priority": 1
 }

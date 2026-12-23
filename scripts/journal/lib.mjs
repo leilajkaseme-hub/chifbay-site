@@ -51,7 +51,9 @@ export function longDate(iso) {
   return `${d} ${month} ${y}`;
 }
 
-/** Queue items, oldest first. */
+/** Queue items: lowest meta.priority first (1 = close to booking, 2 = about the coast and the boat,
+ *  3 or none = general Madeira), then oldest first. Theo, 23 Dec 2026: the Journal goes on, but follows
+ *  what brings customers (comparisons, "best X in Y", local pages) before general topics. */
 export function queueItems() {
   if (!existsSync(QUEUE)) return [];
   return readdirSync(QUEUE)
@@ -63,7 +65,7 @@ export function queueItems() {
       // meta.photo "chatgpt" = the hero is already a ChatGPT photo with its SEO name (journal-images/finish.py)
       return { slug, dir, meta, images, needsPhotos: !images && meta.photo !== "chatgpt" };
     })
-    .sort((a, b) => String(a.meta.queued).localeCompare(String(b.meta.queued)) || a.slug.localeCompare(b.slug));
+    .sort((a, b) => (a.meta.priority ?? 3) - (b.meta.priority ?? 3) || String(a.meta.queued).localeCompare(String(b.meta.queued)) || a.slug.localeCompare(b.slug));
 }
 
 export const readPosts = () => JSON.parse(readFileSync(POSTS_JSON, "utf8"));

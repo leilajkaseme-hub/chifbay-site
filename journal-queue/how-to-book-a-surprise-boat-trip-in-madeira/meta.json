@@ -32,5 +32,6 @@
       "alt": "A guest seen from behind reacting with surprise as the boat leaves Funchal"
     }
   ],
-  "set": "boat-60-2"
+  "set": "boat-60-2",
+  "priority": 1
 }

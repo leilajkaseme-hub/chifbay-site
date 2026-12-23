@@ -33,5 +33,6 @@
       "alt": "Funchal from the sea on a clear winter morning, a small private boat in front"
     }
   ],
-  "set": "boat-60-2"
+  "set": "boat-60-2",
+  "priority": 1
 }

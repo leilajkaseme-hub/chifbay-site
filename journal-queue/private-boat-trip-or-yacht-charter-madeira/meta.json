@@ -33,5 +33,6 @@
       "alt": "Food and local wine served in the shade on a small private boat off Madeira"
     }
   ],
-  "set": "boat-60-2"
+  "set": "boat-60-2",
+  "priority": 1
 }

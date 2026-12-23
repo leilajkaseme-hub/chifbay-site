@@ -32,5 +32,6 @@
       "alt": "The skipper helping a swimmer up the ladder at the stern"
     }
   ],
-  "set": "boat-60-2"
+  "set": "boat-60-2",
+  "priority": 2
 }
