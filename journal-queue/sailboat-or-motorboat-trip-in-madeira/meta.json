@@ -1,0 +1,37 @@
+{
+  "slug": "sailboat-or-motorboat-trip-in-madeira",
+  "title": "Sailboat or Motorboat Trip in Madeira: Which Should You Book?",
+  "category": "Guide",
+  "date": "2026-12-24",
+  "description": "For a trip of 2 to 3 hours, a motorboat reaches further and leaves time to swim. Choose a sailboat if the quiet and the sailing matter more to you.",
+  "heroImage": "assets/journal/sailing-yacht-heeling-off-ponta-de-sao-lourenco-madeira.jpg",
+  "heroAlt": "Sailing yacht leaning in the wind off Ponta de São Lourenço, Madeira",
+  "readingMinutes": 6,
+  "keywords": [
+    "sailboat or motorboat trip in Madeira",
+    "sailing trip or speedboat Funchal",
+    "sailing boat trip Madeira 3 hours",
+    "motorboat trip Funchal",
+    "is a sailboat more stable than a motorboat",
+    "quiet boat trip Madeira",
+    "catamaran or motorboat Madeira"
+  ],
+  "written": "2026-12-24",
+  "priority": 1,
+  "queued": "2026-09-30T12:10:00.000Z",
+  "images": [
+    {
+      "prompt": "Mid-morning, photographed from the clifftop path just west of Câmara de Lobos, Madeira, looking down on a wide calm bay. On the left a white sailing yacht with one sail up moves slowly. On the right, further ahead, a white 9 metre motor boat with a dark canopy draws a clean white wake towards the west. Both boats are small in the frame, deep blue water with light patches near the rocks, terraced green slope at the edge. Realistic photograph, natural light, no text, no logos.",
+      "alt": "Sailing yacht leaning in the wind off Ponta de São Lourenço, Madeira"
+    },
+    {
+      "prompt": "Close detail on a sailing yacht at rest: a neatly coiled white rope on a teak deck beside a wooden cleat, low morning sun, sea out of focus behind, no people.",
+      "alt": "A coiled rope on the wooden deck of a sailing yacht"
+    },
+    {
+      "prompt": "From the swim platform of a white motor boat with grey cushioned seats, looking down at a steel ladder entering clear blue-green water, late morning, ripples of light on the hull, no people.",
+      "alt": "The swim ladder of a motor boat going down into clear water"
+    }
+  ],
+  "set": "buyers-1"
+}
