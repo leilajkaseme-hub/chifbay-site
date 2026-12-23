@@ -1,16 +1,17 @@
 // nye-2026.mjs: the New Year's Eve fireworks night, 31 December 2026.
-// One boat, one group, one night: 22:00 to 01:00 from Marina do Funchal,
-// 3,000 EUR for the whole boat, up to 5 guests, everything included.
+// 22:00 to 01:00 from Marina do Funchal, everything included.
+// Since 23 Dec 2026 (Theo): sold by the seat on a SHARED boat, 750 EUR per
+// person, 5 seats, nothing paid online, all paid on board. Before: one group,
+// 3,000 EUR for the whole boat.
 //
 // Read by build-seo-pages.mjs, which owns the page shell (menu, footer, head).
-// The PRICE is not decided here: it lives in the booking store as the quote
-// "nye-2026" (booking-api, `kind: "deposit"`, 600 EUR = 20%, the other 2,400
-// EUR paid on board, like every booking since 18 Nov 2026), and the checkout
-// charges what the quote says. The figure below is only the text shown on the page; keep the
-// two equal (the quote is checked against it by the page script on load).
+// Price and seats live in the booking API (quote "nye-2026", kind "seats":
+// QUOTE_OVERRIDES in booking-api/worker.js). The figures below are only the
+// page text; keep them equal, the page script stops the sale when they differ.
 //
-// To change the night: edit the quote in KV and the text here, then run
+// To change the night: edit the quote there and the text here, then run
 //   node scripts/build-seo-pages.mjs --only nye --write
+//   node scripts/add-nye-offer.mjs --write
 
 import { I18N } from "./nye-2026-i18n.mjs";
 
@@ -20,9 +21,8 @@ export const NYE = {
   start: "22:00",
   end: "01:00",
   meet: "21:45",
-  amount: 300000,          // cents, the whole price (page text, JSON-LD)
-  deposit: 60000,          // cents, 20% paid online: must equal the quote
-  guests: 5,
+  seatPrice: 75000,        // cents, per person: must equal the quote
+  guests: 5,               // seats in all
   slug: "new-years-eve-fireworks-boat-madeira",
 };
 
@@ -36,37 +36,38 @@ const ALTS = LANGS.map((l) => [l, slugFor(l)]);
 // show only: no drone near fireworks or over the crowd.
 const T = {};
 
+const SEATS = '<span data-nye-left>…</span>';   // filled live by the page script
 T.en = {
-  price: "€3,000",
+  price: "€750", perPerson: "€750 per person",
   title: "New Year's Eve Fireworks Boat Trip in Funchal, Madeira | Chifbay",
-  description: "Watch the Madeira New Year fireworks from the sea: private boat on 31 Dec 2026, 22:00 to 01:00, Madeiran dinner, Champagne, 360° video. Up to 5 guests.",
-  heroAlt: "New Year's Eve fireworks over Funchal bay seen from a private boat, Madeira",
+  description: "Watch the Madeira New Year fireworks from the sea on 31 Dec 2026: €750 per person on a small shared boat, 5 seats, dinner and Champagne, pay on board.",
+  heroAlt: "New Year's Eve fireworks over Funchal bay seen from a small boat, Madeira",
   badge: "One night only · 31 December 2026",
   h1: "New Year's Eve<br><em>fireworks by boat</em>",
-  hsub: "Watch the Madeira New Year fireworks from the middle of Funchal bay, on a private boat for your group only. Three hours on the water, a Madeiran dinner on deck, Champagne at midnight and the whole night filmed in 360°.",
-  bookLabel: "Book the night", waLabel: "Ask the skippers",
-  meta: [["Whole boat", "€3,000"], ["Date", "31 Dec 2026"], ["On the water", "22:00 to 01:00"], ["Guests", "Up to 5"]],
+  hsub: "Watch the Madeira New Year fireworks from the middle of Funchal bay, on a small boat with 5 guests at most. You book your seat and share the night with a few other guests: three hours on the water, a Madeiran dinner on deck, Champagne at midnight and the whole night filmed in 360°.",
+  bookLabel: "Book your seat", waLabel: "Ask the skippers",
+  meta: [["Per person", "€750"], ["Date", "31 Dec 2026"], ["On the water", "22:00 to 01:00"], ["Seats left", SEATS]],
   crumbs: [["Home", "/"], ["Experiences", "/experiences"], ["New Year's Eve fireworks boat", `/${slugFor("en")}`]],
-  sbar: { aria: "Book New Year's Eve", k: "31 Dec · whole boat", label: "Book the night" },
+  sbar: { aria: "Book New Year's Eve", k: "31 Dec · per person", label: "Book your seat" },
   event: {
     name: "New Year's Eve Fireworks Boat Trip, Funchal 2026",
-    description: "Private boat on Funchal bay for the Madeira New Year fireworks, 31 December 2026, 22:00 to 01:00. Whole boat for up to 5 guests, two skippers, Madeiran dinner, Champagne for midnight, poncha and Madeira wine, Insta360 360° video, drone shots before the show and camera photos.",
+    description: "Small shared boat on Funchal bay for the Madeira New Year fireworks, 31 December 2026, 22:00 to 01:00. 5 seats in total, sold per person, two skippers, Madeiran dinner, Champagne for midnight, poncha and Madeira wine, Insta360 360° video, drone shots before the show and camera photos.",
   },
   intro: {
     label: "Why from the water", h2: "The whole bay lights up.<br>You sit in the middle of it",
     paras: [
       "At midnight on 31 December, Funchal fires its New Year fireworks from points all around the bay at once. The city is built like an amphitheatre on the hills, so the show makes a full circle of light. It was once named the largest fireworks display in the world by Guinness World Records, and the island still treats the night as its biggest party of the year.",
-      "On land, the seafront is packed from early evening and the streets close. From the boat you see the whole circle at once, with nobody in front of you, the colours doubled on the water and the ships in the harbour sounding their horns at midnight. Just your group, two skippers and a table full of Madeiran food and drink.",
+      "On land, the seafront is packed from early evening and the streets close. From the boat you see the whole circle at once, with nobody in front of you, the colours doubled on the water and the ships in the harbour sounding their horns at midnight. Just five guests, two skippers and a table full of Madeiran food and drink.",
     ],
     cap: "Funchal bay at midnight, seen from the sea",
   },
   plan: {
     label: "Your night", h2: "Hour by hour",
-    lead: "The times are fixed by the clock at midnight. Everything else follows your mood: slower, longer at the table, more music.",
+    lead: "The times are fixed by the clock at midnight. The rest is easy: good food, music and the bay around you.",
     items: [
       ["21:45", "Welcome aboard", "Meet your two skippers at Marina do Funchal, Pontoon C. Blankets out, lights on deck, and a first poncha mixed in front of you."],
-      ["22:00", "Out into the lit bay", "We leave the marina and cruise slowly along the seafront: the Christmas lights climbing the hills, the cruise ships lit up in the harbour, your playlist on the speakers."],
-      ["22:30", "Câmara de Lobos by night", "West along the coast to the fishing village, lit up for the season. The skippers fly the drone over your boat for the shots, while the sky is still quiet."],
+      ["22:00", "Out into the lit bay", "We leave the marina and cruise slowly along the seafront: the Christmas lights climbing the hills, the cruise ships lit up in the harbour, music on the speakers."],
+      ["22:30", "Câmara de Lobos by night", "West along the coast to the fishing village, lit up for the season. The skippers fly the drone over the boat for the shots, while the sky is still quiet."],
       ["23:00", "Dinner on deck", "The Madeiran table comes out: warm bolo do caco, prawns, local fish, cheese and ham, with Madeira wine and Portuguese wine."],
       ["23:30", "Into position", "Back into Funchal bay. The skippers take the boat to their spot, at the distance the port authority sets. Glasses filled, twelve raisins in every hand."],
       ["00:00", "Midnight", "About eight minutes of fireworks all around the bay, the ships' horns, Champagne. The Insta360 records the whole show, so you can just watch."],
@@ -76,7 +77,7 @@ T.en = {
   },
   inc: {
     label: "All included", h2: "Everything on board,<br>nothing to add",
-    lead: "One price for the whole boat. No drinks list, no extras at the end of the night.",
+    lead: "One price per person. No drinks list, no extras at the end of the night.",
     groups: [
       ["Madeiran dinner on deck", [
         "Bolo do caco, the island's flatbread, warm with garlic butter",
@@ -101,49 +102,49 @@ T.en = {
         "Everything sent to you after the trip",
       ]],
       ["On board", [
-        "The whole boat for your group: a 2026 Karnic R8S, toilet on board",
+        "A 2026 Karnic R8S with 5 guests at most, toilet on board",
         "Two licensed skippers from Madeira",
         "Blankets and warm lights on deck for a December night",
-        "Your own playlist on the speakers",
+        "Music on the speakers",
         "Tell us about allergies, vegetarian or no alcohol: we adapt the menu",
       ]],
     ],
   },
   book: {
-    label: "Book", h2: "One boat. One night.<br><em>One group.</em>",
-    unit: "for the whole boat, up to 5 guests, everything included",
-    facts: [["Date", "Thursday 31 December 2026"], ["On the water", "22:00 to 01:00 (meet at 21:45)"], ["Meeting point", "Marina do Funchal, Pontoon C"], ["Guests", "1 to 5, the price does not change"]],
-    note: "There is only one boat, so this night can be sold once. Free cancellation up to 24 hours before departure. If the sea or the port authority stops boats on the night, you get a full refund.",
+    label: "Book", h2: "One boat. One night.<br><em>Five seats.</em>",
+    unit: "per person, everything included, paid on board",
+    facts: [["Date", "Thursday 31 December 2026"], ["On the water", "22:00 to 01:00 (meet at 21:45)"], ["Meeting point", "Marina do Funchal, Pontoon C"], ["Seats", "5 in total, shared with other guests"], ["Payment", "On board, on the night"]],
+    note: "You book a seat, not the whole boat: other guests will be on board. Free cancellation up to 24 hours before departure. If the sea or the port authority stops boats on the night, you pay nothing.",
     name: "Your name", email: "Email", phone: "Phone, WhatsApp works", guests: "Guests",
-    pay: "Book the night · €600 deposit", busy: "Opening the payment page…",
-    small: "You pay a €600 deposit (20%) by card on Stripe, then the other €2,400 on board on the night. The night is held for you the moment you open the payment page.",
+    pay: "Book now, pay on board", busy: "Booking your seats…", total: "Total to pay on board",
+    small: "You pay nothing online. The full amount is paid on board on the night.",
     s: {
       checking: "Checking the night…",
-      open: "Still free. The first group to pay gets the boat.",
-      held: "Someone is on the payment page for this night right now. If they stop, it opens again within 30 minutes.",
-      taken: "This night is booked. Message us for next year's fireworks or for another evening.",
+      open: "Seats left: {n} of 5.",
+      taken: "The boat is full. Message us for next year's fireworks or for another evening.",
       past: "This night has passed. See you for the next New Year.",
       closed: "Booking for this night is closed. Message us on WhatsApp.",
       error: "We could not check the night just now. Try again, or message us on WhatsApp.",
-      cancelled: "The payment was not finished, so nothing was charged. The night is still free while it says so above.",
     },
-    e: { name: "Please give your name.", email: "Please give a valid email.", phone: "Please give a phone number (WhatsApp works).", fail: "Could not open the payment page. Please try again." },
+    e: { name: "Please give your name.", email: "Please give a valid email.", phone: "Please give a phone number (WhatsApp works).", fail: "Could not book your seats. Please try again, or message us on WhatsApp." },
   },
   faq: {
     label: "Good to know", h2: "New Year's Eve on the boat: questions",
     items: [
       ["When do the Madeira New Year fireworks start, and how long do they last?", "At midnight, from 31 December to 1 January. The show lasts about eight minutes and fires from many points around Funchal bay at the same time, so the whole city lights up in a circle. The ships in the harbour sound their horns at midnight."],
       ["Why watch the fireworks from a boat?", "The fireworks go up all around the bay, so the best seat is in the middle of it. On land the seafront is full from early evening and the streets close; on the boat you have the whole view, no crowd, and the reflections on the water."],
-      ["What is included in the €3,000?", "Everything on this page: the whole boat for three hours, two skippers, a Madeiran dinner on deck, Champagne at midnight, poncha, Madeira wine, Portuguese wine, beer and soft drinks, Insta360 360° video of the night, drone shots before the show, camera photos and blankets. The price is for the whole boat, from 1 to 5 guests."],
-      ["What if the weather is bad?", "The skippers decide on the day, for your safety. If the sea is too rough or the port authority stops boats from going out, you get a full refund. We tell you as early as we can."],
+      ["What is included in the €750?", "Everything on this page: your seat for three hours on the water, two skippers, a Madeiran dinner on deck, Champagne at midnight, poncha, Madeira wine, Portuguese wine, beer and soft drinks, Insta360 360° video of the night, drone shots before the show, camera photos and blankets. The price is per person."],
+      ["Is the boat private?", "No. On this night the boat is shared: 5 guests at most, so there may be people you do not know on board. You can book 1 to 5 seats, as long as they are free."],
+      ["When do I pay?", "On board, on the night. You book your seats here without paying anything online."],
+      ["What if the weather is bad?", "The skippers decide on the day, for your safety. If the sea is too rough or the port authority stops boats from going out, you pay nothing. We tell you as early as we can."],
       ["Is it cold on the water at night in December?", "Funchal is mild in winter, around 15 °C at night, but it feels cooler on the water. Bring a warm layer and a jacket. Blankets are on board."],
-      ["Can children come?", "Yes, of any age. There are life jackets in every size. The boat takes 5 guests in total, children included."],
-      ["Do you have vegetarian or alcohol free options?", "Yes. Tell us when you book (we write to you on WhatsApp after payment) and we adapt the menu and the drinks."],
+      ["Can children come?", "Yes, of any age. There are life jackets in every size. The boat takes 5 guests in total, children included, and each child takes one seat."],
+      ["Do you have vegetarian or alcohol free options?", "Yes. Tell us when you book (we write to you on WhatsApp after you book) and we adapt the menu and the drinks."],
       ["Where do we meet, and how do we get back?", "Marina do Funchal, Pontoon C, at 21:45. We are back at 01:00 in the centre of Funchal, a short walk from the main hotels. Taxis are busy on New Year's night: book one ahead, or ask us and we help."],
       ["Can I cancel?", "Yes, free of charge up to 24 hours before departure."],
     ],
   },
-  reserve: { lbl: "Marina do Funchal · Pontoon C", h2: "Start the year <em>on the water</em>", p: "One boat, one night, one group: 31 December 2026, 22:00 to 01:00, everything included.", bookLabel: "Book the night", wa: "Message the skippers", call: "Or call directly" },
+  reserve: { lbl: "Marina do Funchal · Pontoon C", h2: "Start the year <em>on the water</em>", p: "One boat, five seats: 31 December 2026, 22:00 to 01:00, €750 per person, everything included.", bookLabel: "Book your seat", wa: "Message the skippers", call: "Or call directly" },
   ribbon: { k: "31 Dec 2026", t: "New Year's Eve fireworks from the water", cta: "See the night" },
 };
 
@@ -164,6 +165,7 @@ const CSS = `
 .nye-form label{display:block;font-size:.82rem;font-weight:600;letter-spacing:.01em;margin:14px 0 6px}
 .nye-form input,.nye-form select{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid var(--line-2,var(--line));background:transparent;color:inherit;font:inherit;font-size:1rem}
 .nye-form input:focus,.nye-form select:focus{outline:2px solid var(--m-gold);outline-offset:1px}
+.nye-total{display:flex;justify-content:space-between;gap:16px;margin:18px 0 0;font-size:.95rem}
 .nye-form .btn{width:100%;justify-content:center;margin-top:20px}
 .nye-form .btn[disabled]{opacity:.45;cursor:not-allowed}
 .nye-status{padding:12px 14px;border-radius:10px;background:rgba(90,120,150,.12);font-size:.92rem;line-height:1.45}
@@ -185,7 +187,7 @@ const CSS = `
 // ---------------------------------------------------------------- blocks
 function bookBlock(t, lang) {
   const b = t.book;
-  const strings = { s: b.s, e: b.e, pay: b.pay, busy: b.busy };
+  const strings = { s: b.s, e: b.e, pay: b.pay, busy: b.busy, total: b.total };
   return `<section class="chapter" style="padding-top:0" id="book">
   <div class="wrap-w">
     <div class="chead reveal"><span class="cn">04</span><span class="cl">${b.label}</span></div>
@@ -204,6 +206,7 @@ ${b.facts.map(([k, v]) => `          <li><span>${k}</span><b>${v}</b></li>`).joi
         <label for="nye-e">${b.email}</label><input id="nye-e" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
         <label for="nye-p">${b.phone}</label><input id="nye-p" name="phone" type="tel" autocomplete="tel" placeholder="+351 900 000 000" required>
         <label for="nye-g">${b.guests}</label><select id="nye-g" name="guests">${Array.from({ length: NYE.guests }, (_, i) => `<option value="${i + 1}"${i === 1 ? " selected" : ""}>${i + 1}</option>`).join("")}</select>
+        <p class="nye-total"><span>${b.total}</span><b id="nye-total"></b></p>
         <button class="btn btn-p btn-lg" type="submit" disabled>${b.pay}</button>
         <div class="nye-err" id="nye-err" role="alert"></div>
         <p class="nye-small">${b.small}</p>
@@ -214,21 +217,35 @@ ${b.facts.map(([k, v]) => `          <li><span>${k}</span><b>${v}</b></li>`).joi
 <script>
 (function () {
   "use strict";
-  var API = "https://chifbay-booking-api.chifandcopt.workers.dev", ID = ${JSON.stringify(NYE.quote)}, DEPOSIT = ${NYE.deposit}, LANG = ${JSON.stringify(lang)};
+  var API = "https://chifbay-booking-api.chifandcopt.workers.dev", ID = ${JSON.stringify(NYE.quote)}, SEAT = ${NYE.seatPrice}, LANG = ${JSON.stringify(lang)};
   var T = ${JSON.stringify(strings)};
   var form = document.getElementById("nye-form"), st = document.getElementById("nye-status"), err = document.getElementById("nye-err");
-  var btn = form.querySelector("button");
-  function show(k, extra) { st.dataset.s = k; st.textContent = (extra ? extra + " " : "") + T.s[k]; btn.disabled = k !== "open"; }
-  var cancelled = /[?&]cancelled=1/.test(location.search) ? T.s.cancelled : "";
-  fetch(API + "/v1/quote?id=" + ID)
-    .then(function (r) { if (!r.ok) throw new Error(r.status === 404 ? "closed" : "error"); return r.json(); })
-    .then(function (q) {
-      // the page text and the store must agree on the price, or nobody pays
-      if (q.deposit !== DEPOSIT || q.kind !== "deposit") return show("closed");
-      if (q.state !== "open") return show("closed");
-      show(q.availability || "error", q.availability === "open" ? cancelled : "");
-    })
-    .catch(function (e) { show(e && e.message === "closed" ? "closed" : "error"); });
+  var btn = form.querySelector("button"), total = document.getElementById("nye-total");
+  function show(k, n) { st.dataset.s = k; st.textContent = T.s[k].replace("{n}", n); btn.disabled = k !== "open"; }
+  function sum() {
+    total.textContent = new Intl.NumberFormat(LANG, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(form.guests.value * SEAT / 100);
+  }
+  // never offer more seats than are left
+  function seats(n) {
+    document.querySelectorAll("[data-nye-left]").forEach(function (el) { el.textContent = n; });
+    Array.prototype.forEach.call(form.guests.options, function (o) { o.disabled = +o.value > n; });
+    if (n > 0 && +form.guests.value > n) form.guests.value = n;
+    sum();
+  }
+  function load() {
+    return fetch(API + "/v1/quote?id=" + ID)
+      .then(function (r) { if (!r.ok) throw new Error(r.status === 404 ? "closed" : "error"); return r.json(); })
+      .then(function (q) {
+        // the page text and the store must agree on the price, or nobody books
+        if (q.kind !== "seats" || q.seatPrice !== SEAT || q.state !== "open") return show("closed");
+        seats(q.seatsLeft);
+        show(q.availability || "error", q.seatsLeft);
+      })
+      .catch(function (e) { show(e && e.message === "closed" ? "closed" : "error"); });
+  }
+  form.guests.addEventListener("change", sum);
+  sum();
+  load();
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     if (btn.disabled) return;
@@ -238,14 +255,18 @@ ${b.facts.map(([k, v]) => `          <li><span>${k}</span><b>${v}</b></li>`).joi
     if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)) { err.textContent = T.e.email; form.email.focus(); return; }
     if (phone.replace(/[^\\d]/g, "").length < 6) { err.textContent = T.e.phone; form.phone.focus(); return; }
     btn.disabled = true; btn.textContent = T.busy;
-    fetch(API + "/v1/quote-checkout", { method: "POST", headers: { "Content-Type": "application/json" },
+    fetch(API + "/v1/quote-book", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id: ID, name: name, email: email, phone: phone, guests: +form.guests.value, lang: LANG }) })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (x) {
-        if (x.ok && x.j.url) { location.href = x.j.url; return; }
-        throw new Error((x.j && x.j.error) || T.e.fail);
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) throw new Error("refused");
+        location.href = "/booking-done.html?booking=" + encodeURIComponent(j.id) + "&date=" + encodeURIComponent(j.date);
       })
-      .catch(function (e) { err.textContent = (e && e.message) || T.e.fail; btn.disabled = false; btn.textContent = T.pay; });
+      .catch(function () {
+        // read the seats again: someone may have taken the last ones
+        btn.textContent = T.pay;
+        load().then(function () { err.textContent = T.e.fail; });
+      });
   });
 })();
 </script>`;
@@ -294,7 +315,7 @@ export function nyePages(h) {
       event: {
         name: t.event.name, description: t.event.description,
         startDate: `${NYE.date}T${NYE.start}:00+00:00`, endDate: `2027-01-01T${NYE.end}:00+00:00`,
-        price: NYE.amount / 100, capacity: NYE.guests,
+        price: NYE.seatPrice / 100, capacity: NYE.guests, offer: t.perPerson,
       },
       faq: faqData,
       sections: (p) => [
@@ -319,7 +340,7 @@ export function nyeRibbon(lang) {
   const href = `/${slugFor(lang)}`;
   return `<!-- nye-offer -->
 <a class="nye-ribbon" href="${href}" data-until="2027-01-01">
-  <span class="k">${t.ribbon.k}</span><span class="t">${t.ribbon.t}</span><span class="v">${t.price} · ${t.ribbon.cta} →</span>
+  <span class="k">${t.ribbon.k}</span><span class="t">${t.ribbon.t}</span><span class="v">${t.perPerson} · ${t.ribbon.cta} →</span>
 </a>
 <script>(function(){var a=document.currentScript.previousElementSibling;if(new Date()>=new Date(a.dataset.until+"T01:00:00Z"))a.remove();})();</script>
 <!-- /nye-offer -->`;

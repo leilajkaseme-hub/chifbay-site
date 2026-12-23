@@ -217,7 +217,7 @@ function ld(c) {
     eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     maximumAttendeeCapacity: c.event.capacity, organizer: BIZ, inLanguage: c.lang,
     location: { "@type": "Place", name: "Marina do Funchal", address: { "@type": "PostalAddress", streetAddress: "Marina do Funchal, Pontoon C", addressLocality: "Funchal", addressRegion: "Madeira", postalCode: "9000-055", addressCountry: "PT" } },
-    offers: { "@type": "Offer", name: "Whole boat, up to 5 guests", price: String(c.event.price), priceCurrency: "EUR", availability: "https://schema.org/LimitedAvailability", url, validThrough: c.event.startDate },
+    offers: { "@type": "Offer", name: c.event.offer, price: String(c.event.price), priceCurrency: "EUR", availability: "https://schema.org/LimitedAvailability", url, validThrough: c.event.startDate },
   });
   g.push({
     "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`,
