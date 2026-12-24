@@ -40495,6 +40495,359 @@
    "summary": "Static vertical film grain texture and blank white frame with no boat trip content.",
    "model": "gemini-3.6-flash",
    "moments": []
+  },
+  "1RR9vrNEiBMZDS_7OQvrzRsk5npMM5PFm": {
+   "name": "Retro_4_LECrop.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7623841576300596496/7ab1197ba65d609b3032ca80d5b30c7e/AmazingFeature/resource/video/Retro_4_LECrop.mp4",
+   "size": 3902236,
+   "created": "2026-05-01",
+   "md5": "86affa5c45834ae62890491d7a118d5f",
+   "version": 1,
+   "scanned_at": "2026-12-24T18:20:06Z",
+   "w": 1024,
+   "h": 512,
+   "fps": 25.0,
+   "dur": 3.0,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     29,
+     45,
+     31,
+     24,
+     32,
+     34
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     25,
+     27,
+     23,
+     24,
+     23,
+     24
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "overcast",
+   "summary": "Corrupted black video file with visual static and no usable footage.",
+   "model": "gemini-3.6-flash",
+   "moments": []
+  },
+  "1X_t4P3fuw7-motyOaPJGBalTmM_JUb1C": {
+   "name": "bg-ls.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7568842545086631221/7ffd73ddbabba8cdb3d4ca7fba8e2809/AmazingFeature/resource/video/bg-ls.mp4",
+   "size": 3993472,
+   "created": "2026-05-01",
+   "md5": "f7295fabe03a3dbad0f4195a1b74000f",
+   "version": 1,
+   "scanned_at": "2026-12-24T18:20:34Z",
+   "w": 800,
+   "h": 800,
+   "fps": 25.0,
+   "dur": 1.02,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     58,
+     33,
+     0
+    ],
+    "loud": [
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     13,
+     11,
+     0
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "night",
+   "summary": "Black screen with digital noise and no visible content.",
+   "model": "gemini-3.6-flash",
+   "moments": []
+  },
+  "1hMaNppNSYqaiAwg3et7BlEc7dmisKzqA": {
+   "name": "XH.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7597989677966052661/9e238cf2ee98719a270c9d0e5ec57f18/AmazingFeature/resource/video/XH.mp4",
+   "size": 4030779,
+   "created": "2026-05-01",
+   "md5": "728785994a0507b3599201206a5a7369",
+   "version": 1,
+   "scanned_at": "2026-12-24T18:21:05Z",
+   "w": 568,
+   "h": 320,
+   "fps": 30.0,
+   "dur": 1.9,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     100,
+     100,
+     100,
+     100
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "overcast",
+   "summary": "The video consists entirely of screen static noise with no usable footage.",
+   "model": "gemini-3.6-flash",
+   "moments": []
+  },
+  "1-I-LqdG_92Xqx8rnd-D6wi2_iNnFgUtR": {
+   "name": "Landscape_1.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7621354569687223557/60b95b98671eefaae5d81c7ea7210509/AmazingFeature/resource/video/Landscape_1.mp4",
+   "size": 4071674,
+   "created": "2026-05-01",
+   "md5": "474057e66d44c4e63e77cb2b94d74f56",
+   "version": 1,
+   "scanned_at": "2026-12-24T18:22:40Z",
+   "w": 1820,
+   "h": 512,
+   "fps": 30.0,
+   "dur": 3.0,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     100,
+     100,
+     100,
+     100,
+     100,
+     100
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     19,
+     20,
+     18,
+     18,
+     18,
+     21
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "night",
+   "summary": "The video consists of pitch-black, corrupted frames with no visible content.",
+   "model": "gemini-3.6-flash",
+   "moments": []
+  },
+  "1B53YgHacJdZrRSC8pN1sBCzblKUKIbdJ": {
+   "name": "Retro_1_LECrop.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7623842744070425873/1dd987a023bc47b788aa4953e133ba66/AmazingFeature/resource/video/Retro_1_LECrop.mp4",
+   "size": 4086090,
+   "created": "2026-05-01",
+   "md5": "0adf3eadba4a471be4adc1580d48bbbf",
+   "version": 1,
+   "scanned_at": "2026-12-24T18:23:01Z",
+   "w": 1024,
+   "h": 512,
+   "fps": 25.0,
+   "dur": 3.0,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     15,
+     15,
+     17,
+     15,
+     14,
+     20
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     21,
+     22,
+     22,
+     21,
+     21,
+     21
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "night",
+   "summary": "Static black frame with visual noise and dust particles, containing no boat trip footage.",
+   "model": "gemini-3.5-flash",
+   "moments": []
+  },
+  "1CEQyr9uobpuCLbQD9VwbqzvN-prvpv3_": {
+   "name": "Retro_14_LECrop.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7623843154394991889/91f08b24abf505e6226f5d33bfa46557/AmazingFeature/resource/video/Retro_14_LECrop.mp4",
+   "size": 4104061,
+   "created": "2026-05-01",
+   "md5": "f6959648f3bca829278984f0467046f6",
+   "version": 1,
+   "scanned_at": "2026-12-24T18:23:39Z",
+   "w": 1024,
+   "h": 512,
+   "fps": 25.0,
+   "dur": 3.0,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     3,
+     2,
+     2,
+     2,
+     4,
+     3
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     13,
+     13,
+     13,
+     13,
+     13,
+     13
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "overcast",
+   "summary": "Static video displaying a white screen beside a plain grey surface with no boat trip content.",
+   "model": "gemini-3.6-flash",
+   "moments": []
+  },
+  "1YOlie31mWe-Vm5UiV52t1jsP39tqvEQZ": {
+   "name": "xlz.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7578804946984766773/5c21c07707ba9299b0a883de0d977f66/AmazingFeature/resource/video/xlz.mp4",
+   "size": 4129753,
+   "created": "2026-05-01",
+   "md5": "784e3e9377fee1250f29364adb096851",
+   "version": 1,
+   "scanned_at": "2026-12-24T18:23:53Z",
+   "w": 1000,
+   "h": 500,
+   "fps": 24.0,
+   "dur": 3.0,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     100,
+     34,
+     25,
+     28,
+     58,
+     100
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     61,
+     100,
+     100,
+     100,
+     100,
+     81
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "day",
+   "summary": "Reporters holding microphones against a black background alongside an alpha matte mask.",
+   "model": "gemini-3.5-flash",
+   "moments": []
+  },
+  "1s2N3f-hMQal1tYH7i39HScAS9uHwHJwm": {
+   "name": "wall.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7608556045392268549/36cd193ab926fc579fa922fa03e391c5/AmazingFeature/resource/video/wall.mp4",
+   "size": 4152098,
+   "created": "2026-05-01",
+   "md5": "5365edd60e6856a4484e39e6be656fb0",
+   "version": 1,
+   "scanned_at": "2026-12-24T18:24:23Z",
+   "w": 1024,
+   "h": 512,
+   "fps": 29.97,
+   "dur": 3.0,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     40,
+     61,
+     79,
+     100,
+     100,
+     0
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     60,
+     54,
+     60,
+     69,
+     25,
+     0
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "golden",
+   "summary": "Interior footage of an ornate arched hallway with a red carpet leading to a glowing doorway, completely unrelated to boat trips.",
+   "model": "gemini-3.6-flash",
+   "moments": []
   }
  }
 }
