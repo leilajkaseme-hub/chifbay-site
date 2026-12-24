@@ -7415,6 +7415,202 @@
     },
     "at": "2026-12-23T19:42:31Z"
    }
+  },
+  {
+   "id": "s050",
+   "format": "story",
+   "status": "failed",
+   "created": "2026-12-24",
+   "shots": [
+    {
+     "file_id": "1AAdMANyuP7SVg3nlrfUDMYARE4LuINd2",
+     "name": "DJI_20260517161057_0006_D.MP4",
+     "start": 156.02,
+     "len": 3.6,
+     "speed": 1.0,
+     "peak": 158.0,
+     "x": 0.44,
+     "x2": 0.44,
+     "what": "Boat powers forward directly away from the drone producing a wide churning wake",
+     "tags": [
+      "speed",
+      "wake",
+      "boat_hero",
+      "aerial"
+     ],
+     "score": 7,
+     "hook": 6,
+     "audio": "sea"
+    },
+    {
+     "file_id": "1AAdMANyuP7SVg3nlrfUDMYARE4LuINd2",
+     "name": "DJI_20260517161057_0006_D.MP4",
+     "start": 238.02,
+     "len": 3.6,
+     "speed": 1.0,
+     "peak": 240.0,
+     "x": 0.47,
+     "x2": 0.53,
+     "what": "Rear chase view following the speeding boat and its bubbly wake line",
+     "tags": [
+      "boat_hero",
+      "speed",
+      "wake",
+      "aerial"
+     ],
+     "score": 7,
+     "hook": 6,
+     "audio": "sea"
+    },
+    {
+     "file_id": "1AAdMANyuP7SVg3nlrfUDMYARE4LuINd2",
+     "name": "DJI_20260517161057_0006_D.MP4",
+     "start": 428.02,
+     "len": 3.6,
+     "speed": 1.0,
+     "peak": 430.0,
+     "x": 0.52,
+     "x2": 0.55,
+     "what": "Clean side aerial tracking shot of the boat cutting through calm deep blue swells",
+     "tags": [
+      "boat_hero",
+      "speed",
+      "wake",
+      "aerial"
+     ],
+     "score": 7,
+     "hook": 6,
+     "audio": "sea"
+    }
+   ],
+   "music": "aerial",
+   "audio": "sea",
+   "cta": "Dates and booking on chifbay.com.",
+   "light": "day",
+   "recorded": "2026-10-14",
+   "texts": {
+    "hook": "Leaving the harbour behind at speed",
+    "labels": [
+     "Leaving the harbour behind at speed",
+     "Following our wake across the blue",
+     "Cruising along the south coast"
+    ],
+    "thumb": "Cruising open blue water",
+    "ig": "Drone views of our boat cruising off the south coast of Madeira.📍\n\nDates and booking on chifbay.com.",
+    "hashtags": [
+     "#madeira",
+     "#funchal",
+     "#boattrip",
+     "#madeiraisland",
+     "#privateboat"
+    ],
+    "fb": "Cruising off the coast of Funchal on deep blue water. We run private boat trips along the south coast of Madeira.",
+    "threads": "Cruising open ocean off Funchal on our private boat.",
+    "yt_title": "Cruising off the south coast of Madeira #Shorts",
+    "yt_description": "Cruising open water off the coast of Funchal.\n\nAerial drone footage of our private boat running at speed along the south coast of Madeira. We take up to five guests on private day trips and sunset trips from Funchal marina.\n\nBook: https://chifbay.com/?utm_source=youtube&utm_medium=shorts\n\n#madeira #funchal #boattrip",
+    "yt_tags": [
+     "madeira boat trip",
+     "funchal boat trip",
+     "madeira private boat",
+     "funchal marina",
+     "madeira ocean",
+     "things to do in madeira",
+     "madeira travel",
+     "madeira island",
+     "karnic r8s",
+     "madeira drone",
+     "chifbay"
+    ],
+    "tiktok": "Cruising open ocean off the south coast of Funchal. #madeira #funchal #boattrip #madeiraisland",
+    "alt": "Aerial drone footage of a white motorboat cruising through calm blue ocean waters off the coast of Funchal, Madeira, leaving a white wake behind.",
+    "model": "gemini-3.6-flash"
+   },
+   "render": {
+    "checks": {
+     "ok": false,
+     "problems": [
+      "no music from Lyria"
+     ]
+    },
+    "at": "2026-12-24T19:37:37Z"
+   }
+  },
+  {
+   "id": "s051",
+   "format": "highlight",
+   "status": "failed",
+   "created": "2026-12-24",
+   "shots": [
+    {
+     "file_id": "1VCjO_lKDUFttuTgUh8xAENwDYKAKnWIQ",
+     "name": "dji_fly_20260629_125300_0052_1782751473054_video.mov",
+     "start": 25.29,
+     "len": 7.65,
+     "speed": 1.0,
+     "peak": 29.5,
+     "x": 0.5,
+     "x2": 0.5,
+     "what": "Drone tilts down from the massive cliffs to reveal the beach and boats anchored in crystal-clear turquoise sea.",
+     "tags": [
+      "reveal",
+      "cliffs",
+      "cove",
+      "turquoise",
+      "aerial"
+     ],
+     "score": 7,
+     "hook": 7,
+     "audio": "sea"
+    }
+   ],
+   "music": "cliffs",
+   "audio": "sea",
+   "cta": "Message us to pick your day.",
+   "light": "day",
+   "recorded": "2026-06-29",
+   "texts": {
+    "hook": "Cliffs tilting down to the sea",
+    "labels": [],
+    "thumb": "Cliffs from above",
+    "ig": "Drone views looking down from the coastal cliffs to the clear turquoise sea in Madeira.📍\n\nMessage us to pick your day.",
+    "hashtags": [
+     "#madeira",
+     "#funchal",
+     "#madeiraisland",
+     "#boattrip",
+     "#dronephotography"
+    ],
+    "fb": "Drone view tilting down from the high cliffs along the south coast of Madeira to reveal boats anchored in clear turquoise water.",
+    "threads": "Looking down from the coastal cliffs to the clear turquoise water along the south coast of Madeira.",
+    "yt_title": "Drone view of south coast cliffs, Madeira #Shorts",
+    "yt_description": "Drone reveal of the coastal cliffs in Madeira.\n\nLooking down from the massive cliffs to the turquoise sea and anchored boats along the south coast. We take up to 5 guests on our private boat from Funchal marina.\n\nBook: https://chifbay.com/?utm_source=youtube&utm_medium=shorts\n\n#madeira #funchal #boattrip",
+    "yt_tags": [
+     "madeira",
+     "funchal",
+     "madeira boat trip",
+     "funchal boat trip",
+     "cabo girao",
+     "madeira drone",
+     "private boat trip madeira",
+     "karnic r8s",
+     "visit madeira",
+     "faja dos padres",
+     "things to do in madeira",
+     "madeira sea"
+    ],
+    "tiktok": "Drone view looking down from the cliffs along the coast of Madeira. #madeira #funchal #boattrip #madeiraisland",
+    "alt": "Drone camera tilts down from high coastal cliffs to reveal boats anchored in clear turquoise water near the shore.",
+    "model": "gemini-3.6-flash"
+   },
+   "render": {
+    "checks": {
+     "ok": false,
+     "problems": [
+      "no music from Lyria"
+     ]
+    },
+    "at": "2026-12-24T19:39:11Z"
+   }
   }
  ]
 }
