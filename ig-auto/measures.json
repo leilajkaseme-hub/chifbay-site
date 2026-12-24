@@ -2346,8 +2346,22 @@
     "id": "cal-2026-12-22-post-07",
     "format": null,
     "source": "calendar"
+   },
+   "h24": {
+    "at": "2026-12-24T13:51:17.922Z",
+    "age_hours": 44,
+    "reach": 19,
+    "views": 48,
+    "likes": 4,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 4,
+    "follows": 0,
+    "profile_visits": 0,
+    "ig_reels_avg_watch_time": null
    }
   }
  },
- "updated_at": "2026-12-23T13:47:32.880Z"
+ "updated_at": "2026-12-24T13:51:17.922Z"
 }
