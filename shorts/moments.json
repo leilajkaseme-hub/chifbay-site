@@ -40133,6 +40133,368 @@
    "summary": "Abstract black screen with white dust and noise texture, with no usable footage.",
    "model": "gemini-3.7-flash",
    "moments": []
+  },
+  "1lQn0VPMBeBkHqfTt2N1H-i-JVow5Jgi3": {
+   "name": "3.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7434872753355756048/f0656a8c99219b086ce5d16260ba0883/AmazingFeature/mp4/3.mp4",
+   "size": 3732123,
+   "created": "2026-05-01",
+   "md5": "959d297e3059593a3988326cd88b45b3",
+   "version": 1,
+   "scanned_at": "2026-12-24T18:15:17Z",
+   "w": 338,
+   "h": 600,
+   "fps": 30.0,
+   "dur": 3.0,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     14,
+     14,
+     14,
+     14,
+     14,
+     14
+    ],
+    "loud": [
+     100,
+     100,
+     100,
+     100,
+     100,
+     100
+    ],
+    "sharp": [
+     11,
+     10,
+     11,
+     10,
+     11,
+     10
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "overcast",
+   "summary": "A blank grey frame video with no visible content.",
+   "model": "gemini-3.6-flash",
+   "moments": []
+  },
+  "1Zh7tgVwrTNu-lYlTcHUi2fzTo0PjivkU": {
+   "name": "videoeffect-2-39.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7616450603333750021/46500dc91e8642ca5aa74af3f87ba471/AmazingFeature/resource/video/videoeffect-2-39.mp4",
+   "size": 3748659,
+   "created": "2026-05-01",
+   "md5": "541fb4ec30f089a5d69e9caee2f42d8c",
+   "version": 1,
+   "scanned_at": "2026-12-24T18:17:36Z",
+   "w": 1280,
+   "h": 720,
+   "fps": 30.0,
+   "dur": 3.0,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     52,
+     100,
+     100,
+     24,
+     22,
+     18
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     16,
+     30,
+     26,
+     17,
+     15,
+     10
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "night",
+   "summary": "Abstract warp speed starfield motion graphic with blurred bokeh circles on a black background.",
+   "model": "gemini-3.7-flash",
+   "moments": []
+  },
+  "15tBj3Iz--GW1qqbrTwTaEsy3UlPqvqio": {
+   "name": "MP4_color.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7605969367356034357/d058a06f4c81c29fc467f884b53610ca/AmazingFeature/resource/video/MP4_color.mp4",
+   "size": 3750176,
+   "created": "2026-05-01",
+   "md5": "fc52a94febe32fb9717f9166288cc7ab",
+   "version": 1,
+   "scanned_at": "2026-12-24T18:17:54Z",
+   "w": 1024,
+   "h": 288,
+   "fps": 30.0,
+   "dur": 3.0,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     100,
+     100,
+     100,
+     31,
+     100,
+     0
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     11,
+     27,
+     5,
+     28,
+     22,
+     0
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "overcast",
+   "summary": "Corrupted video file showing static noise and a black screen.",
+   "model": "gemini-3.7-flash",
+   "moments": []
+  },
+  "1QToGZC5D12pCEVnhksadO3iRwYL4DQNe": {
+   "name": "Comp_23.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7620606517368360197/6a2a8017562a7d34a7b278db2ff8fcc8/AmazingFeature/resource/video/Comp_23.mp4",
+   "size": 3764602,
+   "created": "2026-05-01",
+   "md5": "d34cab5a33c71b7fcbddfe61bf17ad60",
+   "version": 1,
+   "scanned_at": "2026-12-24T18:18:09Z",
+   "w": 512,
+   "h": 512,
+   "fps": 30.0,
+   "dur": 3.0,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     57,
+     100,
+     97,
+     27,
+     42,
+     84
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     15,
+     53,
+     17,
+     8,
+     16,
+     26
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "night",
+   "summary": "Corrupted and dark footage displaying glitch artifacts and static with no usable video content.",
+   "model": "gemini-3.6-flash",
+   "moments": []
+  },
+  "1C8TjeBN__mkViHU1ZJnrdmSZnjFz_Fke": {
+   "name": "bg.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7434872753355756048/f0656a8c99219b086ce5d16260ba0883/AmazingFeature/resource/video/bg.mp4",
+   "size": 3816744,
+   "created": "2026-05-01",
+   "md5": "42a55f11253da1c4b82cbe5847058473",
+   "version": 1,
+   "scanned_at": "2026-12-24T18:18:30Z",
+   "w": 600,
+   "h": 600,
+   "fps": 30.0,
+   "dur": 3.0,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     100,
+     100,
+     100,
+     100,
+     100,
+     25
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     14,
+     17,
+     20,
+     20,
+     27,
+     13
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "overcast",
+   "summary": "Scratch texture flickering between dark and light frames with no usable footage.",
+   "model": "gemini-3.6-flash",
+   "moments": []
+  },
+  "16bpseVJ8hsObngZUx9Qj3CwKykW27Glf": {
+   "name": "Sunliighttt.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7631462052388752648/eeaaa62e5119f9557d95c2a0256d2e83/AmazingFeature/resource/video/Sunliighttt.mp4",
+   "size": 3831870,
+   "created": "2026-04-27",
+   "md5": "20db53eebe4c41ecdd59feff3a9b6342",
+   "version": 1,
+   "scanned_at": "2026-12-24T18:18:52Z",
+   "w": 1820,
+   "h": 512,
+   "fps": 30.0,
+   "dur": 3.0,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     26,
+     40,
+     26,
+     55,
+     20,
+     0
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     1,
+     9,
+     14,
+     16,
+     5,
+     0
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "night",
+   "summary": "Dark footage displaying lens flares and glare against a black background with no visible boat or scenery.",
+   "model": "gemini-3.6-flash",
+   "moments": []
+  },
+  "1HtwMzRXYhPF5pyMu7_VKQfOcrGWQSVnH": {
+   "name": "burst2.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7579227695461027125/02a74e4d9e7800cb27b76089d27bf731/AmazingFeature/resource/video/burst2.mp4",
+   "size": 3854790,
+   "created": "2026-05-02",
+   "md5": "0b269135dc5bcfad19f3eab7b56b094a",
+   "version": 1,
+   "scanned_at": "2026-12-24T18:19:17Z",
+   "w": 512,
+   "h": 512,
+   "fps": 30.0,
+   "dur": 2.0,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     75,
+     100,
+     100,
+     100
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     28,
+     81,
+     60,
+     63
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "night",
+   "summary": "Motion graphics animation of golden light particles bursting against a dark background.",
+   "model": "gemini-3.6-flash",
+   "moments": []
+  },
+  "16mgav9cl4fiqOZn9HsjKrjcifB3ByB6I": {
+   "name": "Retro_8_LECrop.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7623843071922310417/8a934825dc49216cf52d1d48848effdc/AmazingFeature/resource/video/Retro_8_LECrop.mp4",
+   "size": 3857473,
+   "created": "2026-05-01",
+   "md5": "fef9f0c62f4c8ce350dc31560ecc9224",
+   "version": 1,
+   "scanned_at": "2026-12-24T18:19:38Z",
+   "w": 1024,
+   "h": 512,
+   "fps": 25.0,
+   "dur": 3.0,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     61,
+     100,
+     75,
+     100,
+     84,
+     72
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     30,
+     29,
+     29,
+     29,
+     27,
+     25
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "overcast",
+   "summary": "Static vertical film grain texture and blank white frame with no boat trip content.",
+   "model": "gemini-3.6-flash",
+   "moments": []
   }
  }
 }
