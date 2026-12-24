@@ -40848,6 +40848,52 @@
    "summary": "Interior footage of an ornate arched hallway with a red carpet leading to a glowing doorway, completely unrelated to boat trips.",
    "model": "gemini-3.6-flash",
    "moments": []
+  },
+  "1QZ8e6P9pEPoTy2Ni79_rBIBQW4T0E6Nv": {
+   "name": "Overlay_28_v01.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7606737751228108050/093cb8e1aeb32430559a281f23ac4c85/AmazingFeature/resource/video/Overlay_28_v01.mp4",
+   "size": 4184372,
+   "created": "2026-05-01",
+   "md5": "deefd51787fafcd39294148392be2f22",
+   "version": 1,
+   "scanned_at": "2026-12-24T18:24:51Z",
+   "w": 500,
+   "h": 500,
+   "fps": 30.0,
+   "dur": 3.0,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     100,
+     100,
+     100,
+     100,
+     100,
+     0
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     40,
+     48,
+     41,
+     30,
+     21,
+     0
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "night",
+   "summary": "Corrupt glitch and black screen footage with no visible content.",
+   "model": "gemini-3.5-flash",
+   "moments": []
   }
  }
 }
