@@ -47054,6 +47054,392 @@
    "summary": "Corrupted or blank grey video file with no visible footage.",
    "model": "gemini-3.8-flash",
    "moments": []
+  },
+  "12pzwhPAM4rx7nVOpWo2Pi0VlBMw-8ktq": {
+   "name": "811.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7544944909845826833/ad71b7e5035a4f0ea867b36a1fa90248/AmazingFeature/resource/video/811.mp4",
+   "size": 4383963,
+   "created": "2026-04-27",
+   "md5": "42bcf5da05db179e086a9a1255df2772",
+   "version": 1,
+   "scanned_at": "2026-12-25T18:54:55Z",
+   "w": 1080,
+   "h": 1080,
+   "fps": 30.0,
+   "dur": 3.25,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     59
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     49,
+     98,
+     60,
+     35,
+     62,
+     74,
+     17
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "night",
+   "summary": "Corrupted video file displaying only static noise and signal distortion.",
+   "model": "gemini-3.7-flash",
+   "moments": []
+  },
+  "1VgYUJgc_HgyfgQVxBn7dmKQwRObCZjxO": {
+   "name": "8.29.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7544944909845826833/ad71b7e5035a4f0ea867b36a1fa90248/AmazingFeature/resource/video/8.29.mp4",
+   "size": 4421016,
+   "created": "2026-04-27",
+   "md5": "65ee57e6c590474fcfb1634bbd27ccdb",
+   "version": 1,
+   "scanned_at": "2026-12-25T18:59:02Z",
+   "w": 1080,
+   "h": 1080,
+   "fps": 30.0,
+   "dur": 3.02,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     49,
+     53,
+     92,
+     35,
+     43,
+     100,
+     0
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     7,
+     7,
+     6,
+     7,
+     8,
+     7,
+     0
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "overcast",
+   "summary": "Corrupted video file showing horizontal static lines with no visible content.",
+   "model": "gemini-3.6-flash",
+   "moments": []
+  },
+  "1nSK4eGl3AUjHm94nPSQQ35ietF-Zt6Bx": {
+   "name": "MainComp_mp4.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7605599287665364241/ecbb4bc62722a4995dd823ca3d5a96e8/AmazingFeature/resource/video/MainComp_mp4.mp4",
+   "size": 4430809,
+   "created": "2026-04-27",
+   "md5": "7bfe1fb4532bbc4e637a70d0347395f9",
+   "version": 1,
+   "scanned_at": "2026-12-25T19:04:39Z",
+   "w": 1800,
+   "h": 1200,
+   "fps": 30.0,
+   "dur": 3.0,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     100,
+     100,
+     100,
+     100,
+     100,
+     25
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     66,
+     100,
+     100,
+     100,
+     100,
+     8
+    ]
+   },
+   "boat": false,
+   "camera": "edit",
+   "light": "night",
+   "summary": "An abstract motion graphic animation featuring colorful feathers forming a circular pattern alongside a black-and-white alpha matte.",
+   "model": "gemini-3.6-flash",
+   "moments": []
+  },
+  "16ymPBBqvutQNdbJLgenqBKNGP5Sr6eYu": {
+   "name": "Landscape_1.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7620535819316546824/c949f8bd361522e0e3aa6d935e058b27/AmazingFeature/resource/video/Landscape_1.mp4",
+   "size": 4492513,
+   "created": "2026-05-01",
+   "md5": "bfa3e1f06601041afe193dcb9421433a",
+   "version": 1,
+   "scanned_at": "2026-12-25T19:05:15Z",
+   "w": 1820,
+   "h": 512,
+   "fps": 30.0,
+   "dur": 3.0,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     89,
+     80,
+     100,
+     100,
+     100,
+     7
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     11,
+     9,
+     10,
+     17,
+     15,
+     1
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "night",
+   "summary": "Abstract dark footage showing optical flare test or split-screen lens light streaks with no usable content.",
+   "model": "gemini-3.7-flash",
+   "moments": []
+  },
+  "1T-L5IFWyHizIpOf8YY0w9bVdaG6LnRjv": {
+   "name": "9.3.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7548825736677690625/0a18406b938b034436aec72927a68522/AmazingFeature/resource/video/9.3.mp4",
+   "size": 4602334,
+   "created": "2026-04-27",
+   "md5": "34a5a37b4d51f78b9f6e757d9a9b1367",
+   "version": 1,
+   "scanned_at": "2026-12-25T19:11:11Z",
+   "w": 1080,
+   "h": 1080,
+   "fps": 30.0,
+   "dur": 3.02,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     0
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     0
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "overcast",
+   "summary": "Abstract black-and-white wave visual effect with moiré patterns.",
+   "model": "gemini-3.6-flash",
+   "moments": []
+  },
+  "1e19pVM8TMpxVYT2jpbwGdvMW53Etb5M6": {
+   "name": "grain.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7564016675205418293/9aae38b8704a571195704702f46176b3/AmazingFeature/resource/video/grain.mp4",
+   "size": 4679861,
+   "created": "2026-05-01",
+   "md5": "ccee93ab95579d7e825a1c8242b7a302",
+   "version": 1,
+   "scanned_at": "2026-12-25T19:12:58Z",
+   "w": 512,
+   "h": 512,
+   "fps": 30.0,
+   "dur": 3.0,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     11,
+     11,
+     11,
+     11,
+     11,
+     11
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "overcast",
+   "summary": "Static grey noise with no visual boat trip content.",
+   "model": "gemini-3.8-flash",
+   "moments": []
+  },
+  "1ly7wgX2IZi03nodMHGaKUWazTVlx5xts": {
+   "name": "back_conffetti.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7450046927875346960/086138606ef6119ee2c13b18f12fcb5e/AmazingFeature/resource/video/back_conffetti.mp4",
+   "size": 4691575,
+   "created": "2026-05-01",
+   "md5": "e9ed7bca8c6b16735ff3960a81325399",
+   "version": 1,
+   "scanned_at": "2026-12-25T19:16:28Z",
+   "w": 1600,
+   "h": 800,
+   "fps": 30.0,
+   "dur": 4.17,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     29,
+     81,
+     99,
+     96,
+     66,
+     36,
+     18,
+     3,
+     0
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     11,
+     58,
+     73,
+     69,
+     48,
+     26,
+     12,
+     2,
+     0
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "night",
+   "summary": "VFX motion graphics animation showing a burst of confetti particles against a black background.",
+   "model": "gemini-3.8-flash",
+   "moments": []
+  },
+  "1wxNWdMiJ8P8R7PaVRzPsXpHYF9bSZ5XP": {
+   "name": "Ice_Fracture.mp4",
+   "path": "futurx-for-WD-2026-12-22/Movies/CapCut/User Data/Cache/effect/7574257900843994385/853c4649fa2cd91aac6c604950294c8a/AmazingFeature/resource/video/Ice_Fracture.mp4",
+   "size": 4752977,
+   "created": "2026-05-01",
+   "md5": "7b26eabe3cc78d19b75ea37b67ba5b46",
+   "version": 1,
+   "scanned_at": "2026-12-25T19:18:35Z",
+   "w": 1440,
+   "h": 1280,
+   "fps": 30.0,
+   "dur": 3.0,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     11,
+     12,
+     12,
+     77,
+     100,
+     0
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     52,
+     78,
+     100,
+     100,
+     93,
+     0
+    ]
+   },
+   "boat": false,
+   "camera": "other",
+   "light": "overcast",
+   "summary": "Abstract cracked glass or surface pattern visual effect animation.",
+   "model": "gemini-3.6-flash",
+   "moments": []
   }
  }
 }
