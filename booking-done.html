@@ -99,6 +99,15 @@
           '<a href="https://wa.me/351937200320">message us on WhatsApp</a> and we will confirm straight away.</p>';
         return;
       }
+      // Seats on a shared night: the last ones went just before this payment.
+      if (res.refunded) {
+        body.innerHTML =
+          '<h1 class="dnh">The last seats have just gone</h1>' +
+          '<p class="dnsub">Someone paid a moment before you, so you are not booked. Your deposit is refunded in full, ' +
+          'it is back on your card in 5 to 10 days. ' +
+          '<a href="https://wa.me/351937200320">Message us on WhatsApp</a> and we will look for another evening.</p>';
+        return;
+      }
       if (!res.paid) {
         body.innerHTML =
           '<h1 class="dnh">Payment not completed</h1>' +
@@ -184,7 +193,8 @@
           (res.free
             ? (res.code ? '<div class="dnrow"><span>Booking code</span><span>' + esc(res.code) + '</span></div>' : '') +
               '<div class="dnrow"><span>To pay on board</span><span>€' + ((res.onBoard || 0) / 100).toFixed(0) + ', on the day</span></div>'
-            : '<div class="dnrow"><span>Paid</span><span>€' + ((res.amount || 0) / 100).toFixed(0) + '</span></div>') +
+            : '<div class="dnrow"><span>' + (res.balance ? 'Deposit paid' : 'Paid') + '</span><span>€' + ((res.amount || 0) / 100).toFixed(0) + '</span></div>' +
+              (res.balance ? '<div class="dnrow"><span>To pay on board</span><span>€' + (res.balance / 100).toFixed(0) + ', on the day</span></div>' : '')) +
         '</div>' +
         '<div class="dnwabox">' +
         '<p class="dnwahead">Say hello, and we will look after the rest</p>' +
