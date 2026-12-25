@@ -48328,6 +48328,132 @@
    "summary": "A sequence of graphic square photo frame mockups with empty placeholders.",
    "model": "gemini-3.6-flash",
    "moments": []
+  },
+  "11eTXbsweX2gRR8IMD8fzz3i9S7xoR4-l": {
+   "name": "Apple Watch Series 11 - Apple.mp4",
+   "path": "futurx-for-WD-2026-12-22/Music/Music/Media.localized/Music/Unknown Artist/Unknown Album/Apple Watch Series 11 - Apple.mp4",
+   "size": 5883057,
+   "created": "2025-12-08",
+   "md5": "aeafc1952763d8740a4fb350d17dafd6",
+   "version": 1,
+   "scanned_at": "2026-12-25T19:36:51Z",
+   "w": 3600,
+   "h": 2100,
+   "fps": 30.0,
+   "dur": 6.8,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     15,
+     14,
+     52,
+     14,
+     76,
+     7,
+     80,
+     20,
+     90,
+     29,
+     100,
+     60,
+     21,
+     24
+    ],
+    "loud": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sharp": [
+     59,
+     59,
+     43,
+     39,
+     50,
+     55,
+     44,
+     39,
+     47,
+     76,
+     78,
+     56,
+     55,
+     52
+    ]
+   },
+   "boat": false,
+   "camera": "edit",
+   "light": "day",
+   "summary": "Commercial clip showcasing various health and fitness notifications on a smartwatch.",
+   "model": "gemini-3.6-flash",
+   "moments": [
+    {
+     "start": 0.0,
+     "end": 2.0,
+     "peak": 1.0,
+     "score": 1,
+     "hook": 2,
+     "what": "Track runners stretching topdown cut to close-up of smartwatch initiating an outdoor run.",
+     "tags": [
+      "details"
+     ],
+     "x": 0.5,
+     "x2": 0.5,
+     "people": "medium",
+     "issues": [
+      "ground_or_land",
+      "text_overlay"
+     ]
+    },
+    {
+     "start": 2.0,
+     "end": 4.0,
+     "peak": 3.0,
+     "score": 1,
+     "hook": 1,
+     "what": "Man sitting by bed at night cut to smartwatch displaying a sleep score.",
+     "tags": [
+      "details"
+     ],
+     "x": 0.5,
+     "x2": 0.5,
+     "people": "medium",
+     "issues": [
+      "ground_or_land",
+      "text_overlay",
+      "dark"
+     ]
+    },
+    {
+     "start": 4.0,
+     "end": 6.5,
+     "peak": 6.0,
+     "score": 1,
+     "hook": 1,
+     "what": "Woman riding inside a tram cut to smartwatch showing a heart notification.",
+     "tags": [
+      "details"
+     ],
+     "x": 0.5,
+     "x2": 0.5,
+     "people": "medium",
+     "issues": [
+      "ground_or_land",
+      "text_overlay"
+     ]
+    }
+   ]
   }
  }
 }
