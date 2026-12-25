@@ -213,7 +213,8 @@
         'Just press send.</p>' +
         '</div>' +
         '<p class="dnnext">Please be at the pontoon 15 minutes early. Bring a towel, ' +
-        'sunscreen and a light layer for the run back. Free cancellation up to 24 hours before.</p>' +
+        'sunscreen and a light layer for the run back.' +
+        (b.variant === "nye-2026" ? '' : ' Free cancellation up to 24 hours before.') + '</p>' +
         '<div><a class="dnback" href="/">Back to the site</a></div>';
     })
     .catch(function () {
