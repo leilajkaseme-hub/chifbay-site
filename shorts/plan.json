@@ -7611,6 +7611,293 @@
     },
     "at": "2026-12-24T19:39:11Z"
    }
+  },
+  {
+   "id": "s052",
+   "format": "story",
+   "status": "failed",
+   "created": "2026-12-25",
+   "shots": [
+    {
+     "file_id": "1zWXNFT-pxHNt-WHBeLHACVmW4pmzlJGo",
+     "name": "DJI_20261027120245_0001_D.MP4",
+     "start": 39.02,
+     "len": 3.6,
+     "speed": 1.0,
+     "peak": 41.0,
+     "x": 0.5,
+     "x2": 0.5,
+     "what": "Camera tilts up from the boat to reveal towering volcanic sea cliffs",
+     "tags": [
+      "reveal",
+      "cliffs",
+      "boat_hero",
+      "aerial"
+     ],
+     "score": 8,
+     "hook": 8,
+     "audio": "sea"
+    },
+    {
+     "file_id": "1DD-4S3UQXjy6_GLr_YHpu_d1ZM4hBvJ9",
+     "name": "DJI_20261027123006_0006_D.MP4",
+     "start": 67.01,
+     "len": 1.8,
+     "speed": 0.5,
+     "peak": 68.0,
+     "x": 0.5,
+     "x2": 0.5,
+     "what": "Fast low-altitude flight over crystal-clear turquoise water towards a rustic stone pier and cliffside settlement.",
+     "tags": [
+      "aerial",
+      "turquoise",
+      "cove",
+      "cliffs",
+      "speed"
+     ],
+     "score": 8,
+     "hook": 8,
+     "audio": "sea"
+    },
+    {
+     "file_id": "1DsCOFJKXV7pMYnCRS9T25aX8hqHMT-q3",
+     "name": "DJI_20261027120854_0005_D.MP4",
+     "start": 37.51,
+     "len": 1.8,
+     "speed": 0.5,
+     "peak": 38.5,
+     "x": 0.48,
+     "x2": 0.55,
+     "what": "Guest jumps off the boat into the clear blue water with a splash",
+     "tags": [
+      "jump",
+      "splash",
+      "swim",
+      "boat_hero",
+      "aerial",
+      "guests_happy"
+     ],
+     "score": 8,
+     "hook": 7,
+     "audio": "sea"
+    },
+    {
+     "file_id": "1DsCOFJKXV7pMYnCRS9T25aX8hqHMT-q3",
+     "name": "DJI_20261027120854_0005_D.MP4",
+     "start": 0.51,
+     "len": 1.8,
+     "speed": 0.5,
+     "peak": 1.5,
+     "x": 0.5,
+     "x2": 0.5,
+     "what": "Top-down view as a swimmer emerges after a jump into deep blue water near the boat",
+     "tags": [
+      "splash",
+      "swim",
+      "topdown",
+      "aerial",
+      "calm"
+     ],
+     "score": 7,
+     "hook": 8,
+     "audio": "sea"
+    }
+   ],
+   "music": "cliffs",
+   "audio": "sea",
+   "cta": "Book your day on chifbay.com.",
+   "light": "day",
+   "recorded": "2026-10-27",
+   "texts": {
+    "hook": "Under the cliffs of Cabo Girão",
+    "labels": [
+     "Under the cliffs of Cabo Girão",
+     "Heading in towards Fajã dos Padres",
+     "First jump into the Atlantic",
+     "Clear water right by the boat"
+    ],
+    "thumb": "Morning swim stop",
+    "ig": "Swim stop below the cliffs near Fajã dos Padres, Madeira. 📍\n\nBook your day on chifbay.com.",
+    "hashtags": [
+     "#madeira",
+     "#funchal",
+     "#fajadospadres",
+     "#boattrip",
+     "#madeiraisland"
+    ],
+    "fb": "A morning swim stop by the cliffs near Fajã dos Padres on our private Day Trip from Funchal.",
+    "threads": "Anchor down under the cliffs near Fajã dos Padres for a morning swim in Madeira.",
+    "yt_title": "Swim stop under the cliffs of Madeira #Shorts",
+    "yt_description": "Morning swim below the cliffs.\n\nA look at our private Day Trip out of Funchal marina, heading past Cabo Girão towards Fajã dos Padres for a swim stop in calm Atlantic water. We take up to five guests on board with two skippers.\n\nBook: https://chifbay.com/?utm_source=youtube&utm_medium=shorts\n\n#madeira #funchal #boattrip",
+    "yt_tags": [
+     "madeira boat trip",
+     "funchal boat tour",
+     "funchal",
+     "madeira",
+     "cabo girao",
+     "faja dos padres",
+     "private boat madeira",
+     "things to do in madeira",
+     "madeira ocean",
+     "boat trip funchal",
+     "swim stop madeira"
+    ],
+    "tiktok": "Swim stop under the south coast cliffs on our morning trip out of Funchal. #madeira #funchal #boattrip #fajadospadres",
+    "alt": "Drone and boat footage showing high cliffs, clear coastal water, and a guest jumping off a private boat in Madeira.",
+    "model": "gemini-3.8-flash"
+   },
+   "render": {
+    "checks": {
+     "ok": false,
+     "problems": [
+      "no music from Lyria"
+     ]
+    },
+    "at": "2026-12-25T19:26:24Z"
+   }
+  },
+  {
+   "id": "s053",
+   "format": "story",
+   "status": "failed",
+   "created": "2026-12-25",
+   "shots": [
+    {
+     "file_id": "1NflzSs4sLd177623XHUSKLCwyVnx9YX1",
+     "name": "dji_fly_20260629_132700_0053_1782751601594_video.mov",
+     "start": 117.02,
+     "len": 3.6,
+     "speed": 1.0,
+     "peak": 119.0,
+     "x": 0.3,
+     "x2": 0.5,
+     "what": "Aerial view approaching the motorboat resting in deep blue water beside coastal cliffs.",
+     "tags": [
+      "aerial",
+      "boat_hero",
+      "cliffs",
+      "turquoise"
+     ],
+     "score": 7,
+     "hook": 7,
+     "audio": "sea"
+    },
+    {
+     "file_id": "1WyoYxHryBU_AU2Dp7zvuZWWL6Va9aiFW",
+     "name": "DJI_20261027120720_0004_D.MP4",
+     "start": 35.02,
+     "len": 3.6,
+     "speed": 1.0,
+     "peak": 37.0,
+     "x": 0.5,
+     "x2": 0.5,
+     "what": "Panoramic drone sweep along the steep sea cliffs, showing coastal rocks and buildings at the base.",
+     "tags": [
+      "aerial",
+      "cliffs",
+      "reveal"
+     ],
+     "score": 8,
+     "hook": 7,
+     "audio": "sea"
+    },
+    {
+     "file_id": "1NflzSs4sLd177623XHUSKLCwyVnx9YX1",
+     "name": "dji_fly_20260629_132700_0053_1782751601594_video.mov",
+     "start": 13.52,
+     "len": 3.6,
+     "speed": 1.0,
+     "peak": 15.5,
+     "x": 0.6,
+     "x2": 0.8,
+     "what": "Drone orbits three guests sitting on a paddleboard with dramatic rocky cliffs in the background.",
+     "tags": [
+      "aerial",
+      "paddle",
+      "cliffs",
+      "turquoise",
+      "guests_happy"
+     ],
+     "score": 7,
+     "hook": 7,
+     "audio": "sea"
+    },
+    {
+     "file_id": "1WyoYxHryBU_AU2Dp7zvuZWWL6Va9aiFW",
+     "name": "DJI_20261027120720_0004_D.MP4",
+     "start": 2.02,
+     "len": 3.6,
+     "speed": 1.0,
+     "peak": 4.0,
+     "x": 0.3,
+     "x2": 0.4,
+     "what": "Top-down aerial shot of guests on the boat and on a blue paddle board in crystal clear ocean water.",
+     "tags": [
+      "topdown",
+      "aerial",
+      "paddle",
+      "turquoise",
+      "calm",
+      "guests_happy"
+     ],
+     "score": 7,
+     "hook": 7,
+     "audio": "sea"
+    }
+   ],
+   "music": "aerial",
+   "audio": "sea",
+   "cta": "Ask us for a date in the DMs.",
+   "light": "day",
+   "recorded": "2026-06-29",
+   "texts": {
+    "hook": "approaching our boat by the sea cliffs",
+    "labels": [
+     "approaching our boat by the sea cliffs",
+     "the coastal cliffs along the south coast",
+     "paddleboard stop under high rock faces",
+     "clear water from directly above the boat"
+    ],
+    "thumb": "Paddleboard by the cliffs",
+    "ig": "Drone view of our paddleboard stop under the cliffs on our Day Trip, Madeira.📍\n\nAsk us for a date in the DMs.",
+    "hashtags": [
+     "#madeira",
+     "#funchal",
+     "#madeiraisland",
+     "#boatlife",
+     "#paddlesurf"
+    ],
+    "fb": "A drone view of our Day Trip anchored by the cliffs off the south coast of Madeira, with a paddleboard out in the calm ocean water.",
+    "threads": "Paddle stop under the south coast cliffs on our private Day Trip in Madeira.",
+    "yt_title": "Paddleboard stop under Madeira cliffs #Shorts",
+    "yt_description": "Paddle stop under the sea cliffs.\n\nAerial views of our private boat Karnic R8S anchored along the south coast cliffs of Madeira. The clear water makes a quiet stop for swimming and paddleboarding during our 2.5 to 3 hour Day Trip from Funchal marina.\n\nBook: https://chifbay.com/?utm_source=youtube&utm_medium=shorts\n\n#madeira #funchal #boattrip",
+    "yt_tags": [
+     "madeira boat trip",
+     "funchal",
+     "things to do in madeira",
+     "madeira island",
+     "private boat funchal",
+     "karnic r8s",
+     "cabo girao",
+     "faja dos padres",
+     "paddleboard madeira",
+     "madeira ocean",
+     "funchal marina",
+     "day trip madeira"
+    ],
+    "tiktok": "Aerial views of our paddleboard stop under the cliffs in Madeira. #madeira #funchal #boattrip #paddlesurf #islandlife",
+    "alt": "Aerial drone footage of a motorboat and guests on a paddleboard in clear blue water next to steep coastal cliffs in Madeira.",
+    "model": "gemini-3.6-flash"
+   },
+   "render": {
+    "checks": {
+     "ok": false,
+     "problems": [
+      "no music from Lyria"
+     ]
+    },
+    "at": "2026-12-25T19:29:37Z"
+   }
   }
  ]
 }
