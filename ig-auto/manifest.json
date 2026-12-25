@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T12:00:40.336Z",
+ "generated_at": "2026-12-25T18:00:45.826Z",
  "items": [
   {
    "id": "r15-daytrip",
@@ -612,29 +612,6 @@
     "at": "2026-10-20T15:09:33"
    },
    "posted": false
-  },
-  {
-   "id": "cal-2026-12-25-post-10",
-   "kind": "feed",
-   "media": "video",
-   "caption": "Cabo Girão from the water, 580 metres straight up.\n\nFrom the top you look down at the sea. From our boat you look up, and it feels twice as tall. Every trip goes there.\n\nTop or bottom, where would you rather be?\n\nchifbay.com, link in bio.",
-   "hashtags": [
-    "#cabogirao",
-    "#madeira",
-    "#madeiraisland",
-    "#boattrip",
-    "#funchal"
-   ],
-   "cover": "https://chifbay-ig-media.pages.dev/cal-2026-12-25-post-10.jpg",
-   "video": "https://chifbay-ig-media.pages.dev/cal-2026-12-25-post-10.mp4",
-   "slides": [],
-   "plan_index": null,
-   "set": null,
-   "alt": null,
-   "title": null,
-   "template": null,
-   "priority": null,
-   "created": "2026-12-14T12:00:00.000Z"
   },
   {
    "id": "cal-2026-12-25-story",
