@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+        shard: ${{ fromJSON(github.event.inputs.mode == 'status' && '[0]' || '[0,1,2,3,4,5]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,8 +40,9 @@ jobs:
           ARGS: ${{ github.event.inputs.args }}
         run: |
           sleep $(( ${{ matrix.shard }} * 2 ))
+          if [ "$MODE" = status ]; then node bin/drive-scan.mjs status $ARGS; exit 0; fi
           node bin/drive-scan.mjs urls "$DRIVE_URLS"
-          python3 bin/hero.py "$MODE" ${{ matrix.shard }} 20 $ARGS
+          python3 bin/hero.py "$MODE" ${{ matrix.shard }} 6 $ARGS
           rm -f "$DRIVE_URLS"
       - uses: actions/upload-artifact@v4
         if: always()
