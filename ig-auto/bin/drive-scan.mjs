@@ -42,11 +42,16 @@ async function walk(tok, id, path = "") {
     const p = new URLSearchParams({ q: `'${id}' in parents and trashed = false`, fields: "nextPageToken, files(id,name,mimeType,size,createdTime)",
       pageSize: "200", supportsAllDrives: "true", includeItemsFromAllDrives: "true" });
     if (page) p.set("pageToken", page);
-    const r = await fetch(`https://www.googleapis.com/drive/v3/files?${p}`, { headers: { authorization: `Bearer ${tok}` } });
+    let r;
+    for (let i = 0; i < 6; i++) {   // many jobs list at once: wait and try again when Google says slow down
+      r = await fetch(`https://www.googleapis.com/drive/v3/files?${p}`, { headers: { authorization: `Bearer ${tok}` } });
+      if (r.ok) break;
+      await new Promise((ok) => setTimeout(ok, 2000 * 2 ** i * (0.5 + Math.random())));
+    }
     if (!r.ok) throw new Error(`list ${r.status}`);
     const j = await r.json();
     for (const f of j.files || []) {
-      if (f.mimeType === "application/vnd.google-apps.folder") out.push(...await walk(tok, f.id, `${path}${f.name}/`));
+      if (f.mimeType === "application/vnd.google-apps.folder") { if (/futurx/i.test(f.name)) continue; out.push(...await walk(tok, f.id, `${path}${f.name}/`)); }
       else out.push({ ...f, path: `${path}${f.name}` });
     }
     page = j.nextPageToken || "";

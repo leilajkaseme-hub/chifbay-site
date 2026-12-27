@@ -39,6 +39,7 @@ jobs:
           MODE: ${{ github.event.inputs.mode }}
           ARGS: ${{ github.event.inputs.args }}
         run: |
+          sleep $(( ${{ matrix.shard }} * 2 ))
           node bin/drive-scan.mjs urls "$DRIVE_URLS"
           python3 bin/hero.py "$MODE" ${{ matrix.shard }} 20 $ARGS
           rm -f "$DRIVE_URLS"
