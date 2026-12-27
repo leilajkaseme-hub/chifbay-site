@@ -8133,6 +8133,79 @@
     },
     "at": "2026-12-26T18:22:17Z"
    }
+  },
+  {
+   "id": "s056",
+   "format": "highlight",
+   "status": "failed",
+   "created": "2026-12-27",
+   "shots": [
+    {
+     "file_id": "1WyoYxHryBU_AU2Dp7zvuZWWL6Va9aiFW",
+     "name": "DJI_20261027120720_0004_D.MP4",
+     "start": 17.0,
+     "len": 8.0,
+     "speed": 1.0,
+     "peak": 23.0,
+     "x": 0.6,
+     "x2": 0.3,
+     "what": "Drone tilts up from the boat to reveal an anchored sailboat and towering volcanic sea cliffs.",
+     "tags": [
+      "aerial",
+      "reveal",
+      "cliffs",
+      "calm"
+     ],
+     "score": 8,
+     "hook": 6,
+     "audio": "sea"
+    }
+   ],
+   "music": "cliffs",
+   "audio": "sea",
+   "cta": "Dates and booking on chifbay.com.",
+   "light": "day",
+   "recorded": "2026-10-27",
+   "texts": {
+    "hook": "Volcanic cliffs from the water",
+    "labels": [],
+    "thumb": "Below the cliffs",
+    "ig": "Drone view of the sea cliffs off the coast of Madeira. 📍\n\nDates and booking on chifbay.com.",
+    "hashtags": [
+     "#madeira",
+     "#funchal",
+     "#madeiraisland",
+     "#boattrip"
+    ],
+    "fb": "A calm moment anchored along the south coast of Madeira. The towering sea cliffs look even bigger from out on the water.",
+    "threads": "Drone views of our boat anchored below the sea cliffs in Madeira.",
+    "yt_title": "Volcanic sea cliffs from a private boat, Madeira #Shorts",
+    "yt_description": "Volcanic cliffs from the water.\n\nDrone footage looking up from our private boat off the south coast of Madeira, revealing an anchored sailboat under towering volcanic sea cliffs. We run private trips daily from Funchal marina.\n\nBook: https://chifbay.com/?utm_source=youtube&utm_medium=shorts\n\n#madeira #funchal #boattrip",
+    "yt_tags": [
+     "madeira boat trip",
+     "funchal",
+     "things to do in madeira",
+     "madeira drone",
+     "private boat trip funchal",
+     "madeira sea cliffs",
+     "funchal marina",
+     "chifbay madeira",
+     "madeira coast",
+     "private boat charter madeira"
+    ],
+    "tiktok": "Drone views of the volcanic cliffs off Madeira. 📍 #madeira #funchal #boattrip #madeiraisland",
+    "alt": "Drone camera tilts up from a boat on calm blue ocean water to reveal a nearby anchored sailboat under towering volcanic cliffs.",
+    "model": "gemini-3.6-flash"
+   },
+   "render": {
+    "checks": {
+     "ok": false,
+     "problems": [
+      "no music from Lyria"
+     ]
+    },
+    "at": "2026-12-27T18:36:29Z"
+   }
   }
  ]
 }
