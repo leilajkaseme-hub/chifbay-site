@@ -19,7 +19,7 @@ import { spawnSync } from "node:child_process";
 const OUT = "scan-out";
 fs.mkdirSync(OUT, { recursive: true });
 const FOLDER = process.env.DRIVE_PUBLISH_FOLDER_ID;
-const VIDEO = /\.(mp4|mov|m4v)$/i;
+const VIDEO = /\.(mp4|mov|m4v|insv|lrv)$/i;
 
 async function token() {
   const key = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
