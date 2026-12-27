@@ -12,8 +12,9 @@ from pathlib import Path
 OUT = Path("scan-out"); OUT.mkdir(exist_ok=True)
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 cfg = json.load(open(os.environ["DRIVE_URLS"]))
-HDR = ["-headers", f"Authorization: Bearer {cfg['token']}\r\n"]
-url = lambda f: f"https://www.googleapis.com/drive/v3/files/{f['id']}?alt=media&supportsAllDrives=true"
+from drive_proxy import Proxy
+PX = Proxy(cfg); HDR = []
+url = lambda f: PX.base + f["id"]
 safe = lambda s: re.sub(r"[^A-Za-z0-9._-]+", "_", s)
 
 def run(cmd, timeout=600):
@@ -35,7 +36,7 @@ def scout_one(f):
     p = probe(f)
     if "error" in p: return {**f, **p}
     is360 = f["name"].lower().endswith((".insv", ".lrv"))
-    step = max(10, p["dur"] / 40) if is360 else max(2.5, p["dur"] / 60)
+    step = max(10, p["dur"] / 30) if is360 else max(2.5, p["dur"] / 40)
     if p["dur"] < 60 and is360: step = 5
     times = [round(0.5 + i * step, 1) for i in range(int(max(1, (p["dur"] - 0.6) // step + 1)))]
     d = Path(tempfile.mkdtemp())
@@ -71,7 +72,10 @@ if mode == "scout":
         if n.lower().endswith(".insv") and twin(n) in names: continue
         keep.append(f)
     keep.sort(key=lambda f: -f["size"])
+    done = set(json.load(open("bin/hero-done.json"))) if Path("bin/hero-done.json").exists() else set()
+    keep = [f for f in keep if f["name"] not in done]
     mine = keep[shard::shards]
     with ThreadPoolExecutor(2) as ex: res = list(ex.map(scout_one, mine))
     for r in res: print(r["name"], r.get("dur"), r.get("frames"), r.get("error") or r.get("err"), flush=True)
+    print("read from the Drive, MB:", PX.bytes >> 20)
     json.dump(res, open(OUT / f"index-{shard}.json", "w"), indent=1)
