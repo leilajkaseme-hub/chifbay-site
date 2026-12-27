@@ -7,8 +7,8 @@ from drive_proxy import Proxy
 import film360, film_drone
 OUT = Path("scan-out"); OUT.mkdir(exist_ok=True)
 cfg = json.load(open(os.environ["DRIVE_URLS"])); PX = Proxy(cfg); F = cfg["files"]
-C = [c for c in json.load(open("bin/clips.json")) if not c.get("local")]
-if len(sys.argv) > 4: ids = sys.argv[4].split(","); C = [c for c in C if c["id"] in ids]
+C = json.load(open("bin/clips.json")); ids = sys.argv[4].split(",") if len(sys.argv) > 4 else None
+C = [c for c in C if (c["id"] in ids if ids else not c.get("local"))]
 s, k = int(sys.argv[2]), int(sys.argv[3])
 for c in C[s::k]:
     try:

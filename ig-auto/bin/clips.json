@@ -498,7 +498,7 @@
   "id": "v01",
   "kind": "360",
   "group": "speed",
-  "title": "Spray and sun on the side",
+  "title": "Sun and sea from the side",
   "day": "0928",
   "num": "037",
   "start": 2,
@@ -753,10 +753,7 @@
   "num": "0010",
   "start": 83.8,
   "len": 7,
-  "x": [
-   0.64,
-   0.66
-  ]
+  "x": "track"
  },
  {
   "id": "s23",
@@ -905,17 +902,6 @@
   "x": "track"
  },
  {
-  "id": "v25",
-  "kind": "drone",
-  "group": "speed",
-  "title": "The big turn, white line on blue",
-  "day": "0517161057",
-  "num": "0006",
-  "start": 95,
-  "len": 7,
-  "x": "track"
- },
- {
   "id": "v26",
   "kind": "drone",
   "group": "speed",
@@ -980,20 +966,6 @@
   "start": 2,
   "len": 7,
   "x": "track"
- },
- {
-  "id": "c21",
-  "kind": "drone",
-  "group": "cliffs",
-  "title": "Cabo Girão, from sea to sky",
-  "day": "0924185527",
-  "num": "0080",
-  "start": 99,
-  "len": 7.5,
-  "x": [
-   0.5,
-   0.5
-  ]
  },
  {
   "id": "c22",
@@ -1157,17 +1129,6 @@
   "num": "0015",
   "start": 47.5,
   "len": 6.5,
-  "x": "track"
- },
- {
-  "id": "a25",
-  "kind": "drone",
-  "group": "above",
-  "title": "Over the bow and the sunbed",
-  "day": "0811102748",
-  "num": "0004",
-  "start": 42.5,
-  "len": 6,
   "x": "track"
  },
  {
@@ -1698,6 +1659,419 @@
    "pitch": -8,
    "fov": 78,
    "d": 0.3,
+   "roll": 0
+  },
+  "local": true
+ },
+ {
+  "id": "s38",
+  "kind": "360",
+  "group": "sunset",
+  "title": "Anniversary cake at sunset",
+  "day": "1030",
+  "num": "202",
+  "start": 8,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -36,
+    -14
+   ],
+   "pitch": -4,
+   "fov": 112,
+   "d": 0.3,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    2,
+    14
+   ],
+   "pitch": -20,
+   "fov": 84,
+   "d": 0.4,
+   "roll": 0
+  },
+  "local": true
+ },
+ {
+  "id": "s39",
+  "kind": "360",
+  "group": "sunset",
+  "title": "Sun on glass water, then the coast",
+  "day": "1030",
+  "num": "202",
+  "start": 8,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -158,
+    -100
+   ],
+   "pitch": 2,
+   "fov": 106,
+   "d": 0.2,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    -160,
+    -140
+   ],
+   "pitch": -8,
+   "fov": 64,
+   "d": 0.15,
+   "roll": 0
+  },
+  "local": true
+ },
+ {
+  "id": "p13",
+  "kind": "360",
+  "group": "planet",
+  "title": "Planet opens on the anniversary table",
+  "day": "1030",
+  "num": "202",
+  "start": 8,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -160,
+    -22
+   ],
+   "pitch": [
+    -90,
+    -6
+   ],
+   "fov": [
+    290,
+    114
+   ],
+   "d": [
+    1,
+    0.3
+   ],
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    -150,
+    6
+   ],
+   "pitch": [
+    -90,
+    -20
+   ],
+   "fov": [
+    215,
+    84
+   ],
+   "d": [
+    1,
+    0.4
+   ],
+   "roll": 0
+  },
+  "local": true
+ },
+ {
+  "id": "s40",
+  "kind": "360",
+  "group": "sunset",
+  "title": "Last run home, sun behind us",
+  "day": "1030",
+  "num": "208",
+  "start": 0,
+  "len": 5.5,
+  "h": {
+   "yaw": [
+    -135,
+    -98
+   ],
+   "pitch": -8,
+   "fov": 106,
+   "d": 0.2,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    -122,
+    -104
+   ],
+   "pitch": -16,
+   "fov": 72,
+   "d": 0.2,
+   "roll": 0
+  },
+  "local": true
+ },
+ {
+  "id": "s41",
+  "kind": "drone",
+  "group": "sunset",
+  "title": "Circle around the boat, golden sun",
+  "day": "1030173408",
+  "num": "0013",
+  "start": 18.6,
+  "len": 6.4,
+  "x": [
+   0.5,
+   0.5,
+   0.5,
+   0.55,
+   0.64
+  ],
+  "local": true
+ },
+ {
+  "id": "s42",
+  "kind": "drone",
+  "group": "sunset",
+  "title": "Low flight to the boat, golden cliff",
+  "day": "1030173535",
+  "num": "0014",
+  "start": 53.2,
+  "len": 7.5,
+  "x": [
+   0.32,
+   0.41,
+   0.47,
+   0.5,
+   0.54
+  ],
+  "local": true
+ },
+ {
+  "id": "s43",
+  "kind": "drone",
+  "group": "sunset",
+  "title": "Boat turns, sun on the water",
+  "day": "1030170206",
+  "num": "0005",
+  "start": 10.2,
+  "len": 7.5,
+  "x": [
+   0.52,
+   0.54,
+   0.53,
+   0.54,
+   0.54
+  ],
+  "local": true
+ },
+ {
+  "id": "s44",
+  "kind": "drone",
+  "group": "sunset",
+  "title": "Camera lifts to the sun",
+  "day": "1030173155",
+  "num": "0010",
+  "start": 13.2,
+  "len": 7.5,
+  "x": [
+   0.5,
+   0.5
+  ],
+  "local": true
+ },
+ {
+  "id": "c30",
+  "kind": "drone",
+  "group": "cliffs",
+  "title": "Along the dark wall to the boat",
+  "day": "1030165837",
+  "num": "0002",
+  "start": 39.6,
+  "len": 6.2,
+  "x": [
+   0.6,
+   0.55,
+   0.53,
+   0.54
+  ],
+  "local": true
+ },
+ {
+  "id": "c31",
+  "kind": "drone",
+  "group": "cliffs",
+  "title": "Boat lit under the big cliffs",
+  "day": "1030173226",
+  "num": "0011",
+  "start": 56.2,
+  "len": 7.5,
+  "x": "track",
+  "local": true
+ },
+ {
+  "id": "c32",
+  "kind": "drone",
+  "group": "cliffs",
+  "title": "Hidden cove with houses",
+  "day": "1030173040",
+  "num": "0008",
+  "start": 26.2,
+  "len": 7.5,
+  "x": [
+   0.5,
+   0.5
+  ],
+  "local": true
+ },
+ {
+  "id": "c33",
+  "kind": "drone",
+  "group": "cliffs",
+  "title": "Swim stop by the orange rock",
+  "day": "1030173351",
+  "num": "0012",
+  "start": 7.2,
+  "len": 6,
+  "x": "track",
+  "local": true
+ },
+ {
+  "id": "w30",
+  "kind": "drone",
+  "group": "water",
+  "title": "The jump",
+  "day": "1027120854",
+  "num": "0005",
+  "start": 36.2,
+  "len": 7,
+  "x": "track",
+  "local": true
+ },
+ {
+  "id": "c34",
+  "kind": "drone",
+  "group": "cliffs",
+  "title": "Low and fast over turquoise water",
+  "day": "1027123006",
+  "num": "0006",
+  "start": 64.2,
+  "len": 6.8,
+  "x": [
+   0.5,
+   0.5
+  ],
+  "local": true
+ },
+ {
+  "id": "c35",
+  "kind": "drone",
+  "group": "cliffs",
+  "title": "From the boat up to the cliffs",
+  "day": "1027120720",
+  "num": "0004",
+  "start": 14.7,
+  "len": 7.5,
+  "x": "track",
+  "local": true
+ },
+ {
+  "id": "c36",
+  "kind": "drone",
+  "group": "cliffs",
+  "title": "Tilt up from the boat to the wall",
+  "day": "1027120245",
+  "num": "0001",
+  "start": 36.7,
+  "len": 7.5,
+  "x": "track",
+  "local": true
+ },
+ {
+  "id": "c37",
+  "kind": "drone",
+  "group": "cliffs",
+  "title": "Across deep blue to the cliffs",
+  "day": "1027123006",
+  "num": "0006",
+  "start": 50.2,
+  "len": 6.8,
+  "x": [
+   0.5,
+   0.5
+  ],
+  "local": true
+ },
+ {
+  "id": "w31",
+  "kind": "drone",
+  "group": "water",
+  "title": "Falls off the paddle board",
+  "day": "IMG_2885",
+  "num": "",
+  "start": 11.6,
+  "len": 6.5,
+  "x": "track",
+  "local": true
+ },
+ {
+  "id": "w32",
+  "kind": "drone",
+  "group": "water",
+  "title": "Three on one paddle, splash",
+  "day": "IMG_2832",
+  "num": "",
+  "start": 0.1,
+  "len": 5.5,
+  "x": "track",
+  "local": true
+ },
+ {
+  "id": "b35",
+  "kind": "360",
+  "group": "board",
+  "title": "Four friends on the bow",
+  "day": "1029",
+  "num": "155",
+  "start": 4,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -20,
+    0
+   ],
+   "pitch": -12,
+   "fov": 116,
+   "d": 0.35,
+   "roll": 0
+  },
+  "v": {
+   "yaw": 0,
+   "pitch": -22,
+   "fov": 82,
+   "d": 0.4,
+   "roll": 0
+  },
+  "local": true
+ },
+ {
+  "id": "b36",
+  "kind": "360",
+  "group": "board",
+  "title": "Anchored under the cliffs, blue day",
+  "day": "1027",
+  "num": "127",
+  "start": 8,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -60,
+    -20
+   ],
+   "pitch": -5,
+   "fov": 116,
+   "d": 0.3,
+   "roll": 0
+  },
+  "v": {
+   "yaw": -30,
+   "pitch": -15,
+   "fov": 80,
+   "d": 0.4,
    "roll": 0
   },
   "local": true
