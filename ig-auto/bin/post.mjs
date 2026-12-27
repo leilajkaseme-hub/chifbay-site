@@ -219,7 +219,14 @@ async function main() {
     let lastErr;
     // A dated feed post whose record was lost (push refused after publishing) is found by its caption.
     if (item.due_at && KIND === "feed") {
-      const already = await findRecentPost(item, Date.parse(item.due_at));
+      let already = await findRecentPost(item, Date.parse(item.due_at));
+      // Since 27 Dec 2026 the iPhone 12 schedules the feed inside Instagram (automation/phone-post). Give that post
+      // time to appear and only record it; when it never comes, this robot publishes it as before.
+      const wait = config.phone_first_minutes ?? 0, until = Date.parse(item.due_at) + wait * 60_000;
+      for (let n = 0; n < wait && !already && Date.now() < until; n++) {
+        await sleep(60_000);
+        already = await findRecentPost(item, Date.parse(item.due_at)).catch(() => null);
+      }
       if (already) result = { transport: "graph", media_id: already, confirmed: true, recovered: true };
     }
     for (let attempt = 1; attempt <= 3 && !result; attempt++) {

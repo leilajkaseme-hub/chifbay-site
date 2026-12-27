@@ -70,6 +70,8 @@
   },
   "allow_test_reels": false,
   "heartbeat_max_hours_since_story": 40,
+  "phone_first_minutes": 15,
+  "_comment_phone_first": "The iPhone 12 posts first (Instagram's own Schedule). GitHub waits this long for that post, then publishes it itself. 0 = off.",
   "location_id": "1302083819644372",
   "_comment_location": "Chifbay's own Facebook Page (Marina do Funchal) is the Funchal place tag: Instagram accepts it as location_id (checked 11 Oct 2026). Used on feed posts and Reels; a refusal posts without it.",
   "fb_page_id": "1302083819644372",
