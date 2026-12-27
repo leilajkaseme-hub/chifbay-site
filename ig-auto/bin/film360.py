@@ -3,10 +3,12 @@ import json, subprocess, sys
 import numpy as np
 from sphere import Sphere, at, basis, ups, view_matrix
 
-def film(src, clip, out, side=2880, wide=(1280, 720), tall=(720, 1280), crf=20, hw=False, fps=30):
+def film(src, clip, out, side=2880, wide=(1280, 720), tall=(720, 1280), crf=20, hw=False, fps=30, seg=None):
     """clip: {id, start, len, h:{yaw,pitch,fov,d,roll}, v:{...}}. Writes <out>/<id>-h.mp4 and <id>-v.mp4."""
-    n = int(clip["len"] * fps); up = ups(src, clip["start"] + np.arange(n) / fps)
-    dec = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", *(["-hwaccel", "videotoolbox"] if hw else []), "-ss", str(clip["start"]), "-t", str(clip["len"] + .3), "-i", src,
+    n = int(clip["len"] * fps); tt = clip["start"] + np.arange(n) / fps; st = clip["start"]
+    if seg: up = np.stack([np.interp(tt, seg[1][:, 0], seg[1][:, i]) for i in (1, 2, 3)], 1); st -= seg[0]      # a short local piece: (its first second, its level data)
+    else: up = ups(src, tt)
+    dec = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", *(["-hwaccel", "videotoolbox"] if hw else []), "-ss", str(st), "-t", str(clip["len"] + .3), "-i", src,
         "-filter_complex", f"[0:v:0][0:v:1]hstack,fps={fps},scale={2 * side}:{side}:flags=bicubic", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
     enc = {}
     for k, (w, h) in (("h", wide), ("v", tall)):

@@ -174,36 +174,6 @@
   }
  },
  {
-  "id": "s07",
-  "kind": "360",
-  "group": "sunset",
-  "title": "Funchal lights up, couple on board",
-  "day": "0928",
-  "num": "043",
-  "start": 30,
-  "len": 6,
-  "h": {
-   "yaw": [
-    40,
-    84
-   ],
-   "pitch": -12,
-   "fov": 112,
-   "d": 0.3,
-   "roll": 0
-  },
-  "v": {
-   "yaw": [
-    98,
-    116
-   ],
-   "pitch": -16,
-   "fov": 76,
-   "d": 0.3,
-   "roll": 0
-  }
- },
- {
   "id": "s08",
   "kind": "360",
   "group": "sunset",
@@ -347,36 +317,6 @@
    "pitch": -11,
    "fov": 58,
    "d": 0.15,
-   "roll": 0
-  }
- },
- {
-  "id": "b05",
-  "kind": "360",
-  "group": "board",
-  "title": "Table with fruit and drinks",
-  "day": "1002",
-  "num": "059",
-  "start": 8,
-  "len": 6,
-  "h": {
-   "yaw": [
-    -108,
-    -86
-   ],
-   "pitch": -20,
-   "fov": 108,
-   "d": 0.25,
-   "roll": 0
-  },
-  "v": {
-   "yaw": [
-    -104,
-    -96
-   ],
-   "pitch": -24,
-   "fov": 76,
-   "d": 0.3,
    "roll": 0
   }
  },
@@ -642,6 +582,144 @@
   }
  },
  {
+  "id": "s09",
+  "kind": "360",
+  "group": "sunset",
+  "title": "The golden wall slides past",
+  "day": "0928",
+  "num": "037",
+  "start": 2,
+  "len": 6,
+  "h": {
+   "yaw": [
+    30,
+    82
+   ],
+   "pitch": 3,
+   "fov": 98,
+   "d": 0.15,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    28,
+    60
+   ],
+   "pitch": -4,
+   "fov": 64,
+   "d": 0.15,
+   "roll": 0
+  }
+ },
+ {
+  "id": "s10",
+  "kind": "360",
+  "group": "sunset",
+  "title": "Table for two, wake behind",
+  "day": "0928",
+  "num": "041",
+  "start": 250,
+  "len": 6,
+  "h": {
+   "yaw": [
+    112,
+    138
+   ],
+   "pitch": -14,
+   "fov": 118,
+   "d": 0.35,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    134,
+    150
+   ],
+   "pitch": -22,
+   "fov": 84,
+   "d": 0.4,
+   "roll": 0
+  }
+ },
+ {
+  "id": "p05",
+  "kind": "360",
+  "group": "planet",
+  "title": "Planet opens on golden hills",
+  "day": "0928",
+  "num": "039",
+  "start": 8,
+  "len": 6,
+  "h": {
+   "yaw": [
+    170,
+    30
+   ],
+   "pitch": [
+    -90,
+    2
+   ],
+   "fov": [
+    290,
+    104
+   ],
+   "d": [
+    1,
+    0.2
+   ],
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    170,
+    20
+   ],
+   "pitch": [
+    -90,
+    -2
+   ],
+   "fov": [
+    215,
+    68
+   ],
+   "d": [
+    1,
+    0.2
+   ],
+   "roll": 0
+  }
+ },
+ {
+  "id": "v04",
+  "kind": "360",
+  "group": "speed",
+  "title": "Bow up, couple in the wind",
+  "day": "0928",
+  "num": "040",
+  "start": 20,
+  "len": 6,
+  "h": {
+   "yaw": [
+    140,
+    162
+   ],
+   "pitch": -12,
+   "fov": 122,
+   "d": 0.4,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    166,
+    176
+   ],
+   "pitch": -20,
+   "fov": 82,
+   "d": 0.4,
+   "roll": 0
+  }
+ },
+ {
   "id": "s20",
   "kind": "drone",
   "group": "sunset",
@@ -675,7 +753,10 @@
   "num": "0010",
   "start": 83.8,
   "len": 7,
-  "x": "track"
+  "x": [
+   0.64,
+   0.66
+  ]
  },
  {
   "id": "s23",
@@ -846,17 +927,6 @@
   "x": "track"
  },
  {
-  "id": "v27",
-  "kind": "drone",
-  "group": "speed",
-  "title": "The bow cuts the water",
-  "day": "0517161057",
-  "num": "0006",
-  "start": 223.5,
-  "len": 6,
-  "x": "track"
- },
- {
   "id": "v28",
   "kind": "drone",
   "group": "speed",
@@ -918,7 +988,7 @@
   "title": "Cabo Girão, from sea to sky",
   "day": "0924185527",
   "num": "0080",
-  "start": 117.5,
+  "start": 99,
   "len": 7.5,
   "x": [
    0.5,
@@ -1028,7 +1098,11 @@
   "num": "0009",
   "start": 41,
   "len": 6.5,
-  "x": "track"
+  "x": [
+   0.2,
+   0.36,
+   0.56
+  ]
  },
  {
   "id": "a20",
@@ -1095,5 +1169,537 @@
   "start": 42.5,
   "len": 6,
   "x": "track"
+ },
+ {
+  "id": "b30",
+  "kind": "360",
+  "group": "board",
+  "title": "Guest points at the cliffs",
+  "day": "1030",
+  "num": "183",
+  "start": 2,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -98,
+    -72
+   ],
+   "pitch": -5,
+   "fov": 116,
+   "d": 0.3,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    -88,
+    -72
+   ],
+   "pitch": -20,
+   "fov": 82,
+   "d": 0.4,
+   "roll": 0
+  },
+  "local": true
+ },
+ {
+  "id": "b31",
+  "kind": "360",
+  "group": "board",
+  "title": "Table for two under the giant cliff",
+  "day": "1030",
+  "num": "184",
+  "start": 6,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -74,
+    -48
+   ],
+   "pitch": 1,
+   "fov": 112,
+   "d": 0.3,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    -42,
+    -28
+   ],
+   "pitch": -13,
+   "fov": 84,
+   "d": 0.4,
+   "roll": 0
+  },
+  "local": true
+ },
+ {
+  "id": "p10",
+  "kind": "360",
+  "group": "planet",
+  "title": "Planet opens under the giant cliff",
+  "day": "1030",
+  "num": "184",
+  "start": 6,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -150,
+    -48
+   ],
+   "pitch": [
+    -90,
+    0
+   ],
+   "fov": [
+    290,
+    114
+   ],
+   "d": [
+    1,
+    0.3
+   ],
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    -140,
+    -30
+   ],
+   "pitch": [
+    -90,
+    -12
+   ],
+   "fov": [
+    215,
+    84
+   ],
+   "d": [
+    1,
+    0.4
+   ],
+   "roll": 0
+  },
+  "local": true
+ },
+ {
+  "id": "b32",
+  "kind": "360",
+  "group": "board",
+  "title": "Two skippers along the wall",
+  "day": "1030",
+  "num": "186",
+  "start": 3,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -124,
+    -104
+   ],
+   "pitch": -3,
+   "fov": 100,
+   "d": 0.2,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    -130,
+    -112
+   ],
+   "pitch": -14,
+   "fov": 76,
+   "d": 0.3,
+   "roll": 0
+  },
+  "local": true
+ },
+ {
+  "id": "b33",
+  "kind": "360",
+  "group": "board",
+  "title": "Couple on the bow, golden coast",
+  "day": "1030",
+  "num": "190",
+  "start": 1,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -52,
+    -30
+   ],
+   "pitch": -10,
+   "fov": 112,
+   "d": 0.3,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    -10,
+    4
+   ],
+   "pitch": -26,
+   "fov": 78,
+   "d": 0.4,
+   "roll": 0
+  },
+  "local": true
+ },
+ {
+  "id": "s30",
+  "kind": "360",
+  "group": "sunset",
+  "title": "Golden cliff, then the couple",
+  "day": "1030",
+  "num": "191",
+  "start": 4,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -125,
+    -30
+   ],
+   "pitch": -8,
+   "fov": 108,
+   "d": 0.25,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    -62,
+    0
+   ],
+   "pitch": -20,
+   "fov": 78,
+   "d": 0.35,
+   "roll": 0
+  },
+  "local": true
+ },
+ {
+  "id": "s31",
+  "kind": "360",
+  "group": "sunset",
+  "title": "From the sun to the couple",
+  "day": "1030",
+  "num": "194",
+  "start": 1,
+  "len": 6,
+  "h": {
+   "yaw": [
+    138,
+    14
+   ],
+   "pitch": -8,
+   "fov": 108,
+   "d": 0.25,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    136,
+    8
+   ],
+   "pitch": -20,
+   "fov": 78,
+   "d": 0.35,
+   "roll": 0
+  },
+  "local": true
+ },
+ {
+  "id": "s32",
+  "kind": "360",
+  "group": "sunset",
+  "title": "One guest, one sunset",
+  "day": "1030",
+  "num": "196",
+  "start": 0.2,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -86,
+    -60
+   ],
+   "pitch": -5,
+   "fov": 118,
+   "d": 0.35,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    -98,
+    -20
+   ],
+   "pitch": -17,
+   "fov": 78,
+   "d": 0.35,
+   "roll": 0
+  },
+  "local": true
+ },
+ {
+  "id": "p11",
+  "kind": "360",
+  "group": "planet",
+  "title": "Bow at sunset turns into a planet",
+  "day": "1030",
+  "num": "196",
+  "start": 0.2,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -50,
+    60
+   ],
+   "pitch": [
+    -8,
+    -90
+   ],
+   "fov": [
+    112,
+    285
+   ],
+   "d": [
+    0.3,
+    1
+   ],
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    -20,
+    80
+   ],
+   "pitch": [
+    -20,
+    -90
+   ],
+   "fov": [
+    78,
+    212
+   ],
+   "d": [
+    0.35,
+    1
+   ],
+   "roll": 0
+  },
+  "local": true
+ },
+ {
+  "id": "s33",
+  "kind": "360",
+  "group": "sunset",
+  "title": "Flag, pink cloud and the table",
+  "day": "1030",
+  "num": "198",
+  "start": 3,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -80,
+    -52
+   ],
+   "pitch": 5,
+   "fov": 120,
+   "d": 0.35,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    -50,
+    -34
+   ],
+   "pitch": -6,
+   "fov": 86,
+   "d": 0.4,
+   "roll": 0
+  },
+  "local": true
+ },
+ {
+  "id": "s34",
+  "kind": "360",
+  "group": "sunset",
+  "title": "Soft sun on a flat sea",
+  "day": "1030",
+  "num": "198",
+  "start": 3,
+  "len": 6,
+  "h": {
+   "yaw": [
+    128,
+    142
+   ],
+   "pitch": 3,
+   "fov": 84,
+   "d": 0.15,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    152,
+    160
+   ],
+   "pitch": -8,
+   "fov": 60,
+   "d": 0.15,
+   "roll": 0
+  },
+  "local": true
+ },
+ {
+  "id": "s35",
+  "kind": "360",
+  "group": "sunset",
+  "title": "Couple at the table, pink evening",
+  "day": "1030",
+  "num": "200",
+  "start": 3,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -50,
+    -28
+   ],
+   "pitch": -3,
+   "fov": 116,
+   "d": 0.35,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    -4,
+    8
+   ],
+   "pitch": -18,
+   "fov": 86,
+   "d": 0.4,
+   "roll": 0
+  },
+  "local": true
+ },
+ {
+  "id": "s36",
+  "kind": "360",
+  "group": "sunset",
+  "title": "Sun, wake and the pink coast",
+  "day": "1030",
+  "num": "200",
+  "start": 3,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -168,
+    -128
+   ],
+   "pitch": -5,
+   "fov": 104,
+   "d": 0.2,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    -160,
+    -142
+   ],
+   "pitch": -14,
+   "fov": 70,
+   "d": 0.2,
+   "roll": 0
+  },
+  "local": true
+ },
+ {
+  "id": "p12",
+  "kind": "360",
+  "group": "planet",
+  "title": "Little planet with the flag",
+  "day": "1030",
+  "num": "200",
+  "start": 3,
+  "len": 6,
+  "h": {
+   "yaw": [
+    0,
+    110
+   ],
+   "pitch": -90,
+   "fov": 266,
+   "d": 1,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    0,
+    110
+   ],
+   "pitch": -90,
+   "fov": 200,
+   "d": 1,
+   "roll": 0
+  },
+  "local": true
+ },
+ {
+  "id": "b34",
+  "kind": "360",
+  "group": "board",
+  "title": "Everyone looks at the cliffs",
+  "day": "1030",
+  "num": "188",
+  "start": 10,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -108,
+    -84
+   ],
+   "pitch": -2,
+   "fov": 112,
+   "d": 0.3,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    -104,
+    -88
+   ],
+   "pitch": -12,
+   "fov": 78,
+   "d": 0.35,
+   "roll": 0
+  },
+  "local": true
+ },
+ {
+  "id": "s37",
+  "kind": "360",
+  "group": "sunset",
+  "title": "Under the Chifbay.com top, sun low",
+  "day": "1030",
+  "num": "188",
+  "start": 10,
+  "len": 6,
+  "h": {
+   "yaw": [
+    150,
+    40
+   ],
+   "pitch": -4,
+   "fov": 112,
+   "d": 0.3,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    140,
+    60
+   ],
+   "pitch": -8,
+   "fov": 78,
+   "d": 0.3,
+   "roll": 0
+  },
+  "local": true
  }
 ]
