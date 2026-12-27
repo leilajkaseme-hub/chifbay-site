@@ -227,7 +227,8 @@ async function main() {
         await sleep(60_000);
         already = await findRecentPost(item, Date.parse(item.due_at)).catch(() => null);
       }
-      if (already) result = { transport: "graph", media_id: already, confirmed: true, recovered: true };
+      // Found before we published anything: the iPhone made it (or, very rarely, an earlier run whose record was lost).
+      if (already) result = { transport: "graph", media_id: already, confirmed: true, recovered: true, via: "iphone" };
     }
     for (let attempt = 1; attempt <= 3 && !result; attempt++) {
       try {
@@ -286,6 +287,7 @@ async function main() {
     ...(item.instagram_only ? { instagram_only: true } : {}),
     cover_url: item.cover_url,
     slides: (item.slides ?? []).map((s) => s.origin).filter(Boolean),
+    via: "api",
     ...result,
   });
   saveState({ [lastPostKey(KIND)]: today() });
