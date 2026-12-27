@@ -1,0 +1,1099 @@
+[
+ {
+  "id": "s01",
+  "kind": "360",
+  "group": "sunset",
+  "title": "Sun to Cabo Girão, over the bow",
+  "day": "0928",
+  "num": "036",
+  "start": 3,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -20,
+    40
+   ],
+   "pitch": -8,
+   "fov": 100,
+   "d": 0.15,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    0,
+    32
+   ],
+   "pitch": -10,
+   "fov": 64,
+   "d": 0.15,
+   "roll": 0
+  }
+ },
+ {
+  "id": "s02",
+  "kind": "360",
+  "group": "sunset",
+  "title": "Sun and golden cliffs, slow turn",
+  "day": "0928",
+  "num": "039",
+  "start": 8,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -25,
+    55
+   ],
+   "pitch": 2,
+   "fov": 95,
+   "d": 0.15,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    -12,
+    30
+   ],
+   "pitch": 0,
+   "fov": 64,
+   "d": 0.15,
+   "roll": 0
+  }
+ },
+ {
+  "id": "s03",
+  "kind": "360",
+  "group": "sunset",
+  "title": "Straight into the sunset from the bow",
+  "day": "0928",
+  "num": "040",
+  "start": 205,
+  "len": 6,
+  "h": {
+   "yaw": [
+    16,
+    30
+   ],
+   "pitch": -2,
+   "fov": 88,
+   "d": 0.15,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    24,
+    20
+   ],
+   "pitch": -4,
+   "fov": 60,
+   "d": 0.15,
+   "roll": 0
+  }
+ },
+ {
+  "id": "s04",
+  "kind": "360",
+  "group": "sunset",
+  "title": "Dinner table, wake and sunset",
+  "day": "0928",
+  "num": "041",
+  "start": 60,
+  "len": 6,
+  "h": {
+   "yaw": [
+    172,
+    190
+   ],
+   "pitch": -20,
+   "fov": 138,
+   "d": 0.55,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    176,
+    200
+   ],
+   "pitch": -22,
+   "fov": 92,
+   "d": 0.5,
+   "roll": 0
+  }
+ },
+ {
+  "id": "s05",
+  "kind": "360",
+  "group": "sunset",
+  "title": "The wake runs to the sun",
+  "day": "0928",
+  "num": "041",
+  "start": 250,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -122,
+    -108
+   ],
+   "pitch": -13,
+   "fov": 95,
+   "d": 0.15,
+   "roll": 0
+  },
+  "v": {
+   "yaw": -116,
+   "pitch": -16,
+   "fov": 64,
+   "d": 0.15,
+   "roll": 0
+  }
+ },
+ {
+  "id": "s06",
+  "kind": "360",
+  "group": "sunset",
+  "title": "Last light, wake and pink sky",
+  "day": "0928",
+  "num": "042",
+  "start": 8,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -92,
+    -70
+   ],
+   "pitch": -9,
+   "fov": 98,
+   "d": 0.15,
+   "roll": 0
+  },
+  "v": {
+   "yaw": -84,
+   "pitch": -12,
+   "fov": 66,
+   "d": 0.15,
+   "roll": 0
+  }
+ },
+ {
+  "id": "s07",
+  "kind": "360",
+  "group": "sunset",
+  "title": "Funchal lights up, couple on board",
+  "day": "0928",
+  "num": "043",
+  "start": 30,
+  "len": 6,
+  "h": {
+   "yaw": [
+    40,
+    84
+   ],
+   "pitch": -12,
+   "fov": 112,
+   "d": 0.3,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    98,
+    116
+   ],
+   "pitch": -16,
+   "fov": 76,
+   "d": 0.3,
+   "roll": 0
+  }
+ },
+ {
+  "id": "s08",
+  "kind": "360",
+  "group": "sunset",
+  "title": "Sunset behind the couple on the bow",
+  "day": "0928",
+  "num": "040",
+  "start": 96,
+  "len": 6,
+  "h": {
+   "yaw": [
+    60,
+    150
+   ],
+   "pitch": -8,
+   "fov": 108,
+   "d": 0.25,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    150,
+    168
+   ],
+   "pitch": -16,
+   "fov": 76,
+   "d": 0.3,
+   "roll": 0
+  }
+ },
+ {
+  "id": "b01",
+  "kind": "360",
+  "group": "board",
+  "title": "Skipper at the wheel, cliffs behind",
+  "day": "0928",
+  "num": "037",
+  "start": 20,
+  "len": 6,
+  "h": {
+   "yaw": [
+    98,
+    128
+   ],
+   "pitch": -5,
+   "fov": 104,
+   "d": 0.2,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    128,
+    140
+   ],
+   "pitch": -7,
+   "fov": 64,
+   "d": 0.15,
+   "roll": 0
+  }
+ },
+ {
+  "id": "b02",
+  "kind": "360",
+  "group": "board",
+  "title": "Couple on the sunbed under the cliff",
+  "day": "0928",
+  "num": "038",
+  "start": 4,
+  "len": 6,
+  "h": {
+   "yaw": [
+    128,
+    156
+   ],
+   "pitch": -10,
+   "fov": 112,
+   "d": 0.25,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    164,
+    174
+   ],
+   "pitch": -17,
+   "fov": 76,
+   "d": 0.3,
+   "roll": 0
+  }
+ },
+ {
+  "id": "b03",
+  "kind": "360",
+  "group": "board",
+  "title": "Skipper brings the snacks",
+  "day": "0928",
+  "num": "041",
+  "start": 128,
+  "len": 6,
+  "h": {
+   "yaw": [
+    150,
+    162
+   ],
+   "pitch": -20,
+   "fov": 104,
+   "d": 0.25,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    154,
+    166
+   ],
+   "pitch": -24,
+   "fov": 74,
+   "d": 0.3,
+   "roll": 0
+  }
+ },
+ {
+  "id": "b04",
+  "kind": "360",
+  "group": "board",
+  "title": "Skipper driving at golden hour",
+  "day": "0928",
+  "num": "034",
+  "start": 8,
+  "len": 6,
+  "h": {
+   "yaw": [
+    132,
+    118
+   ],
+   "pitch": -9,
+   "fov": 92,
+   "d": 0.15,
+   "roll": 0
+  },
+  "v": {
+   "yaw": 136,
+   "pitch": -11,
+   "fov": 58,
+   "d": 0.15,
+   "roll": 0
+  }
+ },
+ {
+  "id": "b05",
+  "kind": "360",
+  "group": "board",
+  "title": "Table with fruit and drinks",
+  "day": "1002",
+  "num": "059",
+  "start": 8,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -108,
+    -86
+   ],
+   "pitch": -20,
+   "fov": 108,
+   "d": 0.25,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    -104,
+    -96
+   ],
+   "pitch": -24,
+   "fov": 76,
+   "d": 0.3,
+   "roll": 0
+  }
+ },
+ {
+  "id": "p01",
+  "kind": "360",
+  "group": "planet",
+  "title": "Planet opens on the cliffs",
+  "day": "0928",
+  "num": "037",
+  "start": 20,
+  "len": 6,
+  "h": {
+   "yaw": [
+    20,
+    100
+   ],
+   "pitch": [
+    -90,
+    -8
+   ],
+   "fov": [
+    290,
+    108
+   ],
+   "d": [
+    1,
+    0.2
+   ],
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    40,
+    125
+   ],
+   "pitch": [
+    -90,
+    -8
+   ],
+   "fov": [
+    215,
+    68
+   ],
+   "d": [
+    1,
+    0.2
+   ],
+   "roll": 0
+  }
+ },
+ {
+  "id": "p02",
+  "kind": "360",
+  "group": "planet",
+  "title": "Planet opens on the sunset table",
+  "day": "0928",
+  "num": "041",
+  "start": 14,
+  "len": 6,
+  "h": {
+   "yaw": [
+    90,
+    176
+   ],
+   "pitch": [
+    -90,
+    -18
+   ],
+   "fov": [
+    290,
+    128
+   ],
+   "d": [
+    1,
+    0.5
+   ],
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    90,
+    172
+   ],
+   "pitch": [
+    -90,
+    -20
+   ],
+   "fov": [
+    215,
+    88
+   ],
+   "d": [
+    1,
+    0.5
+   ],
+   "roll": 0
+  }
+ },
+ {
+  "id": "p03",
+  "kind": "360",
+  "group": "planet",
+  "title": "Little planet, turning at sunset",
+  "day": "0928",
+  "num": "040",
+  "start": 20,
+  "len": 6,
+  "h": {
+   "yaw": [
+    0,
+    110
+   ],
+   "pitch": -90,
+   "fov": 268,
+   "d": 1,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    0,
+    110
+   ],
+   "pitch": -90,
+   "fov": 200,
+   "d": 1,
+   "roll": 0
+  }
+ },
+ {
+  "id": "p04",
+  "kind": "360",
+  "group": "planet",
+  "title": "Couple, then the world closes",
+  "day": "0928",
+  "num": "038",
+  "start": 36,
+  "len": 6,
+  "h": {
+   "yaw": [
+    165,
+    100
+   ],
+   "pitch": [
+    -16,
+    -90
+   ],
+   "fov": [
+    110,
+    285
+   ],
+   "d": [
+    0.25,
+    1
+   ],
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    170,
+    110
+   ],
+   "pitch": [
+    -18,
+    -90
+   ],
+   "fov": [
+    76,
+    212
+   ],
+   "d": [
+    0.3,
+    1
+   ],
+   "roll": 0
+  }
+ },
+ {
+  "id": "v01",
+  "kind": "360",
+  "group": "speed",
+  "title": "Spray and sun on the side",
+  "day": "0928",
+  "num": "037",
+  "start": 2,
+  "len": 6,
+  "h": {
+   "yaw": [
+    -88,
+    -50
+   ],
+   "pitch": -18,
+   "fov": 102,
+   "d": 0.15,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    -60,
+    -42
+   ],
+   "pitch": -20,
+   "fov": 66,
+   "d": 0.15,
+   "roll": 0
+  }
+ },
+ {
+  "id": "v02",
+  "kind": "360",
+  "group": "speed",
+  "title": "Friends laughing at full speed",
+  "day": "1002",
+  "num": "075",
+  "start": 48,
+  "len": 6,
+  "h": {
+   "yaw": [
+    158,
+    172
+   ],
+   "pitch": -16,
+   "fov": 122,
+   "d": 0.5,
+   "roll": 0
+  },
+  "v": {
+   "yaw": [
+    166,
+    174
+   ],
+   "pitch": -18,
+   "fov": 84,
+   "d": 0.5,
+   "roll": 0
+  }
+ },
+ {
+  "id": "v03",
+  "kind": "360",
+  "group": "speed",
+  "title": "Full speed, hands in the wind",
+  "day": "1002",
+  "num": "069",
+  "start": 38,
+  "len": 6,
+  "h": {
+   "yaw": [
+    176,
+    160
+   ],
+   "pitch": -14,
+   "fov": 128,
+   "d": 0.55,
+   "roll": 0
+  },
+  "v": {
+   "yaw": 170,
+   "pitch": -16,
+   "fov": 88,
+   "d": 0.55,
+   "roll": 0
+  }
+ },
+ {
+  "id": "s20",
+  "kind": "drone",
+  "group": "sunset",
+  "title": "Boat glides in front of the sun",
+  "day": "0601205023",
+  "num": "0010",
+  "start": 14.2,
+  "len": 6,
+  "x": "track"
+ },
+ {
+  "id": "s21",
+  "kind": "drone",
+  "group": "sunset",
+  "title": "The sun alone on the sea",
+  "day": "0601205023",
+  "num": "0010",
+  "start": 21,
+  "len": 5.5,
+  "x": [
+   0.56,
+   0.56
+  ]
+ },
+ {
+  "id": "s22",
+  "kind": "drone",
+  "group": "sunset",
+  "title": "Boat in the path of the sun",
+  "day": "0601205023",
+  "num": "0010",
+  "start": 83.8,
+  "len": 7,
+  "x": "track"
+ },
+ {
+  "id": "s23",
+  "kind": "drone",
+  "group": "sunset",
+  "title": "Boat in warm evening light",
+  "day": "0601205023",
+  "num": "0010",
+  "start": 1,
+  "len": 6,
+  "x": "track"
+ },
+ {
+  "id": "s24",
+  "kind": "drone",
+  "group": "sunset",
+  "title": "Dark cliff, light on the sea",
+  "day": "0606200017",
+  "num": "0014",
+  "start": 3,
+  "len": 6,
+  "x": "track"
+ },
+ {
+  "id": "s25",
+  "kind": "drone",
+  "group": "sunset",
+  "title": "Close circle at the end of the day",
+  "day": "0606200017",
+  "num": "0014",
+  "start": 17.5,
+  "len": 6.5,
+  "x": "track"
+ },
+ {
+  "id": "s26",
+  "kind": "drone",
+  "group": "sunset",
+  "title": "Sun behind the giant cliff",
+  "day": "0601192422",
+  "num": "0009",
+  "start": 30.5,
+  "len": 6,
+  "x": [
+   0.68,
+   0.62
+  ]
+ },
+ {
+  "id": "b20",
+  "kind": "drone",
+  "group": "board",
+  "title": "Couple at the table, drone comes close",
+  "day": "0606200425",
+  "num": "0015",
+  "start": 65,
+  "len": 7,
+  "x": "track"
+ },
+ {
+  "id": "b21",
+  "kind": "drone",
+  "group": "board",
+  "title": "Chifbay.com from behind",
+  "day": "0810201107",
+  "num": "0141",
+  "start": 3,
+  "len": 6.5,
+  "x": "track"
+ },
+ {
+  "id": "b22",
+  "kind": "drone",
+  "group": "board",
+  "title": "Guests at the table by the green water",
+  "day": "0811102620",
+  "num": "0003",
+  "start": 42.5,
+  "len": 6.5,
+  "x": "track"
+ },
+ {
+  "id": "b23",
+  "kind": "drone",
+  "group": "board",
+  "title": "Around the boat, close",
+  "day": "0604202414",
+  "num": "0012",
+  "start": 0.2,
+  "len": 6.5,
+  "x": "track"
+ },
+ {
+  "id": "v20",
+  "kind": "drone",
+  "group": "speed",
+  "title": "Side by side at full speed",
+  "day": "0811111635",
+  "num": "0005",
+  "start": 2,
+  "len": 6.5,
+  "x": "track"
+ },
+ {
+  "id": "v21",
+  "kind": "drone",
+  "group": "speed",
+  "title": "The boat gets close, side view",
+  "day": "0811111635",
+  "num": "0005",
+  "start": 16,
+  "len": 7.5,
+  "x": "track"
+ },
+ {
+  "id": "v22",
+  "kind": "drone",
+  "group": "speed",
+  "title": "Full speed in front of the red cliffs",
+  "day": "0811111635",
+  "num": "0005",
+  "start": 29,
+  "len": 7,
+  "x": "track"
+ },
+ {
+  "id": "v23",
+  "kind": "drone",
+  "group": "speed",
+  "title": "Fast, with the island behind",
+  "day": "0811111635",
+  "num": "0005",
+  "start": 45,
+  "len": 5.5,
+  "x": "track"
+ },
+ {
+  "id": "v24",
+  "kind": "drone",
+  "group": "speed",
+  "title": "Close on the engine and the wake",
+  "day": "0811111635",
+  "num": "0005",
+  "start": 58.5,
+  "len": 6.5,
+  "x": "track"
+ },
+ {
+  "id": "v25",
+  "kind": "drone",
+  "group": "speed",
+  "title": "The big turn, white line on blue",
+  "day": "0517161057",
+  "num": "0006",
+  "start": 95,
+  "len": 7,
+  "x": "track"
+ },
+ {
+  "id": "v26",
+  "kind": "drone",
+  "group": "speed",
+  "title": "Hull and spray, very close",
+  "day": "0517161057",
+  "num": "0006",
+  "start": 199.5,
+  "len": 7,
+  "x": "track"
+ },
+ {
+  "id": "v27",
+  "kind": "drone",
+  "group": "speed",
+  "title": "The bow cuts the water",
+  "day": "0517161057",
+  "num": "0006",
+  "start": 223.5,
+  "len": 6,
+  "x": "track"
+ },
+ {
+  "id": "v28",
+  "kind": "drone",
+  "group": "speed",
+  "title": "Racing to the coast",
+  "day": "0517161057",
+  "num": "0006",
+  "start": 306,
+  "len": 7,
+  "x": "track"
+ },
+ {
+  "id": "v29",
+  "kind": "drone",
+  "group": "speed",
+  "title": "Camera lifts, coast appears",
+  "day": "0517161057",
+  "num": "0006",
+  "start": 70.5,
+  "len": 7,
+  "x": "track"
+ },
+ {
+  "id": "v30",
+  "kind": "drone",
+  "group": "speed",
+  "title": "Fast across the sparkling sea",
+  "day": "video 1",
+  "num": "",
+  "start": 24,
+  "len": 6.5,
+  "x": "track"
+ },
+ {
+  "id": "v31",
+  "kind": "drone",
+  "group": "speed",
+  "title": "A circle drawn on the sea",
+  "day": "video 1",
+  "num": "",
+  "start": 63,
+  "len": 7.5,
+  "x": "track"
+ },
+ {
+  "id": "c20",
+  "kind": "drone",
+  "group": "cliffs",
+  "title": "Boat in the green bay under the wall",
+  "day": "0601192422",
+  "num": "0009",
+  "start": 2,
+  "len": 7,
+  "x": "track"
+ },
+ {
+  "id": "c21",
+  "kind": "drone",
+  "group": "cliffs",
+  "title": "Cabo Girão, from sea to sky",
+  "day": "0924185527",
+  "num": "0080",
+  "start": 117.5,
+  "len": 7.5,
+  "x": [
+   0.5,
+   0.5
+  ]
+ },
+ {
+  "id": "c22",
+  "kind": "drone",
+  "group": "cliffs",
+  "title": "Boat small on turquoise",
+  "day": "0924185527",
+  "num": "0080",
+  "start": 60,
+  "len": 6.5,
+  "x": "track"
+ },
+ {
+  "id": "c23",
+  "kind": "drone",
+  "group": "cliffs",
+  "title": "Along the giant green cliffs",
+  "day": "0606200425",
+  "num": "0015",
+  "start": 1,
+  "len": 6.5,
+  "x": [
+   0.4,
+   0.6
+  ]
+ },
+ {
+  "id": "c24",
+  "kind": "drone",
+  "group": "cliffs",
+  "title": "Boat on turquoise, cliffs behind",
+  "day": "0811102620",
+  "num": "0003",
+  "start": 72.5,
+  "len": 6.5,
+  "x": "track"
+ },
+ {
+  "id": "c25",
+  "kind": "drone",
+  "group": "cliffs",
+  "title": "Clear turquoise bay with guests",
+  "day": "0811102748",
+  "num": "0004",
+  "start": 0.2,
+  "len": 6.5,
+  "x": "track"
+ },
+ {
+  "id": "c26",
+  "kind": "drone",
+  "group": "cliffs",
+  "title": "Fly to the green beach",
+  "day": "0811102512",
+  "num": "0002",
+  "start": 19,
+  "len": 5.5,
+  "x": [
+   0.5,
+   0.5
+  ]
+ },
+ {
+  "id": "c27",
+  "kind": "drone",
+  "group": "cliffs",
+  "title": "Boat and swimmers under the rock",
+  "day": "0813191642",
+  "num": "0030",
+  "start": 0.2,
+  "len": 5.5,
+  "x": "track"
+ },
+ {
+  "id": "w20",
+  "kind": "drone",
+  "group": "water",
+  "title": "Paddle board from above",
+  "day": "0812144130",
+  "num": "0009",
+  "start": 9.6,
+  "len": 5.5,
+  "x": "track"
+ },
+ {
+  "id": "w21",
+  "kind": "drone",
+  "group": "water",
+  "title": "Two swimmers in deep blue",
+  "day": "0812144130",
+  "num": "0009",
+  "start": 25,
+  "len": 5.5,
+  "x": "track"
+ },
+ {
+  "id": "w22",
+  "kind": "drone",
+  "group": "water",
+  "title": "Swim around the paddle",
+  "day": "0812144130",
+  "num": "0009",
+  "start": 41,
+  "len": 6.5,
+  "x": "track"
+ },
+ {
+  "id": "a20",
+  "kind": "drone",
+  "group": "above",
+  "title": "Fly over the boat, straight down",
+  "day": "0604202235",
+  "num": "0011",
+  "start": 19.3,
+  "len": 6.5,
+  "x": "track"
+ },
+ {
+  "id": "a21",
+  "kind": "drone",
+  "group": "above",
+  "title": "Boat turns under the drone",
+  "day": "0924185451",
+  "num": "0079",
+  "start": 0.1,
+  "len": 4.6,
+  "x": "track"
+ },
+ {
+  "id": "a22",
+  "kind": "drone",
+  "group": "above",
+  "title": "Tight circle, faces look up",
+  "day": "0924185527",
+  "num": "0080",
+  "start": 198.5,
+  "len": 7,
+  "x": "track"
+ },
+ {
+  "id": "a23",
+  "kind": "drone",
+  "group": "above",
+  "title": "White boat on turquoise",
+  "day": "video 1",
+  "num": "",
+  "start": 148,
+  "len": 6.5,
+  "x": "track"
+ },
+ {
+  "id": "a24",
+  "kind": "drone",
+  "group": "above",
+  "title": "High circle around the boat",
+  "day": "0606200425",
+  "num": "0015",
+  "start": 47.5,
+  "len": 6.5,
+  "x": "track"
+ },
+ {
+  "id": "a25",
+  "kind": "drone",
+  "group": "above",
+  "title": "Over the bow and the sunbed",
+  "day": "0811102748",
+  "num": "0004",
+  "start": 42.5,
+  "len": 6,
+  "x": "track"
+ }
+]
