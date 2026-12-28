@@ -1,26 +1,11 @@
 {
-  "updatedAt": "2026-12-28T15:57:26.420Z",
+  "updatedAt": "2026-12-28T21:16:15.920Z",
   "aggregate": {
     "rating": 5,
     "count": 71,
-    "withComment": 60
+    "withComment": 59
   },
   "reviews": [
-    {
-      "id": "google-1121a60aebd39adc",
-      "source": "google",
-      "rating": 5,
-      "author": "Natalia Coelho",
-      "country": "",
-      "countryFlag": "",
-      "date": "2026-12-25",
-      "text": "O Hugo e o Luigi são pessoas espetaculares, muito simpáticos, profissionais e apaixonados pelo mar e pela Madeira. O conhecimento que têm da ilha faz toda a diferença. Uma forma exclusiva e autêntica de descobrir a beleza da nossa costa. Recomendo vivamente a Chifbay a quem procura uma experiência diferente na Madeira!",
-      "translation": "Hugo and Luigi are spectacular people, very friendly, professional, and passionate about the sea and Madeira. Their knowledge of the island makes all the difference. An exclusive and authentic way to discover the beauty of our coast. I highly recommend Chifbay to anyone looking for a different experience in Madeira!",
-      "photos": [],
-      "reply": {
-        "text": "Foi um prazer enorme conhecer-te Natalia, a paixão pelo mar e pela Madeira é mesmo o que nos move"
-      }
-    },
     {
       "id": "google-c24487af680ecb86",
       "source": "google",
