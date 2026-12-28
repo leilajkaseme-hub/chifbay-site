@@ -640,6 +640,8 @@ h1 b,h2 b,h3 b,h1 strong,h2 strong{font-weight:900}
 .annc,.atlas .annc,:root[data-theme="light"] .annc{background:#040d16;color:rgba(255,255,255,.86)}.annc b,.atlas .annc b,:root[data-theme="light"] .annc b{color:#f3dfb8}
 .wa,.atlas .wa{width:52px;height:52px;background:rgba(6,18,30,.86);border:1px solid rgba(255,255,255,.2);box-shadow:none}.wa svg,.atlas .wa svg{fill:#ecd2a0;width:24px;height:24px}
 
+.minc .mi-k,section.minc .mi-k,:root[data-theme="light"] .minc .mi-k{background:rgba(6,18,30,.62)!important;color:#f3dfb8!important;border:0;font-weight:700}
+
 /* New Year: the real show, three photos */
 .nye-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .nye-row figure{margin:0}
