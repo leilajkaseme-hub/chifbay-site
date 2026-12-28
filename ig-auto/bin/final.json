@@ -1,8 +1,1 @@
-{"note": "Theo's picks for the computer, 28 Dec 2026, in his order. He left the phone list empty: same five moments, framed for the phone.",
- "clips": [
-  {"id":"p05","kind":"360","day":"0928","num":"039","start":8,"len":5,"h":{"yaw":[170,30],"pitch":[-90,2],"fov":[290,104],"d":[1,0.2]},"v":{"yaw":[170,20],"pitch":[-90,-2],"fov":[215,68],"d":[1,0.2],"lift":[0.15,0.1]}},
-  {"id":"c34","kind":"drone","day":"1027123006","num":"0006","start":64.6,"len":3,"x":[0.52,0.6]},
-  {"id":"w30","kind":"drone","day":"1027120854","num":"0005","start":38.0,"len":3,"x":[0.5,0.56]},
-  {"id":"c37","kind":"drone","day":"1027123006","num":"0006","start":51.9,"len":3,"x":[0.62,0.62]},
-  {"id":"v04","kind":"360","day":"0928","num":"040","start":21.3,"len":3,"h":{"yaw":[146,157],"pitch":-12,"fov":122,"d":0.4},"v":{"yaw":[168,174],"pitch":-35,"fov":82,"d":0.4}}
- ]}
+{"note": "Theo's picks for the computer, 28 Dec 2026, in his order. He left the phone list empty: same five moments, framed for the phone.", "clips": [{"id": "p05", "kind": "360", "day": "0928", "num": "039", "start": 8, "len": 5, "h": {"yaw": [170, 30], "pitch": [-90, 2], "fov": [290, 104], "d": [1, 0.2], "side": [0.2, 0]}}]}

@@ -24,7 +24,7 @@ def film(src, clip, out, side=2880, wide=(1280, 720), tall=(720, 1280), crf=20, 
         R = basis(up[i]); u = i / max(1, n - 1)
         for k, (w, h, p) in enc.items():
             c = clip[k]; g = lambda name, dflt: at(c.get(name, dflt), u)
-            p.stdin.write(s.view(img, w, h, R @ view_matrix(g("yaw", 0), g("pitch", 0), g("roll", 0)), g("fov", 95), g("d", 0), g("lift", 0)).tobytes())
+            p.stdin.write(s.view(img, w, h, R @ view_matrix(g("yaw", 0), g("pitch", 0), g("roll", 0)), g("fov", 95), g("d", 0), g("lift", 0), g("side", 0)).tobytes())
         done += 1
     dec.stdout.close(); dec.wait()
     for w, h, p in enc.values(): p.stdin.close(); p.wait()

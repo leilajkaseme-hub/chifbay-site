@@ -56,10 +56,10 @@ def basis(up):
     up = up / np.linalg.norm(up); f = np.array([0, 0, 1.0]) - up * up[2]; f /= np.linalg.norm(f)
     return np.stack([np.cross(-up, f), -up, f], 1)
 
-def rays(w, h, fov, d, lift=0.0):
-    # lift: share of the height the picture is moved up (the phone title hides the lower half)
+def rays(w, h, fov, d, lift=0.0, side=0.0):
+    # lift: share of the height the picture is moved up (the phone title hides the lower half); side: share of the width moved right
     half = np.radians(fov / 2); edge = (d + 1) * np.sin(half) / (d + np.cos(half))
-    x = (np.arange(w) + .5 - w / 2) / (w / 2) * edge; y = (np.arange(h) + .5 - h / 2 + lift * h) / (w / 2) * edge
+    x = (np.arange(w) + .5 - w / 2 - side * w) / (w / 2) * edge; y = (np.arange(h) + .5 - h / 2 + lift * h) / (w / 2) * edge
     X, Y = np.meshgrid(x, y); r = np.hypot(X, Y) + 1e-9; a = r / (d + 1)
     th = np.arcsin(np.clip(a * d / np.sqrt(1 + a * a), -1, 1)) + np.arctan(a); s = np.sin(th) / r
     return np.stack([X * s, Y * s, np.cos(th)], -1)
@@ -93,8 +93,8 @@ class Sphere:
             r = np.degrees(np.arctan2(h, sg * z)) / LENS * s / h
             out.append((off + s / 2 + sg * x * r - .5, s / 2 + y * r - .5))
         return out
-    def view(self, img, w, h, R, fov, d, lift=0.0):
-        q = 4; D = rays(w // q + 1, h // q + 1, fov, d, lift) @ R.T; s = self.s
+    def view(self, img, w, h, R, fov, d, lift=0.0, side=0.0):
+        q = 4; D = rays(w // q + 1, h // q + 1, fov, d, lift, side) @ R.T; s = self.s
         x, y, z = D[..., 0], D[..., 1], D[..., 2]
         up = lambda m: cv2.resize(m.astype(np.float32), (w, h), interpolation=cv2.INTER_LINEAR)
         th = np.degrees(np.arccos(np.clip(z, -1, 1))); az = np.mod(np.arctan2(y, x), 2 * np.pi) / (2 * np.pi) * 72
