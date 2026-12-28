@@ -510,20 +510,6 @@ section.minc .mi:nth-child(3){transition-delay:.22s}
   section.minc .mi:not(:first-child){min-height:0;aspect-ratio:16/11}}
 section.minc .chead,section.minc .chead *{color:rgba(240,245,244,.72)!important}
 
-/* ---------------------------------------- the boat down the page (tide.js) */
-.t-voyage{position:absolute;left:0;top:0;width:100%;z-index:80;pointer-events:none;overflow:hidden;contain:layout paint}
-.t-voyage .v-trail{position:absolute;left:0;top:0;overflow:hidden}
-.t-voyage .v-trail path{fill:none;stroke:rgba(16,74,124,.45);stroke-width:1.5;stroke-dasharray:1 6;stroke-linecap:round}
-.t-voyage .v-trail path.dk{stroke:rgba(255,255,255,.55)}
-.t-voyage .v-boat{position:absolute;left:0;top:0;width:16px;height:32px;margin:-16px 0 0 -8px;overflow:visible;will-change:transform;transition:opacity .25s}
-.t-voyage .v-boat .hull{fill:#104a7c;stroke:#f7f5f1;stroke-width:1}
-.t-voyage .v-boat .deck{fill:#f7f5f1}
-.t-voyage .v-boat.dk .hull{fill:#fff;stroke:#0b1b29}
-.t-voyage .v-boat.dk .deck{fill:#0b1b29}
-.t-voyage .v-boat.hide{opacity:0}
-@media(max-width:599px){.t-voyage .v-boat{width:11px;height:22px;margin:-11px 0 0 -5.5px}}
-@media print{.t-voyage{display:none}}
-
 /* ---------------------------------------- Journal: plan your trip + topics */
 .bfeat{margin:0 0 46px}
 .bfeat-h{font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 18px}
