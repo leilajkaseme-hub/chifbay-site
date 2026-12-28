@@ -1,0 +1,5 @@
+{
+  "about": "Ratings left without a comment, counted by hand on the platform. They have no card on the site, they only count in the total. Google is not here: its API gives the number (google-total.json). Checked 28 Dec 2026: GetYourGuide 17 ratings, 14 with a comment. Tripadvisor 16 reviews, all with a comment.",
+  "getyourguide": { "count": 3, "rating": 5 },
+  "tripadvisor": { "count": 0, "rating": 5 }
+}

@@ -79,7 +79,7 @@
       }
       io.unobserve(t);
     });
-  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  },{threshold:.01,rootMargin:'0px 0px -10% 0px'});
 
   document.querySelectorAll('.reveal, .clip, .route-fig, [data-mask], .mask-run-t')
     .forEach(function(el){ io.observe(el); });

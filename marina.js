@@ -59,7 +59,8 @@
       el._mx = true;
       queue.push(el);
       if (!queued) { queued = true; requestAnimationFrame(flush); }
-    }, { margin: "0px 0px -6% 0px", amount: 0.12 });
+    }, // 12% of a long story is more than a phone screen: it never came in, and the text stayed invisible (found 28 Dec 2026)
+    { margin: "0px 0px -6% 0px", amount: el.offsetHeight > innerHeight * .8 ? 0 : 0.12 });
   });
 
   /* -------------------------------------------------- 2. Photo settle */

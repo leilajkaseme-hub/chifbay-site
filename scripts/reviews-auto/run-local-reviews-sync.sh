@@ -110,7 +110,8 @@ STAGE="fetch"
 # down raises the watchdog alert even while the others keep publishing.
 FETCH_ERR=""
 node scrape-gyg.mjs || FETCH_ERR="$FETCH_ERR getyourguide"
-node scrape-google.mjs || FETCH_ERR="$FETCH_ERR google"
+# Google: its own API first (all the reviews, stars without a comment too). The Maps page only shows a few.
+node fetch-google-api.mjs || node scrape-google.mjs || FETCH_ERR="$FETCH_ERR google"
 
 # Tripadvisor. Two routes, tried best-first:
 #
@@ -173,7 +174,7 @@ trap cleanup_wt EXIT
 
 # Scraper output only. tripadvisor-manual.json is hand-maintained IN the repo,
 # so the worktree's own copy (origin/main's) is the authority, not this one.
-for f in gyg-tours.json gyg-reviews.json google-reviews.json tripadvisor-reviews.json; do
+for f in gyg-tours.json gyg-reviews.json google-reviews.json google-total.json tripadvisor-reviews.json; do
   if [ -f "$SCRIPT_DIR/data/$f" ]; then
     cp "$SCRIPT_DIR/data/$f" "$WT/scripts/reviews-auto/data/$f"
   fi

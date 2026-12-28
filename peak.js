@@ -32,7 +32,7 @@
 
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  },{threshold:.1,rootMargin:'0px 0px -36px 0px'});
+  },{threshold:0,rootMargin:'0px 0px -60px 0px'}); /* 0: a block taller than the screen must come in too */
   document.querySelectorAll('.rv:not(.in)').forEach(function(el){ io.observe(el); });
 
   var y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear();

@@ -65,6 +65,13 @@
     return db - da;
   }
 
+  /* The guest's own words when they are in the language of the page, the English translation otherwise. */
+  var WORDS = { pt: "de uma muito foi com para que não barco", fr: "une très nous est les des avec pour bateau", de: "und der die war sehr wir ein mit boot", es: "una muy con para que los fue barco", it: "una molto con per che gli barca" };
+  function words(r) {
+    if (!r.translation) return r.text;
+    var t = " " + r.text.toLowerCase().replace(/[^a-zà-ÿß]+/g, " ") + " ", n = (WORDS[LANG] || "").split(" ").filter(function (w) { return w && t.indexOf(" " + w + " ") > -1; }).length;
+    return n > 2 ? r.text : r.translation;
+  }
   /* One card design for every platform (2 Oct 2026 audit): the platform is a
      small badge, not a coloured frame. Date, rating, the full text (clamped,
      with Read more) and a link to the original review. */
@@ -75,7 +82,7 @@
       (isClone ? ' aria-hidden="true" inert' : ' role="listitem"') + ' data-rv="' + i + '">' +
       '<div class="rv-top"><span class="st" role="img" aria-label="' + n + '/5">' + stars(n) + "</span>" +
       '<span class="rv-badge rv-b-' + src + '">' + p + "</span></div>" +
-      "<q>" + esc(r.text) + "</q>" +
+      "<q>" + esc(words(r)) + "</q>" +
       '<button type="button" class="rv-more" hidden>' + esc(MORE) + "</button>" +
       '<figcaption><div class="who">' + esc(r.author) + "</div>" +
       '<div class="src">' + esc(VERIFIED) + (when(r.date) ? " · " + esc(when(r.date)) : "") + "</div>" +

@@ -1,23 +1,145 @@
 [
   {
+    "id": "google-1121a60aebd39adc",
+    "source": "google",
+    "rating": 5,
+    "author": "Natalia Coelho",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-12-25",
+    "text": "O Hugo e o Luigi são pessoas espetaculares, muito simpáticos, profissionais e apaixonados pelo mar e pela Madeira. O conhecimento que têm da ilha faz toda a diferença. Uma forma exclusiva e autêntica de descobrir a beleza da nossa costa. Recomendo vivamente a Chifbay a quem procura uma experiência diferente na Madeira!",
+    "translation": "Hugo and Luigi are spectacular people, very friendly, professional, and passionate about the sea and Madeira. Their knowledge of the island makes all the difference. An exclusive and authentic way to discover the beauty of our coast. I highly recommend Chifbay to anyone looking for a different experience in Madeira!",
+    "photos": [],
+    "reply": {
+      "text": "Foi um prazer enorme conhecer-te Natalia, a paixão pelo mar e pela Madeira é mesmo o que nos move"
+    }
+  },
+  {
+    "id": "google-c24487af680ecb86",
+    "source": "google",
+    "rating": 5,
+    "author": "Artur Coelho",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-12-24",
+    "text": "Uma experiência simplesmente inesquecível\nUm passeio de barco incrível, paisagens de cortar a respiração e momentos mágicos. Recomendo de olhos fechados! Muito obrigado por esta experiência maravilhosa.",
+    "translation": "A simply unforgettable experience\nAn incredible boat trip, breathtaking scenery, and magical moments. I recommend it without hesitation! Thank you so much for this wonderful experience.",
+    "photos": [],
+    "reply": {
+      "text": "Muito obrigado, Artur\nFoi um prazer ter a sua companhia a bordo. Até breve para mais aventuras com a Chifbay⚓️"
+    }
+  },
+  {
+    "id": "google-1622969cb54f6fe7",
+    "source": "google",
+    "rating": 5,
+    "author": "Traço Elementar - Interior Design & Real Estate",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-11-08",
+    "text": "Uma experiência fantástica!\nEscolhemos a Chifbay Madeira para celebrar o aniversário da nossa empresa, Traço Elementar, e adorámos cada momento.\nUma equipa impecável, muito profissional e simpática, que nos proporcionou um passeio memorável.\nRecomendamos vivamente! ⭐⭐⭐⭐⭐",
+    "translation": "A fantastic experience!\nWe chose Chifbay Madeira to celebrate our company's anniversary, Traço Elementar, and we loved every moment.\nAn impeccable team, very professional and friendly, who provided us with a memorable tour.\nWe highly recommend it! ⭐⭐⭐⭐⭐",
+    "photos": [],
+    "reply": {
+      "text": "Muito obrigado pelas vossas palavras e, acima de tudo, por terem escolhido a Chifbay Madeira para celebrar o aniversário da Traço Elementar\n\nFoi um gosto enorme receber-vos a bordo e passar este dia convosco. \nFicamos muito felizes por saber que gostaram da experiência🤩\n\nEsperamos voltar a ver-vos em breve! \nUm grande abraço de toda a equipa e muito sucesso para a Traço Elementar⚓️"
+    }
+  },
+  {
     "id": "google-d2f320972758e0fa",
     "source": "google",
     "rating": 5,
     "author": "Stacey James-Thong",
     "country": "",
     "countryFlag": "",
-    "date": "2026-11-28",
+    "date": "2026-10-30",
     "text": "Fantastic boat trip from start to finish! The boat itself was lovely, the crew were so friendly, and there was a great selection of drinks and snacks on board. We loved having access to paddle boards and snorkels, plenty of relaxed swimming time, and some incredible views along the way. The information about the local area was really interesting too. Highly recommend! 🚤☀️🌊",
+    "translation": null,
     "photos": [
       "assets/reviews/google/google-d2f320972758e0fa-1.jpg",
       "assets/reviews/google/google-d2f320972758e0fa-2.jpg",
       "assets/reviews/google/google-d2f320972758e0fa-3.jpg",
       "assets/reviews/google/google-d2f320972758e0fa-4.jpg"
     ],
-    "tourId": null,
-    "tourName": null,
-    "tourUrl": "https://www.google.com/maps/place/?q=place_id:ChIJLUOnXLFhYAwRzK7dtdeu8Js",
-    "reply": "Thank you so much, Stacey for your wonderful review and your five stars🤩⭐️ We’re absolutely delighted to hear that you enjoyed every moment of your boat trip, from start to finish. Your kind words about our crew mean so much to us, as making every guest feel welcome and creating unforgettable memories is what we love most. It was a real pleasure having you on board, and we hope to welcome you back very soon for another beautiful adventure at sea! Warmest wishes from the entire Chifbay team⚓️"
+    "reply": {
+      "text": "Thank you so much, Stacey for your wonderful review and your five stars🤩⭐️\nWe’re absolutely delighted to hear that you enjoyed every moment of your boat trip, from start to finish. Your kind words about our crew mean so much to us, as making every guest feel welcome and creating unforgettable memories is what we love most.\nIt was a real pleasure having you on board, and we hope to welcome you back very soon for another beautiful adventure at sea!\nWarmest wishes from the entire Chifbay team⚓️"
+    }
+  },
+  {
+    "id": "google-0ebcecf3ebe13402",
+    "source": "google",
+    "rating": 5,
+    "author": "David Jiménez Suárez",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-10-30",
+    "text": "Una experiencia increíble, con una tripulación muy profesional y detallista.\n\nHa sido un gran placer",
+    "translation": "An incredible experience, with a very professional and attentive crew.\n\nIt was a great pleasure.",
+    "photos": [],
+    "reply": {
+      "text": "Muchísimas gracias, David, por tus bonitas palabras! \nEl placer ha sido mutuo y nos ha encantado compartir este paseo por el mar contigo. ¡Esperamos volver a verte pronto a bordo☀️\nChifbay⚓️"
+    }
+  },
+  {
+    "id": "google-e22ad5e72bf01af9",
+    "source": "google",
+    "rating": 5,
+    "author": "Jéssica Gouveia",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-09-19",
+    "text": "Experiência incrível!",
+    "translation": "Incredible experience!",
+    "photos": [],
+    "reply": {
+      "text": "Muito obrigado, Jéssica 🤩 Foi um prazer tê-la a bordo. Até à próxima!\nEquipa Chifbay⚓️"
+    }
+  },
+  {
+    "id": "google-2527677c71d0dd40",
+    "source": "google",
+    "rating": 5,
+    "author": "Foxhound",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-09-29",
+    "text": "Tolle Tour in den Sonnenuntergang. Familien geführtes Unternehmen mit Herz. Man fühlt sich sehr willkommen. Das Boot ist top Schuss, sehr neu und absolut sauber. Kann man jedem empfehlen",
+    "translation": "Fantastic sunset tour. A family-run business with heart. You feel very welcome. The boat is in excellent condition, very new and spotlessly clean. Highly recommended.",
+    "photos": [],
+    "reply": {
+      "text": "Thank you so much for your kind review! We’re glad you chose to celebrate your birthday with us and enjoyed the sunset trip. Hope to see you on board again soon🤗\nChifbay⚓️"
+    }
+  },
+  {
+    "id": "google-290fabbbe6e32ff6",
+    "source": "google",
+    "rating": 5,
+    "author": "Alex Chernikov",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-09-27",
+    "text": "We had a wonderful trip with friendly team and bright impressions. The boat is brand new. You can play your favorite music via Bluetooth.",
+    "translation": null,
+    "photos": [],
+    "reply": {
+      "text": "Thank you so much, Alex, for your wonderful review and 5 stars! We’re delighted to hear that you had such a great time on board and enjoyed our friendly crew and brand new boat. And of course, there’s nothing better than your favorite music to set the mood while cruising 🎶\n\nWe hope to welcome you back on board soon for more unforgettable moments\n\nThe Chifbay Team⚓️"
+    }
+  },
+  {
+    "id": "google-297679c947f97d8e",
+    "source": "google",
+    "rating": 5,
+    "author": "Carolina Nunes",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-09-19",
+    "text": "Amazing! Highly recommended, super helpful team. 🙌",
+    "translation": null,
+    "photos": [
+      "assets/reviews/google/google-297679c947f97d8e-1.jpg"
+    ],
+    "reply": {
+      "text": "Thank you so much, Carolina🤩\nWe’re delighted you enjoyed the experience and our team. \nHope to welcome you back soon\nChifbay Team⚓️"
+    }
   },
   {
     "id": "google-cf87487c54baa661",
@@ -26,34 +148,213 @@
     "author": "Guilherme Nóbrega",
     "country": "",
     "countryFlag": "",
-    "date": "2026-09-29",
-    "text": "Absolutely amazing experience from start to finish! 🌅 The boat trip to watch the sunset was beautiful, and everything was perfect. The service was impeccable, and the whole team was incredibly friendly, welcoming and attentive. They made us feel very comfortable and made the experience even more special. I highly recommend this experience to anyone looking for a beautiful and memorable way to enjoy the sunset! ✨🚤🌅",
+    "date": "2026-09-19",
+    "text": "Absolutely amazing experience from start to finish! 🌅 The boat trip to watch the sunset was beautiful, and everything was perfect.\n\nThe service was impeccable, and the whole team was incredibly friendly, welcoming and attentive. They made us feel very comfortable and made the experience even more special.\n\nI highly recommend this experience to anyone looking for a beautiful and memorable way to enjoy the sunset! ✨🚤🌅",
+    "translation": null,
     "photos": [
       "assets/reviews/google/google-cf87487c54baa661-1.jpg"
     ],
-    "tourId": null,
-    "tourName": null,
-    "tourUrl": "https://www.google.com/maps/place/?q=place_id:ChIJLUOnXLFhYAwRzK7dtdeu8Js",
-    "reply": "Thank you so much, Guilherme 🤩 We're so glad the sunset and the whole team made it a special evening for you. Hope to welcome you on board again soon. The Chifbay Team⚓️ …"
+    "reply": {
+      "text": "Thank you so much, Guilherme 🤩 We're so glad the sunset and the whole team made it a special evening for you. Hope to welcome you on board again soon.\nThe Chifbay Team⚓️"
+    }
   },
   {
-    "id": "google-7b024a0503fbc242",
+    "id": "google-15115199545884af",
     "source": "google",
     "rating": 5,
-    "author": "Sabrina Di Girolamo",
+    "author": "Rebecca Knight",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-08-30",
+    "text": "Brilliant experience from start to finish yesterday.\nExcellent communication, superb views of the island, food, drinks and swimming. A really lovely family business that I would highly recommend. Thank you for a wonderful afternoon.",
+    "translation": null,
+    "photos": [],
+    "reply": {
+      "text": "Thank you so much, Rebecca for your wonderful review 🤩 It was truly a pleasure for us too, welcoming you on board and sharing that family moment with you. We’re delighted you fully enjoyed the afternoon at sea: the views, the food, the drinks, and the swimming. \nWe hope to have the joy of welcoming you back soon🏝️\nThe Chifbay Team⚓️"
+    }
+  },
+  {
+    "id": "google-52b4f98963890871",
+    "source": "google",
+    "rating": 5,
+    "author": "Julianne Poirier",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-08-29",
+    "text": "Merci infiniment à votre équipe! Nous avons passé un merveilleux moment sur le bateau. Nous avons été accueillis en français et nous avons pu découvrir des superbes endroits. Nous avons apprécié le choix de collation et les breuvages disponibles. Je recommande fortement cette activité!",
+    "translation": "A huge thank you to your team! We had a wonderful time on the boat. We were welcomed in French and discovered some amazing places. We appreciated the selection of snacks and drinks available. I highly recommend this activity!",
+    "photos": [
+      "assets/reviews/google/google-52b4f98963890871-1.jpg"
+    ],
+    "reply": {
+      "text": "Thank you so much, Julianne, for your lovely review! The pleasure was truly ours too. We really enjoyed having you on board and sharing this beautiful experience with you. Hope to welcome you again someday\nThe Chifbay Team⚓️"
+    }
+  },
+  {
+    "id": "google-eb909f10a2597e25",
+    "source": "google",
+    "rating": 5,
+    "author": "Thomas Bisogne",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-08-28",
+    "text": "The boat is brand new and absolutely immaculate — not a detail missed anywhere. The snacks were genuinely delicious, the wine was cold, and everything felt thought through rather than thrown together.\n\nWhat set it apart, though, was the family running it. Watching the father-and-son dynamic play out on the water was honestly heartwarming. You can feel their values in how they treat you — warm, generous, proud of their island and eager to share it. They talked us through the landscape and the history of the coastline as we went, and because the tour is intimate, it never felt like being herded around on a booze cruise.\n\nThe drone footage they captured was incredible and gave us the most beautiful photo we took during our entire stay.\n\nMadeira is full of dramatic, over-the-top, adrenaline-fueled activities. This quiet sunset on the water beat all of them. Service was impeccable. Cannot recommend it highly enough.",
+    "translation": null,
+    "photos": [
+      "assets/reviews/google/google-eb909f10a2597e25-1.jpg",
+      "assets/reviews/google/google-eb909f10a2597e25-2.jpg",
+      "assets/reviews/google/google-eb909f10a2597e25-3.jpg",
+      "assets/reviews/google/google-eb909f10a2597e25-4.jpg"
+    ],
+    "reply": {
+      "text": "Thank you so much Thomas. We’re really happy you enjoyed your time with us. It was a pleasure having you on board, and we hope to see you again.\nThe Chifbay Team⚓️"
+    }
+  },
+  {
+    "id": "google-5ba568693ac744ae",
+    "source": "google",
+    "rating": 5,
+    "author": "Kyle Claussen",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-08-13",
+    "text": "Brand new boat - family run - great food and fun",
+    "translation": null,
+    "photos": [],
+    "reply": {
+      "text": "Thanks Kyle🤩 Glad you  enjoyed the boat, food and a good time with us. Hope to see you again.\nThe Chifbay Team⚓️"
+    }
+  },
+  {
+    "id": "google-104fb085794cf1dd",
+    "source": "google",
+    "rating": 5,
+    "author": "Spencer Trierweiler",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-08-13",
+    "text": "Amazing top to bottom. Crazy views. Great views.",
+    "translation": null,
+    "photos": [],
+    "reply": {
+      "text": "Thanks Spencer 🤩 So glad you enjoyed the views and the whole experience. Hope to see you again.\nThe Chifbay Team⚓️"
+    }
+  },
+  {
+    "id": "google-ea69a044fdeea8d0",
+    "source": "google",
+    "rating": 5,
+    "author": "Lisa Mark",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-08-12",
+    "text": "Such a fun activity to do when you’re on vacation here. The guys on the boat are very friendly and helpful. This boat trip is a perfect way to relax and have fun in and around the ocean. I would really recommend to book this",
+    "translation": null,
+    "photos": [],
+    "reply": {
+      "text": "Thanks Lisa 🤩 We re so happy you enjoyed the trip and had a great time with us.\nThe Chifbay Team"
+    }
+  },
+  {
+    "id": "google-d8747acaa2c4ec39",
+    "source": "google",
+    "rating": 5,
+    "author": "Jack D'Addario",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-08-12",
+    "text": "Unbelievable experience 10/10 would recommend to anyone. Hands down the best part of our trip to Portugal. The boat, the staff, the service of the family business all was well worth it. Book with them NOW!",
+    "translation": null,
+    "photos": [],
+    "reply": {
+      "text": "Thanks Jack 🤩 It means a lot to us that Chifbay was such a special part of your trip.\nThe Chifbay Team ⚓️"
+    }
+  },
+  {
+    "id": "google-3a5d94c3b4ab5ee3",
+    "source": "google",
+    "rating": 5,
+    "author": "Enzo",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-08-09",
+    "text": "J’ai passé une super journée en mer à bord de ce bateau, je tenais à dire qu’il était très agréable suffisamment grand pour être à plusieurs, on n’a vraiment passé un excellent moment. Je tiens également remercier l’équipage Paco et Hugo qui étaient nos accompagnateurs, Ils étaient hyper agréables et aux petits soins pour leurs clients c’était vraiment une expérience inoubliable\nPar ailleurs, si vous avez de la chance, vous pouvez apercevoir des poissons volant, c’était également très sympa de voir ça sur l’eau.\nJe vous recommande vivement cette expérience chez eux par ailleurs, en ayant fait plusieurs sites, ils sont très compétitif concernant le rapport qualité prix je les ai trouvé vraiment pas cher !",
+    "translation": "I had a fantastic day at sea on this boat. I wanted to mention that it was very comfortable and spacious enough for several people; we truly had a wonderful time. I also want to thank the crew, Paco and Hugo, who were our guides. They were incredibly friendly and attentive to their clients; it was a truly unforgettable experience.\n\nFurthermore, if you're lucky, you might spot flying fish, which was also very cool to see on the water. I highly recommend this experience with them. Having checked several websites, I can say they are very competitive in terms of value for money; I found them really affordable!",
+    "photos": [
+      "assets/reviews/google/google-3a5d94c3b4ab5ee3-1.jpg",
+      "assets/reviews/google/google-3a5d94c3b4ab5ee3-2.jpg",
+      "assets/reviews/google/google-3a5d94c3b4ab5ee3-3.jpg",
+      "assets/reviews/google/google-3a5d94c3b4ab5ee3-4.jpg"
+    ],
+    "reply": {
+      "text": "Merci beaucoup Enzo pour votre message 🤩 Ça nous fait vraiment plaisir de savoir que vous avez passé une belle journée en notre compagnie. \nEt les poissons volants en bonus, plutôt sympa 😄\nAu plaisir de vous revoir à bord un jour \nChifbay⚓️"
+    }
+  },
+  {
+    "id": "google-6a9cd84eec9e97f6",
+    "source": "google",
+    "rating": 5,
+    "author": "Remo Grüniger",
     "country": "",
     "countryFlag": "",
     "date": "2026-07-31",
-    "text": "We chose this sunset boat tour for a very special occasion, as it's where we got engaged. It will definitely remain the highlight of our trip. The boat is beautiful, comfortable, and very well maintained. Our hosts were welcoming, attentive, and truly helped make the experience even more special. They even captured the moment with a drone video, which is such a wonderful keepsake for us. Drinks and a snacks were included, and the guacamole was especially delicious! We highly recommend this experience to anyone looking to enjoy a beautiful sunset in a peaceful and elegant setting. Thank you again for helping make this moment so memorable.",
+    "text": "Wir haben eine private Bootstour auf Madeira gemacht, begleitet von einem Guide-Team bestehend aus einem Vater mit seinen zwei Söhnen – und es war ein absolutes Highlight unseres Urlaubs.\nDie drei waren super eingespielt, herzlich und professionell zugleich. Man merkt sofort, dass hier Leidenschaft und Erfahrung zusammenkommen. Besonders hervorzuheben sind die hervorragenden Drinks, das leckere Essen und die frische, perfekt gereifte Ananas – einfach genial.\nDie Bootsfahrt war sportlich und schnell, aber immer rücksichtsvoll und sicher. Genau die richtige Balance zwischen Action und Entspannung. Es gab 2–3 Möglichkeiten zum Schwimmen – wer wollte, konnte ins Wasser, alles ganz unkompliziert. Auch die Toilette an Bord ist ein echter Pluspunkt.\nWir hatten durchgehend Mega-Spaß und haben uns bestens aufgehoben gefühlt. Für uns ist klar: Wenn wir wieder in Madeira sind, kommen wir definitiv wieder!",
+    "translation": "We took a private boat tour in Madeira, accompanied by a guide team consisting of a father and his two sons – and it was an absolute highlight of our vacation.\n\nThe three of them worked together seamlessly, warmly, and professionally. You could immediately tell that their passion and experience combined. The excellent drinks, delicious food, and fresh, perfectly ripe pineapple were particularly noteworthy – simply fantastic.\n\nThe boat trip was sporty and fast, but always considerate and safe. It struck the perfect balance between action and relaxation. There were two or three opportunities to swim – anyone who wanted to could go in the water; it was all very straightforward. The onboard toilet was also a real plus.\n\nWe had a blast the whole time and felt completely at ease. We're certain of one thing: if we're ever back in Madeira, we'll definitely be back!",
+    "photos": [],
+    "reply": {
+      "text": "Thank you so much, Remo,for this wonderful review! We truly enjoyed sharing this experience with youand your family. Your kind words mean a lot to us, and we hope to welcome you on board again during your next visit to Madeira!\nThe Chifbay Team⚓️\nChifbay.com"
+    }
+  },
+  {
+    "id": "google-c92c193c67126a5d",
+    "source": "google",
+    "rating": 5,
+    "author": "Ilyos Ineichen",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-07-28",
+    "text": "We had an unforgettable and absolutely amazing time! The crew were incredibly kind and attentive, and we even got to take the helm for a while. An absolute must when visiting Madeira!",
+    "translation": null,
+    "photos": [],
+    "reply": {
+      "text": "Thank you so much for your thoughtful words. We genuinely loved having you on board. It was a pleasure getting to discover your world, your music, and your creativity. Moments like these,out on the water, have a way  of staying with you. We hope to welcome you back aboard The Chifbay one day⚓️"
+    }
+  },
+  {
+    "id": "google-4655e13aecd4d356",
+    "source": "google",
+    "rating": 5,
+    "author": "sara silva",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-07-28",
+    "text": "Excelente passeio de barco! A equipa foi muito simpática e profissional, o barco era confortável e a experiência foi muito agradável. Recomendo a quem quiser desfrutar de um bom momento no mar.",
+    "translation": "Excellent boat trip! The crew was very friendly and professional, the boat was comfortable, and the experience was very enjoyable. I recommend it to anyone who wants to enjoy a good time at sea.",
     "photos": [
-      "assets/reviews/google/google-7b024a0503fbc242-1.jpg",
-      "assets/reviews/google/google-7b024a0503fbc242-2.jpg",
-      "assets/reviews/google/google-7b024a0503fbc242-3.jpg"
+      "assets/reviews/google/google-4655e13aecd4d356-1.jpg"
     ],
-    "tourId": null,
-    "tourName": null,
-    "tourUrl": "https://www.google.com/maps/place/?q=place_id:ChIJLUOnXLFhYAwRzK7dtdeu8Js",
-    "reply": "Sabrina, it means so much to us that you chose our boat for such a special moment. Congratulations on your engagement 🤗 We’re so happy to have been part of this beautiful memory, and hope to welcome you both back on board one day. The Chifbay team⚓️ Chifbay.com"
+    "reply": {
+      "text": "Muito obrigado Sara, nos também adoramos tê-la connosco. Ô por do sol no mar é sempre bonito, mas são as pessoas, os sorrisos e a boa energia a bordo que fazem a verdadeira diferença. Foi um enorme prazer partilhar este passeio consigo e esperamos voltar a vê-la novamente  em breve.\nThe Chifbay Team⚓️"
+    }
+  },
+  {
+    "id": "google-ff0b71a926e1e229",
+    "source": "google",
+    "rating": 5,
+    "author": "Timoteo Gomes",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-07-28",
+    "text": "Às vezes esquecemo-nos da sorte que temos. Este passeio foi uma ótima forma de desligar, apreciar a costa da Madeira e aproveitar um pôr do sol espetacular. Vale a pena. A tripulação foi muito simpática e contribuiu para que toda a experiência fosse ainda mais agradável.\nRecomendo",
+    "translation": "Sometimes we forget how lucky we are. This tour was a great way to disconnect, appreciate the Madeira coast and enjoy a spectacular sunset. It's worth it. The crew was very friendly and contributed to making the whole experience even more enjoyable.\nI recommend it.",
+    "photos": [
+      "assets/reviews/google/google-ff0b71a926e1e229-1.jpg",
+      "assets/reviews/google/google-ff0b71a926e1e229-2.jpg",
+      "assets/reviews/google/google-ff0b71a926e1e229-3.jpg"
+    ],
+    "reply": {
+      "text": "Muito obrigado pelo seu comentário, Timoteo 🤩\nTambém foi um prazer recebê-lo a bordo. Ficamos felizes por saber que gostou da experiência.\nAté a próxima\nEquipa Chifbay⚓️"
+    }
   },
   {
     "id": "google-7b7011515c484df0",
@@ -62,16 +363,16 @@
     "author": "Manon Nguyen",
     "country": "",
     "countryFlag": "",
-    "date": "2026-07-31",
+    "date": "2026-07-26",
     "text": "Amazing boat trip! We had such a great time together and the whole experience was perfect. A special shoutout to our skipper, Paco, who was incredibly friendly, professional, and made the trip even more enjoyable. Highly recommend!",
+    "translation": null,
     "photos": [
       "assets/reviews/google/google-7b7011515c484df0-1.jpg",
       "assets/reviews/google/google-7b7011515c484df0-2.jpg"
     ],
-    "tourId": null,
-    "tourName": null,
-    "tourUrl": "https://www.google.com/maps/place/?q=place_id:ChIJLUOnXLFhYAwRzK7dtdeu8Js",
-    "reply": "Thank you so much, Manon 🤩 We’re delighted you had such a wonderful time on board. Paco will be thrilled to hear your kind words. We hope to welcome you back for another amazing boat trip soon. The Chifbay Team⚓️ …"
+    "reply": {
+      "text": "Thank you so much, Manon 🤩 We’re delighted you had such a wonderful time on board. Paco will be thrilled to hear your kind words. We hope to welcome you back for another amazing boat trip soon.\nThe Chifbay Team⚓️"
+    }
   },
   {
     "id": "google-e1707c388194f625",
@@ -80,15 +381,115 @@
     "author": "Lane End Chandlery",
     "country": "",
     "countryFlag": "",
-    "date": "2026-07-31",
+    "date": "2026-07-25",
     "text": "What a wonderful day! We opted for the three hour trip which was very reasonably priced. Luigi and family (including Dad who made the best Guacamole ever - secret ingredient honey!) were so friendly and welcoming and couldn’t do enough for us. We saw some sights, swam in the sea with the SUP board and snorkels, had a lovely lunch and as many drinks as we wanted. The boat itself was pristine - the best boat for this price I have been on. We ended the day at the front of the boat whilst the driver drove us very fast - the kids loved it! Thanks ever so much I would highly recommend but book directly if you can as if you book via a site, they take an exorbitant amount of money. Thanks again! Rebecca and family!",
+    "translation": null,
     "photos": [
       "assets/reviews/google/google-e1707c388194f625-1.jpg",
       "assets/reviews/google/google-e1707c388194f625-2.jpg"
     ],
-    "tourId": null,
-    "tourName": null,
-    "tourUrl": "https://www.google.com/maps/place/?q=place_id:ChIJLUOnXLFhYAwRzK7dtdeu8Js",
-    "reply": "Tank you so much, Rebecca, for this wonderful review. The whole Chifbay team was delighted to welcome you and your family on board. Knowing that you had such a great day means a lot to us. We hope to see you again for another aventure Chifbay team⚓️ Chifbay.com"
+    "reply": {
+      "text": "Tank you so much, Rebecca, for this wonderful review. The whole Chifbay team was delighted to welcome you and your family on board. Knowing that you had such a great day means a lot to us. We hope to see you again for another aventure \nChifbay team⚓️\nChifbay.com"
+    }
+  },
+  {
+    "id": "google-63010fc81a95b6d9",
+    "source": "google",
+    "rating": 5,
+    "author": "Patricia Nobrega",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-07-21",
+    "text": "Maravilhoso.\nFoi inesquecível!\nPessoal muito simpático e atencioso,\nRecomendo !",
+    "translation": "Wonderful.\n\nIt was unforgettable!\nVery friendly and attentive staff.\nI recommend it!",
+    "photos": [
+      "assets/reviews/google/google-63010fc81a95b6d9-1.jpg"
+    ],
+    "reply": {
+      "text": "Muito obrigado Patricia, foi um prazer recebê-la a bordo. Esperemos vê-la novamente em breve🤩\nChifbay team⚓️\nChifbay.com"
+    }
+  },
+  {
+    "id": "google-3f7086e1be276765",
+    "source": "google",
+    "rating": 5,
+    "author": "Dalila Nunes",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-07-21",
+    "text": "Uma experiência a repetir foi fantástica sem dúvida recomendo a passar um momento agradável, descontraído na melhor companhia",
+    "translation": "An experience to repeat, it was fantastic, without a doubt I recommend it for a pleasant, relaxed moment in the best company.",
+    "photos": [
+      "assets/reviews/google/google-3f7086e1be276765-1.jpg"
+    ],
+    "reply": {
+      "text": "Muito obrigado Dalila, ficamos muito felizes por saber que gostou da experiência. Até a próxima \nChifbay team⚓️\nChifbay.com"
+    }
+  },
+  {
+    "id": "google-a9d225d691bb7a88",
+    "source": "google",
+    "rating": 5,
+    "author": "Avelino Paulo Nóbrega",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-07-21",
+    "text": "Uma experiência espetacular pela costa da ilha. Staff muito atenciosos e disponíveis. Nunca faltou bebida e boa disposição. Aconselho vivamente este passeio de barco.",
+    "translation": "A spectacular experience along the island's coast. Very attentive and helpful staff. There was never a shortage of drinks and good cheer. I highly recommend this boat trip.",
+    "photos": [],
+    "reply": {
+      "text": "Obrigado Avelino, foi um prazer tê-lo a bordo. Até uma próxima aventura.\nThe Chifbay team⚓️\nChifbay.com"
+    }
+  },
+  {
+    "id": "google-71087ff8fcca09b4",
+    "source": "google",
+    "rating": 5,
+    "author": "jane price",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-07-21",
+    "text": "Fantastic 3 hour trip with Chifbay! Immaculate boat, amazing service & one of the best guacamoles i’ve tasted made fresh on board by our skipper! Nothing was too much trouble and my mother, son and husband all enjoyed our trip! We had flexibility on swimming for as long or as little as we wanted. Use of a paddleboard and even drone footage provided! A superb professional well organised experienced. Highly recommend!",
+    "translation": null,
+    "photos": [
+      "assets/reviews/google/google-71087ff8fcca09b4-1.jpg"
+    ],
+    "reply": {
+      "text": "Thank you so much, Jane 🤩 We’re so happy you enjoyed your time with us. It was a pleasure having you on board, and we’ll be sure to pass your kind words about the guacamole on to the skipper. We hope to welcome you back again soon. \nChifbay team ⚓️\nChifbay.com"
+    }
+  },
+  {
+    "id": "google-7b024a0503fbc242",
+    "source": "google",
+    "rating": 5,
+    "author": "Sabrina Di Girolamo",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-07-19",
+    "text": "We chose this sunset boat tour for a very special occasion, as it's where we got engaged. It will definitely remain the highlight of our trip. The boat is beautiful, comfortable, and very well maintained. Our hosts were welcoming, attentive, and truly helped make the experience even more special. They even captured the moment with a drone video, which is such a wonderful keepsake for us. Drinks and a snacks were included, and the guacamole was especially delicious! We highly recommend this experience to anyone looking to enjoy a beautiful sunset in a peaceful and elegant setting. Thank you again for helping make this moment so memorable.",
+    "translation": null,
+    "photos": [
+      "assets/reviews/google/google-7b024a0503fbc242-1.jpg",
+      "assets/reviews/google/google-7b024a0503fbc242-2.jpg",
+      "assets/reviews/google/google-7b024a0503fbc242-3.jpg"
+    ],
+    "reply": {
+      "text": "Sabrina, it means so much to us that you chose our boat for such a special moment. Congratulations on your engagement 🤗 We’re so happy to have been  part of this beautiful memory, \nand hope to welcome you both back on board one day.\nThe Chifbay team⚓️\nChifbay.com"
+    }
+  },
+  {
+    "id": "google-adb5b24ad0b9a47c",
+    "source": "google",
+    "rating": 5,
+    "author": "Victor Filliaudeau",
+    "country": "",
+    "countryFlag": "",
+    "date": "2026-07-09",
+    "text": "Nous avons passé un super moment avec Hugo et Paco. Ultra serviables, attentionnés, ils se sont démenés pour que nous ayons la meilleure expérience entre baignade, coucher de soleil, vidéo au drone et apéritif au top.\nMerci encore, nous recommandons !",
+    "translation": "We had a fantastic time with Hugo and Paco. They were incredibly helpful and attentive, going above and beyond to ensure we had the best possible experience, from swimming and sunset to drone video and a delicious aperitif.\n\nThanks again, we highly recommend them!",
+    "photos": [],
+    "reply": {
+      "text": "Merci beaucoup Victor🤩 Quel plaisir de lire votre retour. Nous sommes ravis que vous ayez passé un si bon moment à bord et nous garderons aussi un très bon souvenir de vos éclats de rire. Au plaisir de vous revoir à bord.\nChifbay team ⚓️\nChifbay.com"
+    }
   }
 ]

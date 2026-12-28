@@ -38,6 +38,7 @@ const SOURCE_LABEL = {
 };
 
 async function translateIfNeeded(review, prevById) {
+  if (review.translation) return; // Google already gives it
   const prev = prevById.get(review.id);
   if (prev && typeof prev.translation !== "undefined") {
     review.translation = prev.translation;
@@ -160,7 +161,14 @@ export function cleanAndDedupe(list, log = console.log) {
     // Google's trip details under a review ("Tour duration 2–3 hr", "Group
     // size", ...) are not the guest's words.
     if (r.source === "google") text = text.replace(/\s*…?\s*\b(Tour duration|Group size|Price per person|Trip type|Travel group|Highlights|Visited on)\b.*$/i, "").trim();
+    // Tripadvisor: the page's own labels glued to the guest's words, and a card where only the labels were read.
+    if (r.source === "tripadvisor") {
+      text = text.replace(/\s*(Read (less|more)\s*)?(Review of: .*|Translated from \p{L}+)$/iu, "").replace(/\s*Read (less|more)$/i, "").replace(/([!?])\.(?=\s|$)/g, "$1").trim();
+      if (/^Date visited:/i.test(text)) text = "";
+    }
     let reply = r.reply || null;
+    // GetYourGuide shows our answer where the comment should be when the guest left only stars.
+    if (r.source === "getyourguide" && /^(thank you|many thanks|merci|vielen dank|obrigad\p{L}*)\b[^.!?]{0,60}\b(5|five|cinq|cinco|fünf)\b/iu.test(text)) { reply = reply || text; text = ""; }
     const m = text.match(/^Response from the owner\b.*$/i);
     if (m) { reply = reply || text.replace(/^Response from the owner\s*(\S+\s+\S+\s+ago\s*)?/i, "").trim() || null; text = ""; }
     // one shape for every platform: {text}
@@ -174,10 +182,15 @@ export function cleanAndDedupe(list, log = console.log) {
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k).push(r);
   }
+  for (const [k, g] of groups) if (g[0].source === "tripadvisor") {
+    // one guest writes one Tripadvisor review of us: the date there is only the month of the trip, and it moves
+    const first = [...groups.keys()].find((o) => groups.get(o)?.[0].source === "tripadvisor" && norm(groups.get(o)[0].author) === norm(g[0].author));
+    if (first !== k) { groups.get(first).push(...g); groups.delete(k); }
+  }
   for (const g of groups.values()) {
     const kept = [];
     for (const r of g) {
-      const same = kept.findIndex((k) => overlap(k.text, r.text) >= 0.85);
+      const same = r.source === "tripadvisor" ? kept.length - 1 : kept.findIndex((k) => overlap(k.text, r.text) >= 0.85);
       if (same !== -1) {
         if (r.text.length > kept[same].text.length) { dropped.push(`${kept[same].id} (same as ${r.id})`); kept[same] = r; }
         else dropped.push(`${r.id} (same as ${kept[same].id})`);
@@ -231,7 +244,9 @@ async function main() {
   // removed upstream is rare; losing them to a partial scrape was routine.
   const scraped = [...gyg, ...google, ...ta];
   const scrapedById = new Map(scraped.map((r) => [r.id, r]));
-  const carried = (prev.reviews || []).filter((r) => !scrapedById.has(r.id));
+  // Google comes complete from its own API: a review that is not in the list was taken down, so it goes.
+  const googleTotal = readJsonIfExists(join(HERE, "data", "google-total.json"), null);
+  const carried = (prev.reviews || []).filter((r) => !scrapedById.has(r.id) && !(googleTotal && google.length && r.source === "google"));
   // Tripadvisor's Content API sometimes prepends its own UI label ("See all
   // N photos") to the review text — a scraping artifact, not part of what
   // the guest wrote. Strip it so it never reaches the page or JSON-LD.
@@ -257,7 +272,7 @@ async function main() {
   // erroring (bot-block, not a thrown exception). Individual scrapers now
   // guard against that themselves, but this catches it here too in case a
   // bad data file ever reaches this step some other way.
-  const prevCount = (prev.reviews || []).length;
+  const prevCount = (prev.reviews || []).filter((r) => !/^Date visited:/i.test(r.text || "")).length;
   if (prevCount >= 4 && all.length < prevCount * 0.5) {
     console.error(`[build] SUSPICIOUS DROP: ${prevCount} -> ${all.length} merged reviews (more than half missing) — aborting without touching reviews.html`);
     process.exit(1);
@@ -270,8 +285,17 @@ async function main() {
   all.sort((a, b) => (a.date === b.date ? (a.id < b.id ? -1 : a.id > b.id ? 1 : 0) : a.date < b.date ? 1 : -1));
 
   const newOnes = all.filter((r) => !prevById.has(r.id));
-  const ratingSum = all.reduce((s, r) => s + (r.rating || 0), 0);
-  const aggregate = { rating: all.length ? Math.round((ratingSum / all.length) * 10) / 10 : 0, count: all.length };
+  // The total counts the stars left without a comment too (Theo, 28 Dec 2026). They have no card.
+  const written = all.reduce((a, r) => ((a[r.source] = (a[r.source] || 0) + 1), a), {});
+  const starsOnly = readJsonIfExists(join(HERE, "data", "stars-only.json"), {});
+  const quiet = {
+    google: { count: googleTotal ? Math.max(0, googleTotal.count - (written.google || 0)) : 0, rating: googleTotal?.starsOnly || 5 },
+    getyourguide: starsOnly.getyourguide || { count: 0, rating: 5 }, tripadvisor: starsOnly.tripadvisor || { count: 0, rating: 5 },
+  };
+  const perSource = Object.fromEntries(Object.keys(written).map((k) => [k, written[k] + (quiet[k]?.count || 0)]));
+  const count = Object.values(perSource).reduce((s, n) => s + n, 0);
+  const ratingSum = all.reduce((s, r) => s + (r.rating || 0), 0) + Object.values(quiet).reduce((s, q) => s + q.count * q.rating, 0);
+  const aggregate = { rating: count ? Math.round((ratingSum / count) * 10) / 10 : 0, count, withComment: all.length };
 
   // Reuse the previous updatedAt when the review content is byte-identical —
   // otherwise this timestamp alone would make reviews.json diff on every
@@ -295,10 +319,9 @@ async function main() {
   const SOURCE_LINKS = {
     google: { label: "Google", url: "https://maps.google.com/?cid=11236673311781793484", note: "Voir la fiche Google" },
     getyourguide: { label: "GetYourGuide", url: "https://www.getyourguide.com/funchal-l1026/luxury-sunset-yacht-experience-madeira-t1314963/", note: "Réservations vérifiées" },
-    tripadvisor: { label: "Tripadvisor", url: "https://www.tripadvisor.com/Attraction_Review-g189167-d34387047.html", note: "Voir la fiche Tripadvisor" },
+    tripadvisor: { label: "Tripadvisor", url: "https://www.tripadvisor.com/Attraction_Review-g2590007-d34387047.html", note: "Voir la fiche Tripadvisor" },
   };
   const EN_NOTE = { google: "See our Google listing", getyourguide: "Verified bookings", tripadvisor: "See our Tripadvisor listing" };
-  const perSource = all.reduce((a, r) => ((a[r.source] = (a[r.source] || 0) + 1), a), {});
 
   const badgesHtml = [
     `      <div class="rq-badge rq-badge-agg">
@@ -329,7 +352,7 @@ async function main() {
   const countedOn = new Date(updatedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Atlantic/Madeira" });
   const summaryHtml = `    Chifbay runs private boat tours from Marina do Funchal, Madeira. As of ${countedOn}, ` +
     `${aggregate.count} guests have reviewed Chifbay on ${sourcesText}, with an average rating of ` +
-    `${aggregate.rating.toFixed(1)} out of 5. Every review is below, word for word, with a link to the original.`;
+    `${aggregate.rating.toFixed(1)} out of 5. The ${aggregate.withComment} with a comment are below, word for word. The others left stars only.`;
   html = replaceBetween(html, "<!-- REVIEWS:SUMMARY -->", "<!-- /REVIEWS:SUMMARY -->", summaryHtml);
   writeFileSync(REVIEWS_HTML, html);
 
@@ -358,7 +381,7 @@ async function main() {
    * hand is what failed both times.
    */
   const RATING = aggregate.rating.toFixed(1);
-  const COUNT = String(aggregate.count);
+  const COUNT = String(aggregate.count), WRITTEN = String(aggregate.withComment);
 
   function htmlFiles() {
     return readdirSync(SITE_ROOT, { recursive: true })
@@ -374,7 +397,8 @@ async function main() {
       .replace(/"aggregateRating"\s*:\s*\{[^{}]*\}/g, (block) =>
         block
           .replace(/"ratingValue"\s*:\s*"?[\d.]+"?/, `"ratingValue":"${RATING}"`)
-          .replace(/"reviewCount"\s*:\s*"?\d+"?/, `"reviewCount":"${COUNT}"`))
+          .replace(/,?\s*"ratingCount"\s*:\s*"?\d+"?/, "")
+          .replace(/"reviewCount"\s*:\s*"?\d+"?/, `"ratingCount":"${COUNT}","reviewCount":"${WRITTEN}"`))
       // the visible trust-strip line, e.g. "from 40 verified reviews"
       .replace(/(<span class="ts-rc">[^<]*?)\b\d+\b/g, `$1${COUNT}`);
     if (after !== before) { writeFileSync(file, after); pagesFixed++; }
@@ -392,7 +416,7 @@ async function main() {
     const html = readFileSync(file, "utf-8");
     const where = relative(SITE_ROOT, file);
     for (const m of html.matchAll(/"reviewCount"\s*:\s*"?(\d+)/g)) {
-      if (m[1] !== COUNT) mismatches.push(`${where} schema says ${m[1]}`);
+      if (m[1] !== WRITTEN) mismatches.push(`${where} schema says ${m[1]}`);
     }
     for (const m of html.matchAll(/class="ts-rc"[^>]*>([^<]*)</g)) {
       const c = /\b(\d+)\b/.exec(m[1]);
