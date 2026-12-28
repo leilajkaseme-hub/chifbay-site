@@ -37,27 +37,27 @@ window.CHIFBAY_CONTENT = (function () {
   var VARIANTS = {
     "day-trip/ribeira-brava": {
       photo: "assets/exp-coves.jpg",
-      alt: "Turquoise water at Fajã dos Padres on a private Chifbay day trip, Madeira",
+      alt: "The Chifbay boat from straight above, guests at the swim platform",
       route: ["funchal", "camara", "girao", "faja", "brava"],
     },
     "day-trip/ponta-do-sol": {
       photo: "assets/ponta-do-sol.jpg",
-      alt: "The Ponta do Sol coastline from the water, west Madeira",
+      alt: "The coast towards Ponta do Sol at sunset, seen from the boat",
       route: ["funchal", "camara", "girao", "faja", "brava", "sol"],
     },
     "day-trip/four-hours": {
       photo: "assets/g-cliffs.jpg",
-      alt: "The Chifbay boat under the west coast cliffs of Madeira on a four hour day trip",
+      alt: "The Chifbay boat running along the coast of Madeira",
       route: ["funchal", "camara", "girao", "faja", "brava", "sol"],
     },
     "sunset/cabo-girao": {
       photo: "assets/exp-sunset.jpg",
-      alt: "Sunset over the Atlantic from a private Chifbay boat off Cabo Girão",
+      alt: "Two guests at the table on the Chifbay boat as the sun goes down",
       route: ["funchal", "camara", "girao"],
     },
     "sunset/ribeira-brava": {
       photo: "assets/g-silhouette.jpg",
-      alt: "Silhouette on the bow of a Chifbay boat as the sun drops behind Madeira",
+      alt: "The Chifbay boat alone on the sea at sunset",
       route: ["funchal", "camara", "girao", "faja", "brava"],
     },
   };

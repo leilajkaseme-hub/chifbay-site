@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<link rel="preload" href="/assets/fonts/satoshi-900.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="peak.min.css"/>
 <link rel="stylesheet" href="atlas.min.css"/>
 <!-- The poster is the LCP element, so it is preloaded — but only the one
@@ -250,7 +251,7 @@
   <div class="t-wrap">
   <div class="t-cmp-grid">
     <article class="t-card" data-mood="day">
-      <a class="t-card-media" href="hidden-coves-half-day" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="assets/exp-coves-wide.webp"><img src="assets/exp-coves-wide.jpg" alt="Drone view of the Chifbay boat at anchor in turquoise water off Madeira" loading="lazy" decoding="async" width="1600" height="1000"></picture>
+      <a class="t-card-media" href="hidden-coves-half-day" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="assets/exp-coves-wide.webp"><img src="assets/exp-coves-wide.jpg" alt="Guests swimming next to the Chifbay boat below the cliffs" loading="lazy" decoding="async" width="1600" height="1000"></picture>
         <div class="t-card-title"><span class="t-n">01 · Day</span><h3>The Day Trip</h3></div></a>
       <p class="t-card-lede">Swim and paddle in clear water at Fajã dos Padres, in the midday light.</p>
       <ul class="t-rows t-rows-key">
@@ -268,7 +269,7 @@
       </details>
     </article>
     <article class="t-card" data-mood="sunset">
-      <a class="t-card-media" href="sunset-cruise" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="assets/exp-sunset.webp"><img src="assets/exp-sunset.jpg" alt="A guest on the bow of the Chifbay boat at sunset off Madeira" loading="lazy" decoding="async" width="1600" height="1000"></picture>
+      <a class="t-card-media" href="sunset-cruise" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="assets/exp-sunset.webp"><img src="assets/exp-sunset.jpg" alt="Two guests at the table on the Chifbay boat as the sun goes down" loading="lazy" decoding="async" width="1600" height="1000"></picture>
         <div class="t-card-title"><span class="t-n">02 · Sunset</span><h3>The Sunset Trip</h3></div></a>
       <p class="t-card-lede">The coast in the evening light, drinks on deck, back to a lit-up Funchal.</p>
       <ul class="t-rows t-rows-key">
@@ -302,27 +303,27 @@
     <div class="t-map" aria-hidden="true"></div>
     <ol class="t-stops">
       <li class="t-stop" data-id="funchal" data-km="0">
-        <figure><picture><source type="image/webp" srcset="assets/marina.webp"><img src="assets/marina.jpg" alt="The pontoon at Marina do Funchal where Chifbay trips start" loading="lazy" decoding="async" width="1600" height="1200"></picture></figure>
+        <figure><picture><source type="image/webp" srcset="/assets/stops/funchal.webp"><img src="/assets/stops/funchal.jpg" alt="Funchal seen from the water" loading="lazy" decoding="async" width="720" height="540"></picture><video class="t-sv" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/assets/stops/funchal.mp4"></video></figure>
         <div class="t-sb"><span class="t-sn">01 · 0 km</span><h3>Marina do Funchal</h3><p>Meet your skipper on the pontoon, 15 minutes before.</p></div>
       </li>
       <li class="t-stop" data-id="camara" data-km="6">
-        <figure><picture><source type="image/webp" srcset="assets/gallery/g11.webp"><img src="assets/gallery/g11.jpg" alt="The Chifbay boat cruising off Madeira's south coast" loading="lazy" decoding="async" width="1080" height="810"></picture></figure>
+        <figure><picture><source type="image/webp" srcset="/assets/stops/camara.webp"><img src="/assets/stops/camara.jpg" alt="Câmara de Lobos seen from the water" loading="lazy" decoding="async" width="720" height="540"></picture><video class="t-sv" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/assets/stops/camara.mp4"></video></figure>
         <div class="t-sb"><span class="t-sn">02 · 6 km</span><h3>Câmara de Lobos</h3><p>The fishing harbour Churchill painted, seen from the water.</p></div>
       </li>
       <li class="t-stop" data-id="girao" data-km="9">
-        <figure><picture><source type="image/webp" srcset="assets/gallery/g20.webp"><img src="assets/gallery/g20.jpg" alt="Guests on the Chifbay boat under the sea cliffs" loading="lazy" decoding="async" width="1080" height="810"></picture></figure>
+        <figure><picture><source type="image/webp" srcset="/assets/stops/girao.webp"><img src="/assets/stops/girao.jpg" alt="Cabo Girão seen from the water" loading="lazy" decoding="async" width="720" height="540"></picture><video class="t-sv" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/assets/stops/girao.mp4"></video></figure>
         <div class="t-sb"><span class="t-sn">03 · 9 km</span><h3>Cabo Girão</h3><p>580 m of cliff straight out of the sea. The drone goes up here.</p></div>
       </li>
       <li class="t-stop" data-id="faja" data-km="11.5">
-        <figure><picture><source type="image/webp" srcset="assets/gallery/g09.webp"><img src="assets/gallery/g09.jpg" alt="A guest swimming beside the Chifbay boat in clear water" loading="lazy" decoding="async" width="1080" height="810"></picture></figure>
+        <figure><picture><source type="image/webp" srcset="/assets/stops/faja.webp"><img src="/assets/stops/faja.jpg" alt="Fajã dos Padres seen from the water" loading="lazy" decoding="async" width="720" height="540"></picture><video class="t-sv" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/assets/stops/faja.mp4"></video></figure>
         <div class="t-sb"><span class="t-sn">04 · 11.5 km</span><h3>Fajã dos Padres</h3><p>The cove with no road in. Swim, jump in, paddle. Day trip.</p></div>
       </li>
       <li class="t-stop" data-id="brava" data-km="14">
-        <figure><picture><source type="image/webp" srcset="assets/gallery/g13.webp"><img src="assets/gallery/g13.jpg" alt="The Chifbay boat at anchor in turquoise water" loading="lazy" decoding="async" width="1080" height="810"></picture></figure>
+        <figure><picture><source type="image/webp" srcset="/assets/stops/brava.webp"><img src="/assets/stops/brava.jpg" alt="Ribeira Brava seen from the water" loading="lazy" decoding="async" width="720" height="540"></picture><video class="t-sv" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/assets/stops/brava.mp4"></video></figure>
         <div class="t-sb"><span class="t-sn">05 · 14 km</span><h3>Ribeira Brava</h3><p>Where the 2h30 day trip and the longer sunset turn for home.</p></div>
       </li>
       <li class="t-stop" data-id="sol" data-km="17.5">
-        <figure><picture><source type="image/webp" srcset="assets/ponta-do-sol.webp"><img src="assets/ponta-do-sol.jpg" alt="Drone view of the coast at Ponta do Sol" loading="lazy" decoding="async" width="1600" height="1067"></picture></figure>
+        <figure><picture><source type="image/webp" srcset="/assets/stops/sol.webp"><img src="/assets/stops/sol.jpg" alt="The coast towards Ponta do Sol at sunset" loading="lazy" decoding="async" width="720" height="540"></picture><video class="t-sv" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/assets/stops/sol.mp4"></video></figure>
         <div class="t-sb"><span class="t-sn">06 · 17.5 km</span><h3>Ponta do Sol</h3><p>The far west of the 3h day trip, 30 minutes past Ribeira Brava.</p></div>
       </li>
     </ol>
@@ -339,7 +340,7 @@
     <div class="minc-grid">
       <figure class="mi reveal" style="background:none center/cover;--bg:url('assets/media/drone-poster.jpg');--bgw:image-set(url('assets/media/drone-poster.webp') type('image/webp'),url('assets/media/drone-poster.jpg') type('image/jpeg'))" data-lzbg><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/media/drone-poster.jpg" data-src="assets/media/drone.mp4"></video><figcaption><span class="mi-k">Included</span><b>Drone footage from above</b><span class="mi-d">Aerial shots of your boat under Cabo Girão and in the coves, weather allowing.</span></figcaption></figure>
       <figure class="mi reveal" style="background:none center/cover;--bg:url('assets/media/insta360-poster.jpg');--bgw:image-set(url('assets/media/insta360-poster.webp') type('image/webp'),url('assets/media/insta360-poster.jpg') type('image/jpeg'))" data-lzbg><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/media/insta360-poster.jpg" data-src="assets/media/insta360.mp4"></video><figcaption><span class="mi-k">Included</span><b>Insta360 360° video</b><span class="mi-d">360° footage from on board, reframed so you are in every shot.</span></figcaption></figure>
-      <figure class="mi reveal" style="background:none center/cover;--bg:url('assets/media/phone.jpg');--bgw:image-set(url('assets/media/phone.webp') type('image/webp'),url('assets/media/phone.jpg') type('image/jpeg'))" data-lzbg><picture><source type="image/webp" srcset="assets/media/phone.webp"><img src="assets/media/phone.jpg" alt="Two guests at the back of the Chifbay boat watching the sun go down behind the cliffs of Madeira" loading="lazy" decoding="async"></picture><figcaption><span class="mi-k">Included</span><b>Camera photos</b><span class="mi-d">High quality photos of your group taken with a real camera through the whole trip, sent to you after.</span></figcaption></figure>
+      <figure class="mi reveal" style="background:none center/cover;--bg:url('assets/media/phone.jpg');--bgw:image-set(url('assets/media/phone.webp') type('image/webp'),url('assets/media/phone.jpg') type('image/jpeg'))" data-lzbg><picture><source type="image/webp" srcset="assets/media/phone.webp"><img src="assets/media/phone.jpg" alt="Two guests with a drink at the table on board" loading="lazy" decoding="async"></picture><figcaption><span class="mi-k">Included</span><b>Camera photos</b><span class="mi-d">High quality photos of your group taken with a real camera through the whole trip, sent to you after.</span></figcaption></figure>
     </div>
   </div>
 <script>
@@ -367,9 +368,9 @@ vs.forEach(function(v){io.observe(v);});})();
 <!-- tide:boat -->
 <section class="t-boat">
   <div class="t-wrap">
-    <figure class="t-bfig" style="aspect-ratio:941/1672;max-height:86vh;justify-self:center;width:auto">
-      <picture><source type="image/webp" srcset="assets/exp-coves.webp"><img src="assets/exp-coves.jpg" alt="Drone photo from above of the Chifbay boat, a 2026 Karnic R8S, at anchor in turquoise water with a paddle board behind it" loading="lazy" decoding="async" width="941" height="1672" style="object-fit:contain"></picture>
-      <button type="button" class="t-hs" style="left:49.6%;top:27.6%" aria-label="Point 1: Mercury V8, 300 hp">1</button><button type="button" class="t-hs" style="left:61.2%;top:31.2%" aria-label="Point 2: Swim platform">2</button><button type="button" class="t-hs" style="left:50.2%;top:41.6%" aria-label="Point 3: Table under the shade">3</button><button type="button" class="t-hs" style="left:44.6%;top:47.4%" aria-label="Point 4: The helm">4</button><button type="button" class="t-hs" style="left:50.2%;top:64.5%" aria-label="Point 5: Bow sun pads">5</button>
+    <figure class="t-bfig" style="aspect-ratio:1080/1919;max-height:86vh;justify-self:center;width:auto">
+      <picture><source type="image/webp" srcset="assets/exp-coves.webp"><img src="assets/exp-coves.jpg" alt="The Chifbay boat from straight above, guests at the swim platform" loading="lazy" decoding="async" width="1080" height="1919" style="object-fit:contain"></picture>
+      <button type="button" class="t-hs" style="left:38%;top:64%" aria-label="Point 1: Mercury V8, 300 hp">1</button><button type="button" class="t-hs" style="left:49.5%;top:64.5%" aria-label="Point 2: Swim platform">2</button><button type="button" class="t-hs" style="left:45%;top:51%" aria-label="Point 3: Table under the shade">3</button><button type="button" class="t-hs" style="left:57%;top:37.6%" aria-label="Point 4: The helm">4</button><button type="button" class="t-hs" style="left:61%;top:18.5%" aria-label="Point 5: Bow sun pads">5</button>
     </figure>
     <div>
       <div class="chead reveal"><span class="cl">The boat</span></div>
@@ -418,14 +419,14 @@ vs.forEach(function(v){io.observe(v);});})();
     <div class="chead reveal"><span class="cn">04</span><span class="cl">In pictures</span></div>
     <h2 class="display reveal" data-mask style="font-size:clamp(1.9rem,3.6vw,3rem);margin-bottom:40px">Madeira from the water</h2>
     <div class="gal reveal" data-gal-prev="Previous photo" data-gal-next="Next photo">
-      <a href="hidden-coves-half-day"><picture><source type="image/webp" srcset="assets/exp-coves.webp"><img loading="lazy" decoding="async" src="assets/exp-coves.jpg" alt="Drone view of the Chifbay boat at anchor in turquoise water, two guests on the sunbed and one on a paddle board"></picture></a>
-      <a href="hidden-coves-half-day"><picture><source type="image/webp" srcset="assets/g-cliff-portrait.webp"><img loading="lazy" decoding="async" src="assets/g-cliff-portrait.jpg" alt="Cabo Girão sea cliff towering 580 metres above the Atlantic, Madeira"></picture></a>
-      <a href="experiences"><picture><source type="image/webp" srcset="assets/pool-turquoise.webp"><img loading="lazy" decoding="async" src="assets/pool-turquoise.jpg" alt="A natural volcanic swimming pool on the Madeira coastline"></picture></a>
-      <a href="sunset-cruise"><picture><source type="image/webp" srcset="assets/g-champagne.webp"><img loading="lazy" decoding="async" src="assets/g-champagne.jpg" alt="Champagne on ice aboard a private boat near Funchal, Madeira"></picture></a>
-      <a href="hidden-coves-half-day"><picture><source type="image/webp" srcset="assets/exp-coastal.webp"><img loading="lazy" decoding="async" src="assets/exp-coastal.jpg" alt="The fishing village of Câmara de Lobos seen from the water, Madeira"></picture></a>
-      <a href="sunset-cruise"><picture><source type="image/webp" srcset="assets/exp-sunset.webp"><img loading="lazy" decoding="async" src="assets/exp-sunset.jpg" alt="A guest on the bow sunbed of the Chifbay boat at sunset off the south coast of Madeira"></picture></a>
-      <a href="sunset-cruise"><picture><source type="image/webp" srcset="assets/charter.webp"><img loading="lazy" decoding="async" src="assets/charter.jpg" alt="A couple on the bow of the Chifbay boat at sunset, Funchal behind them"></picture></a>
-      <a href="experiences"><picture><source type="image/webp" srcset="assets/hero.webp"><img loading="lazy" decoding="async" src="assets/hero.jpg" alt="A private Chifbay boat cruising off Funchal, Madeira at golden hour"></picture></a>
+      <a href="hidden-coves-half-day"><picture><source type="image/webp" srcset="/assets/water/1.webp"><img loading="lazy" decoding="async" src="/assets/water/1.jpg" alt="The Chifbay boat at full speed from above, white wake behind it" width="1080" height="831"></picture></a>
+      <a href="sunset-cruise"><picture><source type="image/webp" srcset="/assets/water/2.webp"><img loading="lazy" decoding="async" src="/assets/water/2.jpg" alt="The sun going down beside Cabo Girão, seen from the bow" width="1080" height="864"></picture></a>
+      <a href="hidden-coves-half-day"><picture><source type="image/webp" srcset="/assets/water/3.webp"><img loading="lazy" decoding="async" src="/assets/water/3.jpg" alt="A couple on the bow sun pads at speed" width="1080" height="864"></picture></a>
+      <a href="experiences"><picture><source type="image/webp" srcset="/assets/water/4.webp"><img loading="lazy" decoding="async" src="/assets/water/4.jpg" alt="The table on board with snacks, the cliffs behind" width="1080" height="864"></picture></a>
+      <a href="sunset-cruise"><picture><source type="image/webp" srcset="/assets/water/5.webp"><img loading="lazy" decoding="async" src="/assets/water/5.jpg" alt="The Chifbay boat on a pink sea at sunset" width="1080" height="864"></picture></a>
+      <a href="experiences"><picture><source type="image/webp" srcset="/assets/water/6.webp"><img loading="lazy" decoding="async" src="/assets/water/6.jpg" alt="Friends laughing on the bow, arms in the air" width="1080" height="554"></picture></a>
+      <a href="sunset-cruise"><picture><source type="image/webp" srcset="/assets/water/7.webp"><img loading="lazy" decoding="async" src="/assets/water/7.jpg" alt="Dinner table on board, the wake and the setting sun" width="1080" height="864"></picture></a>
+      <a href="hidden-coves-half-day"><picture><source type="image/webp" srcset="/assets/water/8.webp"><img loading="lazy" decoding="async" src="/assets/water/8.jpg" alt="Two guests lying on the sun pads, smiling" width="1080" height="864"></picture></a>
     </div>
   </div>
 </section>
@@ -503,7 +504,7 @@ vs.forEach(function(v){io.observe(v);});})();
       <div class="ighead reveal">
         <div class="igh-l">
           <h2 class="display" data-mask>Madeira, most days of the week</h2>
-          <p class="ignote">A hand-picked selection of our own photos, not a live feed. New posts most days on Instagram.</p>
+          <p class="ignote">Straight from our Instagram. A new photo there shows up here by itself.</p>
           <a class="ighandle" href="https://www.instagram.com/chifbay" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
             @chifbay</a>
@@ -512,6 +513,7 @@ vs.forEach(function(v){io.observe(v);});})();
           <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <div class="iggrid reveal d1">
+<!-- ig-feed -->
         <a href="https://www.instagram.com/chifbay" target="_blank" rel="noopener"><picture><source type="image/webp" media="(max-width:680px)" srcset="assets/ig/ig-01-34.webp" width="600" height="800"><source media="(max-width:680px)" srcset="assets/ig/ig-01-34.jpg" width="600" height="800"><source type="image/webp" srcset="assets/ig/ig-01.webp"><img loading="lazy" decoding="async" width="560" height="560" src="assets/ig/ig-01.jpg" alt="Chifbay's private boat anchored over clear turquoise water off Madeira, guests swimming alongside"></picture></a>
         <a href="https://www.instagram.com/chifbay" target="_blank" rel="noopener"><picture><source type="image/webp" media="(max-width:680px)" srcset="assets/ig/ig-02-34.webp" width="600" height="800"><source media="(max-width:680px)" srcset="assets/ig/ig-02-34.jpg" width="600" height="800"><source type="image/webp" srcset="assets/ig/ig-02.webp"><img loading="lazy" decoding="async" width="560" height="560" src="assets/ig/ig-02.jpg" alt="A guest snorkelling in a clear cove below the Madeira cliffs, seen half above and half below the water"></picture></a>
         <a href="https://www.instagram.com/chifbay" target="_blank" rel="noopener"><picture><source type="image/webp" media="(max-width:680px)" srcset="assets/ig/ig-03-34.webp" width="600" height="800"><source media="(max-width:680px)" srcset="assets/ig/ig-03-34.jpg" width="600" height="800"><source type="image/webp" srcset="assets/ig/ig-03.webp"><img loading="lazy" decoding="async" width="560" height="560" src="assets/ig/ig-03.jpg" alt="A wild dolphin leaping out of the Atlantic beside the boat off Funchal"></picture></a>
@@ -521,6 +523,7 @@ vs.forEach(function(v){io.observe(v);});})();
         <a href="https://www.instagram.com/chifbay" target="_blank" rel="noopener"><picture><source type="image/webp" media="(max-width:680px)" srcset="assets/ig/ig-07-34.webp" width="600" height="800"><source media="(max-width:680px)" srcset="assets/ig/ig-07-34.jpg" width="600" height="800"><source type="image/webp" srcset="assets/ig/ig-07.webp"><img loading="lazy" decoding="async" width="560" height="560" src="assets/ig/ig-07.jpg" alt="Food and drinks laid out on the deck table while the skipper looks after his guests"></picture></a>
         <a href="https://www.instagram.com/chifbay" target="_blank" rel="noopener"><picture><source type="image/webp" media="(max-width:680px)" srcset="assets/ig/ig-08-34.webp" width="600" height="800"><source media="(max-width:680px)" srcset="assets/ig/ig-08-34.jpg" width="600" height="800"><source type="image/webp" srcset="assets/ig/ig-08.webp"><img loading="lazy" decoding="async" width="560" height="560" src="assets/ig/ig-08.jpg" alt="Marina do Funchal lit up at dusk, seen from above — the departure point for every Chifbay trip"></picture></a>
       <a href="https://www.instagram.com/chifbay" target="_blank" rel="noopener"><picture><source type="image/webp" media="(max-width:680px)" srcset="assets/ig/ig-09-34.webp" width="600" height="800"><source media="(max-width:680px)" srcset="assets/ig/ig-09-34.jpg" width="600" height="800"><source type="image/webp" srcset="assets/ig/ig-09.webp"><img loading="lazy" decoding="async" width="560" height="560" src="assets/ig/ig-09.jpg" alt="A bottle of Madeira wine, glasses and a board of local cheese laid out on the boat's table"></picture></a></div>
+<!-- /ig-feed -->
     </div>
   </div>
 </section>
@@ -531,14 +534,14 @@ vs.forEach(function(v){io.observe(v);});})();
     <div class="chead reveal"><span class="cn">08</span><span class="cl">Good to know</span></div>
     <h2 class="display reveal" data-mask style="font-size:clamp(1.9rem,3.6vw,3rem);margin-bottom:8px">Questions, answered</h2>
     <div class="faq">
-      <details class="reveal"><summary>What's the best way to see Madeira's south coast by boat?<span class="fi">+</span></summary><p class="fb">A <strong>private charter</strong>, not a shared group tour. Chifbay takes one group at a time — up to 5 guests — on a 2026 Karnic R8S with two skippers, departing Marina do Funchal. Choose a day trip with swimming and paddle at Fajã dos Padres, or a sunset cruise along the same coast.</p></details>
-      <details class="reveal"><summary>How much does a private boat tour cost in Madeira?<span class="fi">+</span></summary><p class="fb">With Chifbay, from <strong>€400</strong> for the 2-hour sunset trip to <strong>€600</strong> for the 3-hour day trip — one flat price for the whole boat, not per person, for up to 5 guests.</p></details>
-      <details class="reveal"><summary>Is a private charter more expensive than a shared boat tour?<span class="fi">+</span></summary><p class="fb">For two people, yes, and the gap closes as the group grows. The price is for the whole boat, from €400: €200 each for two, €100 each for four, €80 each for five. You get the boat, the route and the schedule to yourselves.</p></details>
-      <details class="reveal"><summary>What boat do you use, and how many guests can it carry?<span class="fi">+</span></summary><p class="fb">A <strong>2026 Karnic R8S</strong> — 9 metres, Mercury V8 300hp, cushioned seating and a swim platform — with two Chifbay skippers on board every trip. Up to 5 guests, private, never shared with another group.</p></details>
-      <details class="reveal"><summary>Is there a bathroom on board?<span class="fi">+</span></summary><p class="fb">Yes — there's a bathroom on board.</p></details>
-      <details class="reveal"><summary>What food and drinks are included?<span class="fi">+</span></summary><p class="fb">On every Chifbay trip: local wine, poncha, beer, soft drinks and snacks, served on deck — included in the price on every trip, no extra charge.</p></details>
-      <details class="reveal"><summary>Where do trips depart from?<span class="fi">+</span></summary><p class="fb">Chifbay trips leave from Marina do Funchal, Pontoon C, next to the statue — on Madeira's south coast, a few minutes' walk from the old town. Arrive 15 minutes before departure.</p></details>
-      <details class="reveal"><summary>Might we see dolphins or whales?<span class="fi">+</span></summary><p class="fb">Often, though it's never guaranteed — dolphins are seen regularly off Madeira's south coast and your skipper will slow down for a good look whenever they show up. It's wildlife, not a scripted stop, so timing is down to the ocean, not us.</p></details>
+      <details class="reveal"><summary><i class="qi qi-compass" aria-hidden="true"></i>What's the best way to see Madeira's south coast by boat?<span class="fi">+</span></summary><p class="fb">A <strong>private charter</strong>, not a shared group tour. Chifbay takes one group at a time — up to 5 guests — on a 2026 Karnic R8S with two skippers, departing Marina do Funchal. Choose a day trip with swimming and paddle at Fajã dos Padres, or a sunset cruise along the same coast.</p></details>
+      <details class="reveal"><summary><i class="qi qi-price" aria-hidden="true"></i>How much does a private boat tour cost in Madeira?<span class="fi">+</span></summary><p class="fb">With Chifbay, from <strong>€400</strong> for the 2-hour sunset trip to <strong>€600</strong> for the 3-hour day trip — one flat price for the whole boat, not per person, for up to 5 guests.</p></details>
+      <details class="reveal"><summary><i class="qi qi-people" aria-hidden="true"></i>Is a private charter more expensive than a shared boat tour?<span class="fi">+</span></summary><p class="fb">For two people, yes, and the gap closes as the group grows. The price is for the whole boat, from €400: €200 each for two, €100 each for four, €80 each for five. You get the boat, the route and the schedule to yourselves.</p></details>
+      <details class="reveal"><summary><i class="qi qi-boat" aria-hidden="true"></i>What boat do you use, and how many guests can it carry?<span class="fi">+</span></summary><p class="fb">A <strong>2026 Karnic R8S</strong> — 9 metres, Mercury V8 300hp, cushioned seating and a swim platform — with two Chifbay skippers on board every trip. Up to 5 guests, private, never shared with another group.</p></details>
+      <details class="reveal"><summary><i class="qi qi-bath" aria-hidden="true"></i>Is there a bathroom on board?<span class="fi">+</span></summary><p class="fb">Yes — there's a bathroom on board.</p></details>
+      <details class="reveal"><summary><i class="qi qi-glass" aria-hidden="true"></i>What food and drinks are included?<span class="fi">+</span></summary><p class="fb">On every Chifbay trip: local wine, poncha, beer, soft drinks and snacks, served on deck — included in the price on every trip, no extra charge.</p></details>
+      <details class="reveal"><summary><i class="qi qi-pin" aria-hidden="true"></i>Where do trips depart from?<span class="fi">+</span></summary><p class="fb">Chifbay trips leave from Marina do Funchal, Pontoon C, next to the statue — on Madeira's south coast, a few minutes' walk from the old town. Arrive 15 minutes before departure.</p></details>
+      <details class="reveal"><summary><i class="qi qi-dolphin" aria-hidden="true"></i>Might we see dolphins or whales?<span class="fi">+</span></summary><p class="fb">Often, though it's never guaranteed — dolphins are seen regularly off Madeira's south coast and your skipper will slow down for a good look whenever they show up. It's wildlife, not a scripted stop, so timing is down to the ocean, not us.</p></details>
     </div>
   </div>
 </section>

@@ -21,7 +21,7 @@ ok(skeleton(page.replace('class="artcta rv"', 'class="artcta"')) !== skeleton(pa
 ok(/[—–]/.test(editableText(page.replace("</h1>", " — x</h1>"))), "a long dash in the edited parts is seen");
 ok(!/[—–]/.test(editableText(page.replace(/<article\b[\s\S]*?<\/article>/, "<article></article>").replace(/<title>[^<]*<\/title>|<meta (?:name|property)="[^"]*" content="[^"]*"\s*\/?>|<script type="application\/ld\+json">[\s\S]*?<\/script>|<div class="artmeta[^"]*"[^>]*>[\s\S]*?<\/div>/g, ""))), "dashes outside the edited parts (menu logo alt) are not counted");
 ok(imgSrcs(rewritten) === imgSrcs(page), "same photos pass");
-ok(imgSrcs(page.replace(/inline-2\.jpg/, "inline-9.jpg")) !== imgSrcs(page), "a swapped photo is caught");
+ok(imgSrcs(page.replace("</article>", '<img src="/assets/other.jpg"></article>')) !== imgSrcs(page), "a swapped or added photo is caught");
 ok(ldShape(rewritten) === ldShape(page), "JSON-LD text may change");
 const ldUrl = page.replace(/"mainEntityOfPage":"[^"]*"/, '"mainEntityOfPage":"https://example.com/"');
 ok(ldUrl === page || ldShape(ldUrl) !== ldShape(page), "a changed URL in JSON-LD is caught");

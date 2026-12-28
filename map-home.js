@@ -49,7 +49,7 @@
 
       var isDark = document.documentElement.getAttribute("data-theme") === "dark";
       var tileLight = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}";
-      var tileDark  = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}";
+      var tileDark  = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}";
 
       var map = L.map(canvas, {
         center: [32.6465, -16.9125],

@@ -1,0 +1,51 @@
+name: Chifbay Instagram — newest posts on the home page
+
+# Every new post of @chifbay shows up in the Instagram block of chifbay.com.
+# Runs after each automatic post and twice an hour, so a post made by hand on
+# the phone gets there too. It commits only when there is something new.
+on:
+  workflow_dispatch: {}
+  workflow_run:
+    workflows: ["Chifbay Instagram — daily post"]
+    types: [completed]
+  schedule:
+    - cron: "12,42 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ig-site-feed
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install
+        working-directory: ig-auto
+        run: npm install --no-audit --no-fund
+      - name: Read Instagram, update the block
+        working-directory: ig-auto
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: node bin/site-feed.mjs
+      - name: Put it online
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/ig index.html fr/index.html de/index.html pt/index.html es/index.html it/index.html
+          if git diff --staged --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "Instagram: newest posts on the home page $(date -u +%Y-%m-%d)"
+          scripts/ci-push.sh

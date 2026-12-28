@@ -291,6 +291,23 @@
     runScroll();
   }
 
+  /* films on the stops: fetched only when the card comes near, they play
+     while it is on screen and pause when it leaves. */
+  (function () {
+    var sv = $$(".t-sv");
+    if (!sv.length || REDUCE || !("IntersectionObserver" in window)) return;
+    if (navigator.connection && navigator.connection.saveData) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (!e.isIntersecting) { v.pause(); return; }
+        if (!v.src) { v.muted = true; v.src = v.getAttribute("data-src"); v.addEventListener("playing", function () { v.classList.add("go"); }); }
+        var r = v.play(); if (r && r.catch) r.catch(function () {});
+      });
+    }, { rootMargin: "120px 0px", threshold: 0.05 });
+    sv.forEach(function (v) { io.observe(v); });
+  })();
+
   /* ======================================================== 3. THE ROUTE
      Markup is a plain ordered list of stops (readable, crawlable). The map
      is drawn here from the real sea distances in data-km, so the spacing on
