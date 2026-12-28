@@ -484,6 +484,17 @@ a.nye-ribbon:hover .v{text-decoration:underline;text-underline-offset:3px}
 .t-stop img{filter:none}
 @media (prefers-reduced-motion:reduce){.t-stop .t-sv{display:none}}
 
+/* Android app (tide.js adds .cb-app): tab bar at the bottom, nothing about the App Store */
+.cb-app .fappb,.cb-app a.wa,.cb-app .review-shortcut{display:none!important}
+.cb-app .t-sbar{bottom:calc(74px + env(safe-area-inset-bottom))}
+.cb-app body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+.cb-tabs{position:fixed;left:0;right:0;bottom:0;z-index:900;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:#040f1b;border-top:1px solid rgba(255,255,255,.12)}
+.cb-tabs a{display:grid;justify-items:center;gap:3px;padding:7px 0 5px;color:#a9bac8;text-decoration:none;font:600 11.5px/1 var(--rs)}
+.cb-tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cb-tabs a[aria-current]{color:#fff}
+.cb-tabs a[aria-current] svg{color:#59a6ff}
+.cb-tabs a:focus-visible{outline:2px solid #59a6ff;outline-offset:-3px;border-radius:10px}
+
 /* one icon per question */
 .faq summary{display:flex;align-items:center;gap:16px}
 .faq summary .fi{margin-left:auto;flex:none}

@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.chifandco.chifbay",
+      "sha256_cert_fingerprints": ["BA:BD:31:37:1A:AE:53:37:B6:E0:2E:D4:4A:F1:B2:23:81:22:9F:AF:1C:79:5E:B5:1F:F2:AA:D0:9C:74:74:7B"]
+    }
+  }
+]

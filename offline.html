@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chifbay</title>
+<style>
+body{margin:0;min-height:100vh;background:#040f1b;color:#fff;font:500 17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;justify-content:center;padding:32px 24px;box-sizing:border-box}
+img{width:150px;margin-bottom:44px}
+h1{font-size:30px;line-height:1.1;letter-spacing:-.03em;margin:0 0 12px}
+p{margin:0 0 28px;color:#c3d1dc}
+dl{margin:0 0 32px;border-top:1px solid #1d3346}
+div{border-bottom:1px solid #1d3346;padding:14px 0}
+dt{font-size:14px;color:#8fa5b6}
+dd{margin:2px 0 0;font-weight:600}
+a,button{display:block;width:100%;box-sizing:border-box;text-align:center;border-radius:999px;padding:16px;font:700 17px/1 inherit;font-family:inherit;text-decoration:none;margin-top:12px;cursor:pointer}
+a{background:#1565d8;color:#fff}
+button{background:none;color:#fff;border:1.5px solid #4a6175}
+</style>
+</head>
+<body>
+<img src="/assets/logo-white.png" alt="Chifbay">
+<h1 data-t="h">No internet</h1>
+<p data-t="p">Here is what you need for your trip.</p>
+<dl>
+<div><dt data-t="m">Meeting point</dt><dd>Marina do Funchal, <span data-t="c">Pontoon C</span></dd></div>
+<div><dt data-t="w">Be there</dt><dd data-t="b">15 minutes before departure</dd></div>
+</dl>
+<a href="tel:+351937200320"><span data-t="k">Call the skipper</span> +351 937 200 320</a>
+<button type="button" onclick="location.reload()" data-t="r">Try again</button>
+<script>
+var T={fr:{h:"Pas d'internet",p:"Voici l'essentiel pour votre sortie.",m:"Point de rendez-vous",c:"ponton C",w:"Arrivez",b:"15 minutes avant le départ",k:"Appeler le skipper",r:"Réessayer"},
+de:{h:"Kein Internet",p:"Das Wichtigste für Ihre Tour.",m:"Treffpunkt",c:"Steg C",w:"Seien Sie da",b:"15 Minuten vor der Abfahrt",k:"Skipper anrufen",r:"Erneut versuchen"},
+pt:{h:"Sem internet",p:"O essencial para o seu passeio.",m:"Ponto de encontro",c:"pontão C",w:"Chegue",b:"15 minutos antes da partida",k:"Ligar ao skipper",r:"Tentar de novo"},
+es:{h:"Sin internet",p:"Lo esencial para su salida.",m:"Punto de encuentro",c:"pontón C",w:"Llegue",b:"15 minutos antes de la salida",k:"Llamar al patrón",r:"Reintentar"},
+it:{h:"Senza internet",p:"L'essenziale per la vostra uscita.",m:"Punto d'incontro",c:"pontile C",w:"Arrivate",b:"15 minuti prima della partenza",k:"Chiamare lo skipper",r:"Riprova"}};
+var l=(location.pathname.match(/^\/(fr|de|pt|es|it)\//)||[])[1]||(navigator.language||"en").slice(0,2),t=T[l];
+if(t){document.documentElement.lang=l;document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t[e.getAttribute("data-t")];});}
+</script>
+</body>
+</html>

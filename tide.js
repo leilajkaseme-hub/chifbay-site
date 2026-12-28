@@ -883,4 +883,36 @@
     set();
     if (mq.addEventListener) mq.addEventListener("change", set);
   })();
+  /* ------------------------------------------------------------ Android app
+     The app on Google Play opens this site full screen at /?app=android
+     (code: apps/chifbay-android). There it gets a tab bar, no link to the
+     App Store, and an offline page. The website itself never sees this. */
+  (function () {
+    var on = false;
+    try {
+      if (/[?&]app=android\b/.test(location.search) || document.referrer.indexOf("android-app://com.chifandco.chifbay") === 0) sessionStorage.setItem("cb-app", "1");
+      on = sessionStorage.getItem("cb-app") === "1";
+    } catch (e) {}
+    if (!on) return;
+    root.classList.add("cb-app");
+    var W = {
+      en: ["Home", "Trips", "Book", "Marina", "Message"], fr: ["Accueil", "Sorties", "Réserver", "Marina", "Message"], de: ["Start", "Touren", "Buchen", "Marina", "Nachricht"],
+      pt: ["Início", "Passeios", "Reservar", "Marina", "Mensagem"], es: ["Inicio", "Salidas", "Reservar", "Marina", "Mensaje"], it: ["Home", "Uscite", "Prenota", "Marina", "Messaggio"]
+    }[LANG];
+    var b = LANG === "en" ? "/" : "/" + LANG + "/";
+    var I = [
+      '<path d="M4 11l8-7 8 7v8.500a1 1 0 0 1-1 1h-4.500V14h-5v6.500H5a1 1 0 0 1-1-1z"/>', '<path d="M3 14h18l-2.500 5H6zM8 14V9.500h6l2.600 4.500M10 9.500V6h5"/>',
+      '<rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/>', '<path d="M12 21s7-6 7-11.500a7 7 0 1 0-14 0C5 15 12 21 12 21z"/><circle cx="12" cy="9.600" r="2.500"/>',
+      '<path d="M4 19.500l1.300-3.800A8 8 0 1 1 8.400 18.600z"/>'
+    ];
+    var L = [b, b + "experiences", "/book", b + "#marina", "https://wa.me/351937200320"];
+    var here = location.pathname.replace(/\.html$/, ""), at = here === b || here + "/" === b ? 0 : /^\/(book|book-)/.test(here) ? 2 : /experiences|half-day|sunset-cruise|girao|faja/.test(here) ? 1 : -1;
+    var n = document.createElement("nav");
+    n.className = "cb-tabs"; n.setAttribute("aria-label", "App");
+    n.innerHTML = L.map(function (u, i) {
+      return '<a href="' + u + '"' + (i === at ? ' aria-current="page"' : "") + (i === 4 ? ' target="_blank" rel="noopener"' : "") + '><svg viewBox="0 0 24 24" aria-hidden="true">' + I[i] + "</svg><span>" + W[i] + "</span></a>";
+    }).join("");
+    document.body.appendChild(n);
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {});
+  })();
 })();
