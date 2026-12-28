@@ -642,6 +642,18 @@ h1 b,h2 b,h3 b,h1 strong,h2 strong{font-weight:900}
 
 .minc .mi-k,section.minc .mi-k,:root[data-theme="light"] .minc .mi-k{background:rgba(6,18,30,.62)!important;color:#f3dfb8!important;border:0;font-weight:700}
 
+/* booking pages: same white buttons, no mint, no gold slab */
+:root[data-theme="dark"] .bkcard,:root:not([data-theme="light"]) .bkcard[data-trip="day-trip"]{--acc:236,210,160}
+.bkbtn,.bkcard .bkbtn{background:#fff!important;color:#07131f!important;border:0;border-radius:999px;min-height:54px;font-family:var(--rs);font-weight:700;font-size:1.05rem;letter-spacing:-.015em;text-transform:none;box-shadow:none!important;transition:background .25s}
+.bkbtn:hover:not([disabled]){background:#ecd2a0!important;transform:none}
+.bkbtn[disabled]{opacity:.45}
+:root[data-theme="light"] .bkbtn{background:#0b1b29!important;color:#fff!important}:root[data-theme="light"] .bkbtn:hover:not([disabled]){background:#16324a!important}
+.bkseg.on,.bkcard .bkseg.on,.bkday.sel,.bktime.sel{background:#fff;color:#07131f;border-color:#fff;box-shadow:none}
+.bkday.sel *,.bktime.sel *{color:inherit}
+:root[data-theme="light"] .bkseg.on,:root[data-theme="light"] .bkcard .bkseg.on,:root[data-theme="light"] .bkday.sel,:root[data-theme="light"] .bktime.sel{background:#0b1b29;color:#fff;border-color:#0b1b29}
+.bkkick,.bkck,.bkfx,.bkfxest,.bkmaph,.bkmedge,.bkrtp,.bkcmeta,.bkdow,.bkcurpick span,.bkcdur,.bkseg b,.bk-dow span,.bk-side h4,.bk-note{letter-spacing:0!important;text-transform:none!important}
+.bkck,.bkcurpick span{font-size:.92rem;font-weight:700}
+
 /* New Year: the real show, three photos */
 .nye-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .nye-row figure{margin:0}
