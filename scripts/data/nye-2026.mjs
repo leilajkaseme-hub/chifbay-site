@@ -61,7 +61,7 @@ T.en = {
       "At midnight on 31 December, Funchal fires its New Year fireworks from points all around the bay at once. The city is built like an amphitheatre on the hills, so the show makes a full circle of light. It was once named the largest fireworks display in the world by Guinness World Records, and the island still treats the night as its biggest party of the year.",
       "On land, the seafront is packed from early evening and the streets close. From the boat you see the whole circle at once, with nobody in front of you, the colours doubled on the water and the ships in the harbour sounding their horns at midnight. Just a small group, two skippers and a table full of Madeiran food and drink.",
     ],
-    cap: "Funchal bay at midnight, seen from the sea",
+    cap: "Funchal bay at nightfall, seen from the sea",
   },
   plan: {
     label: "Your night", h2: "Hour by hour",

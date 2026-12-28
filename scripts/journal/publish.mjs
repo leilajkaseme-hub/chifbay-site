@@ -49,8 +49,12 @@ export function releaseLinks(slug) {
 
 /** The draft's date (ISO and long form) becomes `day`. */
 export function redate(html, from, day) {
+  // The dates the page shows and declares first: a draft can carry another day than its meta file.
+  html = html.replace(/(class="artmeta[^>]*>.*?<span>)\d{1,2} [A-Z][a-z]+ \d{4}(<\/span>)/s, (_, a, b) => a + longDate(day) + b);
+  html = html.replace(/("date(?:Published|Modified)":\s*")\d{4}-\d\d-\d\d/g, (_, a) => a + day)
+    .replace(/(property="article:(?:published|modified)_time" content=")\d{4}-\d\d-\d\d/g, (_, a) => a + day);
   if (!from || from === day) return html;
-  return html.split(from).join(day).split(longDate(from)).join(longDate(day));
+  return html.split(from).join(day).replace(new RegExp(`(?<!\\d)${longDate(from)}`, "g"), longDate(day));
 }
 
 /** Hero, share image and JSON-LD image point at the new photo; two photos go into the body. */
@@ -73,7 +77,7 @@ export function wireImages(html, files, alts) {
   return html;
 }
 
-const SPARE_HEROES = ["assets/journal/boat-deck-horizon-ginger-calm-sea-madeira", "assets/journal/madeira-autumn-calm-sea-soft-golden-light"];
+const SPARE_HEROES = ["assets/real/camara-coast", "assets/real/sun-path"];
 
 // Two posts a day since 4 Nov 2026 (Theo). The second one waits until SECOND_HOUR UTC, so the day's posts are spread out.
 // JOURNAL_PER_DAY and JOURNAL_HOUR (the current UTC hour) override both, for tests.
@@ -114,7 +118,7 @@ export function publish({ day = today(), log = console.log, perDay = Number(proc
   }
   if (!item.images) {
     // A writer may have named a hero the photo job has not made yet. Never publish a broken picture:
-    // use a ChatGPT photo that is already on the site until the real one exists.
+    // use one of our own real photos (assets/real) instead.
     const base = String(entry.heroImage ?? "").replace(/\.(jpe?g|webp)$/i, "");
     if (base && !existsSync(join(ROOT, `${base}.jpg`))) {
       const spare = SPARE_HEROES.find((b) => existsSync(join(ROOT, `${b}.jpg`)));

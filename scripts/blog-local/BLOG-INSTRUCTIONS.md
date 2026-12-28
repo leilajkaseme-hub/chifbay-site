@@ -25,8 +25,10 @@ are in `/posts/` and are written in English.
 ## Steps
 1. Run `date +%F` to get today's date (YYYY-MM-DD).
 2. Read `posts/posts.json` — note the recent titles and categories so you do NOT repeat a topic.
-3. Read `assets/blog-manifest.json` — pick ONE image whose `tags` fit your topic. Avoid the
-   `heroImage` used by the 2 most recent posts.
+3. Top picture: ONLY a real photo, never an AI picture (Theo, 28 Dec 2026: "all images that look ai have to be changed").
+   Use our own photos in `assets/real/` (the file names say what they show), not one of the 2 most recent posts.
+   A place, a dish or an animal we have no photo of: a real one from Wikimedia Commons, with the author and the
+   licence after the read time, like the other stories (`class="pcred"`).
 4. Choose a topic that brings customers, not only readers (Theo, 23 Dec 2026). Blog posts on food, plants and
    history brought 95% of the Google clicks and about 1% of those readers opened a booking page. Out of every
    5 posts: 2 honest comparisons (A or B, for someone about to choose), 1 "best X in Y" (a real shortlist with
@@ -74,8 +76,8 @@ are in `/posts/` and are written in English.
    (no `.html`: the canonical URL of every post is without it, and the sitemap must match).
 
 ## Publish
-10. Do **NOT** commit or push. Leave the new files as they are — a later pipeline
-    step generates AI images for this post, then commits and pushes everything together.
+10. Do **NOT** commit or push. Leave the new files as they are: a later step
+    commits and pushes everything together. No picture is generated.
 11. Print one line: `WRITTEN: <title> (<slug>)`.
 
 ## Rules

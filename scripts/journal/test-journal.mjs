@@ -142,10 +142,10 @@ check("a hero file that does not exist yet is swapped for a spare photo, never l
   writeFileSync(join(q, "meta.json"), JSON.stringify(m));
   writeFileSync(join(q, "post.draft"), readFileSync(join(q, "post.draft"), "utf8").replace(model.heroImage.replace(/\.\w+$/, ""), "assets/journal/ghost-hero-hero"));
   mkdirSync(join(dir, "assets/journal"), { recursive: true });
-  cpSync(join(ROOT, "assets/journal/boat-deck-horizon-ginger-calm-sea-madeira.jpg"), join(dir, "assets/journal/boat-deck-horizon-ginger-calm-sea-madeira.jpg"));
+  cpSync(join(ROOT, "assets/real/camara-coast.jpg"), join(dir, "assets/real/camara-coast.jpg"));
   const r = run(dir, "2026-10-20");
   assert.match(r.stdout, /PUBLISHED ghost-hero/);
-  assert.equal(JSON.parse(readFileSync(join(dir, "posts/posts.json"), "utf8"))[0].heroImage, "assets/journal/boat-deck-horizon-ginger-calm-sea-madeira.jpg");
+  assert.equal(JSON.parse(readFileSync(join(dir, "posts/posts.json"), "utf8"))[0].heroImage, "assets/real/camara-coast.jpg");
   assert.ok(!readFileSync(join(dir, "posts/ghost-hero.html"), "utf8").includes("ghost-hero-hero"));
 });
 

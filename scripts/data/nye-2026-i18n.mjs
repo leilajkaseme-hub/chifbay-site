@@ -27,7 +27,7 @@ const fr = {
       "À minuit le 31 décembre, Funchal tire son feu d'artifice du Nouvel An depuis des points tout autour de la baie en même temps. La ville est construite en amphithéâtre sur les collines, alors le spectacle forme un cercle complet de lumière. Il a été reconnu un jour comme le plus grand feu d'artifice du monde par le Guinness World Records, et l'île en fait toujours sa plus grande fête de l'année.",
       "À terre, le front de mer est plein dès le début de soirée et les rues ferment. Depuis le bateau, vous voyez tout le cercle d'un coup, sans personne devant vous, les couleurs doublées sur l'eau et les navires du port qui sonnent leurs cornes à minuit. Juste un petit groupe, deux skippers et une table pleine de bonnes choses de Madère.",
     ],
-    cap: "La baie de Funchal à minuit, vue de la mer",
+    cap: "La baie de Funchal à la tombée de la nuit, vue de la mer",
   },
   plan: {
     label: "Votre soirée", h2: "Heure par heure",
@@ -137,7 +137,7 @@ const de = {
       "Um Mitternacht am 31. Dezember zündet Funchal sein Silvesterfeuerwerk gleichzeitig an vielen Punkten rund um die Bucht. Die Stadt liegt wie ein Amphitheater an den Hängen, deshalb wird die Show zu einem ganzen Kreis aus Licht. Das Guinness-Buch der Rekorde nannte es einmal das größte Feuerwerk der Welt, und die Insel feiert diese Nacht bis heute als größtes Fest des Jahres.",
       "An Land ist die Uferpromenade schon am frühen Abend voll, und die Straßen werden gesperrt. Vom Boot aus sehen Sie den ganzen Kreis auf einmal, niemand steht vor Ihnen, die Farben spiegeln sich im Wasser, und um Mitternacht lassen die Schiffe im Hafen ihre Hörner ertönen. Nur eine kleine Gruppe, zwei Skipper und ein Tisch voller madeirischer Speisen und Getränke.",
     ],
-    cap: "Die Bucht von Funchal um Mitternacht, vom Meer aus",
+    cap: "Die Bucht von Funchal bei Einbruch der Nacht, vom Meer aus",
   },
   plan: {
     label: "Ihre Nacht", h2: "Stunde für Stunde",
@@ -247,7 +247,7 @@ const pt = {
       "À meia-noite de 31 de dezembro, o Funchal lança o fogo de artifício de fim de ano a partir de pontos à volta de toda a baía ao mesmo tempo. A cidade é um anfiteatro nas encostas, por isso o espetáculo faz um círculo completo de luz. Já foi considerado pelo Guinness World Records o maior espetáculo de fogo de artifício do mundo, e a ilha continua a viver esta noite como a maior festa do ano.",
       "Em terra, a marginal enche logo ao início da noite e as ruas fecham. Do barco vê o círculo inteiro de uma vez, sem ninguém à frente, as cores refletidas na água e os navios no porto a tocar as buzinas à meia-noite. Só um grupo pequeno, dois skippers e uma mesa cheia de comida e bebida da Madeira.",
     ],
-    cap: "A baía do Funchal à meia-noite, vista do mar",
+    cap: "A baía do Funchal ao cair da noite, vista do mar",
   },
   plan: {
     label: "A sua noite", h2: "Hora a hora",
@@ -357,7 +357,7 @@ const es = {
       "A medianoche del 31 de diciembre, Funchal lanza sus fuegos artificiales de Año Nuevo desde puntos de toda la bahía a la vez. La ciudad está construida como un anfiteatro en las colinas, así que el espectáculo forma un círculo completo de luz. Guinness World Records llegó a nombrarlo el mayor espectáculo de fuegos artificiales del mundo, y la isla sigue viviendo esta noche como su mayor fiesta del año.",
       "En tierra, el paseo marítimo se llena desde primera hora de la noche y se cortan las calles. Desde el barco se ve el círculo entero de una vez, sin nadie delante, los colores reflejados en el agua y los barcos del puerto haciendo sonar sus sirenas a medianoche. Solo un grupo pequeño, dos patrones y una mesa llena de comida y bebida de Madeira.",
     ],
-    cap: "La bahía de Funchal a medianoche, vista desde el mar",
+    cap: "La bahía de Funchal al anochecer, vista desde el mar",
   },
   plan: {
     label: "Su noche", h2: "Hora a hora",
@@ -467,7 +467,7 @@ const it = {
       "A mezzanotte del 31 dicembre, Funchal accende i suoi fuochi di Capodanno da punti tutto intorno alla baia nello stesso momento. La città è costruita ad anfiteatro sulle colline, così lo spettacolo forma un cerchio completo di luce. Il Guinness World Records lo ha nominato un tempo il più grande spettacolo pirotecnico del mondo, e l'isola vive ancora questa notte come la festa più grande dell'anno.",
       "A terra il lungomare si riempie già in prima serata e le strade chiudono. Dalla barca vedete tutto il cerchio insieme, senza nessuno davanti, i colori riflessi sull'acqua e le navi nel porto che suonano le sirene a mezzanotte. Solo un piccolo gruppo, due skipper e una tavola piena di cibo e bevande di Madeira.",
     ],
-    cap: "La baia di Funchal a mezzanotte, vista dal mare",
+    cap: "La baia di Funchal al calar della notte, vista dal mare",
   },
   plan: {
     label: "La vostra notte", h2: "Ora per ora",
