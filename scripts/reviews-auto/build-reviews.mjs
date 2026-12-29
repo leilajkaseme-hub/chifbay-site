@@ -295,7 +295,7 @@ async function main() {
   const perSource = Object.fromEntries(Object.keys(written).map((k) => [k, written[k] + (quiet[k]?.count || 0)]));
   const count = Object.values(perSource).reduce((s, n) => s + n, 0);
   const ratingSum = all.reduce((s, r) => s + (r.rating || 0), 0) + Object.values(quiet).reduce((s, q) => s + q.count * q.rating, 0);
-  const aggregate = { rating: count ? Math.round((ratingSum / count) * 10) / 10 : 0, count, withComment: all.length, bySource: perSource };
+  const aggregate = { rating: count ? Math.round((ratingSum / count) * 10) / 10 : 0, count, withComment: all.length };
 
   // Reuse the previous updatedAt when the review content is byte-identical —
   // otherwise this timestamp alone would make reviews.json diff on every

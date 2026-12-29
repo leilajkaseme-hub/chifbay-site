@@ -14,7 +14,7 @@
 
 ### Address & Links
 * **Address:** Marina do Funchal, Pontoon C, 9000-055 Funchal, Madeira, Portugal
-* **Coordinates:** 32.6463° N, 16.9110° W
+* **Coordinates:** 32.6442° N, 16.9165° W
 * **Website URL:** `https://chifbay.com/?utm_source=google_business&utm_medium=organic`
 * **Booking / Appointment Link:** `https://chifbay.com/book.html`
 * **Phone / WhatsApp:** `+351 937 200 320`
@@ -155,7 +155,7 @@ Muito obrigado e continuação de uma excelente estadia na Madeira!
 
 As soon as the review email arrives from Apple:
 1. **Log in:** [businessconnect.apple.com](https://businessconnect.apple.com)
-2. **Confirm Pin:** Place exactly on **Marina do Funchal, Pontoon C** (`32.6463, -16.9110`).
+2. **Confirm Pin:** Place exactly on **Marina do Funchal, Pontoon C** (`32.6442, -16.9165`).
 3. **Primary Category:** `Boat Tour Agency`
 4. **Action Link:** Add **"Book"** pointing to `https://chifbay.com/book.html`.
 5. **Photo Upload:** Upload 5–10 photos from `Google Drive > PUBLISH` (boat bow, drone overhead, Fajã dos Padres cove, sunset toast).

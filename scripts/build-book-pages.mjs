@@ -323,7 +323,7 @@ ${productSchema(p)}
       </div>
     </div>
     <div class="fbot">
-      <span class="fcr">32.6463 N - 16.9110 W - (c) <span id="yr">2026</span> Chifbay - Madeira, Portugal</span>
+      <span class="fcr">32.6442 N - 16.9165 W - (c) <span id="yr">2026</span> Chifbay - Madeira, Portugal</span>
       <span class="fcr">Funchal Marina - Built for the Atlantic</span>
     </div>
   </div>

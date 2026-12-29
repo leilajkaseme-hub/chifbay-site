@@ -771,44 +771,7 @@
     top(); addEventListener("scroll", top, { passive: true });
   })();
 
-  // The boat: numbered points on the real drone photo. Tap a number: the photo comes closer and the words under it change
-  // in place, so they are always on screen (Theo, 28 Dec 2026). On wide screens the list beside the photo does the same.
-  $$(".t-boat").forEach(function (b) {
-    var fig = b.querySelector(".t-bfig"), zoom = b.querySelector(".t-bzoom"), items = $$(".t-hs", b), notes = $$(".t-bnote", b), now = -1;
-    if (!fig || !zoom || !items.length) return;
-    var L = { en: ["Tap a number", "The photo comes closer and tells you what it is.", "Next"], fr: ["Touchez un numéro", "La photo s'approche et vous dit ce que c'est.", "Suivant"],
-      de: ["Tippen Sie auf eine Zahl", "Das Foto kommt näher und sagt, was es ist.", "Weiter"], pt: ["Toque num número", "A fotografia aproxima-se e diz o que é.", "Seguinte"],
-      es: ["Toca un número", "La foto se acerca y te dice qué es.", "Siguiente"], it: ["Tocca un numero", "La foto si avvicina e dice che cos'è.", "Avanti"] };
-    var T = L[(document.documentElement.lang || "en").slice(0, 2)] || L.en;
-    var say = document.createElement("div"); say.className = "t-bsay";
-    say.innerHTML = '<div aria-live="polite"><div class="w"><p><b></b></p><p class="d"></p></div></div><button type="button" class="t-bnx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>';
-    fig.appendChild(say); say.lastChild.setAttribute("aria-label", T[2]);
-    function words(i) {
-      var w = say.querySelector(".w"), t = w.querySelector("b"), n = notes[i];
-      t.textContent = n ? n.querySelector("h3").textContent : T[0]; w.querySelector(".d").textContent = n ? n.querySelector("p").textContent : T[1];
-      if (n) { var k = document.createElement("i"); k.textContent = i + 1; t.insertBefore(k, t.firstChild); }
-      w.style.animation = "none"; void w.offsetWidth; w.style.animation = "";
-    }
-    function mark(i) {
-      items.forEach(function (x, k) { x.classList.toggle("on", k === i); x.setAttribute("aria-pressed", String(k === i)); });
-      notes.forEach(function (x, k) { x.classList.toggle("on", k === i); });
-    }
-    function pick(i) {
-      if (i === now) i = -1;                                     // the same number again: back to the whole boat
-      now = i; mark(i); words(i);
-      if (i < 0) { zoom.style.transform = "none"; zoom.style.setProperty("--k", 1); return; }
-      var k = 1.8, x = parseFloat(items[i].style.left), y = parseFloat(items[i].style.top), at = function (v) { return Math.max(100 - 100 * k, Math.min(0, 50 - v * k)); };
-      zoom.style.transform = "translate(" + at(x) + "%," + at(y) + "%) scale(" + k + ")"; zoom.style.setProperty("--k", (1 / k).toFixed(3));
-    }
-    items.forEach(function (x, i) { x.addEventListener("click", function () { pick(i); }); });
-    say.lastChild.addEventListener("click", function () { pick((now + 1) % items.length); });
-    notes.forEach(function (x, i) {
-      x.addEventListener("click", function () { pick(i); });
-      x.addEventListener("mouseenter", function () { if (now < 0) mark(i); });
-      x.addEventListener("mouseleave", function () { if (now < 0) mark(-1); });
-    });
-    mark(-1); words(-1);
-  });
+  // The boat in 3D has its own file: assets/boat3d/boat3d.js (29 Dec 2026).
 
   /* ---------------------------------------- hero video: pause control
      A visible button to stop the video (WCAG 2.2.2), the video never runs

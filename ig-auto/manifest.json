@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T18:11:56.433Z",
+ "generated_at": "2026-12-27T12:01:34.712Z",
  "items": [
   {
    "id": "r15-daytrip",
@@ -612,6 +612,48 @@
     "at": "2026-10-20T15:09:33"
    },
    "posted": false
+  },
+  {
+   "id": "cal-2026-12-28-post-06",
+   "kind": "feed",
+   "media": "video",
+   "caption": "Swim stop in Madeira, seen from above.\n\nOn the Day Trip we stop below the cliffs of Fajã dos Padres. Swim, float, take a paddle board, or do nothing at all.\n\nSend this to the friend who jumps first.\n\nDay Trip on chifbay.com, link in bio.",
+   "hashtags": [
+    "#madeira",
+    "#swimming",
+    "#paddleboard",
+    "#fajadospadres",
+    "#boattrip"
+   ],
+   "cover": "https://chifbay-ig-media.pages.dev/cal-2026-12-28-post-06.jpg",
+   "video": "https://chifbay-ig-media.pages.dev/cal-2026-12-28-post-06.mp4",
+   "slides": [],
+   "plan_index": null,
+   "set": null,
+   "alt": null,
+   "title": null,
+   "template": null,
+   "priority": null,
+   "created": "2026-12-14T12:00:00.000Z"
+  },
+  {
+   "id": "cal-2026-12-28-story",
+   "kind": "story",
+   "media": "photo",
+   "caption": "",
+   "hashtags": [],
+   "cover": "https://chifbay-ig-media.pages.dev/cal-2026-12-28-story.jpg",
+   "video": null,
+   "slides": [
+    "https://chifbay-ig-media.pages.dev/cal-2026-12-28-story.jpg"
+   ],
+   "plan_index": null,
+   "set": null,
+   "alt": null,
+   "title": null,
+   "template": null,
+   "priority": null,
+   "created": "2026-12-14T12:00:00.000Z"
   },
   {
    "id": "cal-2026-12-29-story",

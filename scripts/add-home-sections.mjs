@@ -199,7 +199,7 @@ function sections(t) {
           </li>
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18-2.6-2.6-2.6-15.4 0-18z"/></svg>
-            <div><span>${esc(t.lCoord)}</span>32.6463° N · 16.9110° W</div>
+            <div><span>${esc(t.lCoord)}</span>32.6442° N · 16.9165° W</div>
           </li>
         </ul>
         <a class="btn btn-g" href="${MAPS_LINK}" target="_blank" rel="noopener">${esc(t.openMaps)}
