@@ -51,7 +51,7 @@ const LANGS = {
     leaveReview: "Leave a review",
     ourReviews: "Our reviews",
     privacy: "Privacy Policy",
-    fbot1: "32.6442° N · 16.9165° W — © <span id=\"yr\">2026</span> Chifbay · Licensed maritime tourism operator · Madeira, Portugal",
+    fbot1: "32.6463° N · 16.9110° W — © <span id=\"yr\">2026</span> Chifbay · Licensed maritime tourism operator · Madeira, Portugal",
     fbot2: "Funchal Marina · Built for the Atlantic",
   },
   fr: {
@@ -65,7 +65,7 @@ const LANGS = {
     leaveReview: "Laisser un avis",
     ourReviews: "Nos avis",
     privacy: "Politique de confidentialité",
-    fbot1: "32.6442° N · 16.9165° W — © <span id=\"yr\">2026</span> Chifbay · Opérateur de tourisme maritime agréé · Madère, Portugal",
+    fbot1: "32.6463° N · 16.9110° W — © <span id=\"yr\">2026</span> Chifbay · Opérateur de tourisme maritime agréé · Madère, Portugal",
     fbot2: "Marina de Funchal · Conçu pour l'Atlantique",
   },
   de: {
@@ -79,7 +79,7 @@ const LANGS = {
     leaveReview: "Bewertung schreiben",
     ourReviews: "Unsere Bewertungen",
     privacy: "Datenschutz",
-    fbot1: "32.6442° N · 16.9165° W — © <span id=\"yr\">2026</span> Chifbay · Lizenzierter Anbieter für maritimen Tourismus · Madeira, Portugal",
+    fbot1: "32.6463° N · 16.9110° W — © <span id=\"yr\">2026</span> Chifbay · Lizenzierter Anbieter für maritimen Tourismus · Madeira, Portugal",
     fbot2: "Marina do Funchal · Gebaut für den Atlantik",
   },
   es: {
@@ -93,7 +93,7 @@ const LANGS = {
     leaveReview: "Dejar una opinión",
     ourReviews: "Nuestras opiniones",
     privacy: "Política de Privacidad",
-    fbot1: "32.6442° N · 16.9165° W — © <span id=\"yr\">2026</span> Chifbay · Operador turístico marítimo con licencia · Madeira, Portugal",
+    fbot1: "32.6463° N · 16.9110° W — © <span id=\"yr\">2026</span> Chifbay · Operador turístico marítimo con licencia · Madeira, Portugal",
     fbot2: "Marina de Funchal · Construido para el Atlántico",
   },
   it: {
@@ -107,7 +107,7 @@ const LANGS = {
     leaveReview: "Lascia una recensione",
     ourReviews: "Le nostre recensioni",
     privacy: "Informativa sulla Privacy",
-    fbot1: "32.6442° N · 16.9165° W — © <span id=\"yr\">2026</span> Chifbay · Operatore turistico marittimo autorizzato · Madeira, Portogallo",
+    fbot1: "32.6463° N · 16.9110° W — © <span id=\"yr\">2026</span> Chifbay · Operatore turistico marittimo autorizzato · Madeira, Portogallo",
     fbot2: "Marina di Funchal · Costruita per l'Atlantico",
   },
   pt: {
@@ -121,7 +121,7 @@ const LANGS = {
     leaveReview: "Deixar avaliação",
     ourReviews: "As nossas avaliações",
     privacy: "Política de Privacidade",
-    fbot1: "32.6442° N · 16.9165° W — © <span id=\"yr\">2026</span> Chifbay · Operador de turismo marítimo licenciado · Madeira, Portugal",
+    fbot1: "32.6463° N · 16.9110° W — © <span id=\"yr\">2026</span> Chifbay · Operador de turismo marítimo licenciado · Madeira, Portugal",
     fbot2: "Marina do Funchal · Construído para o Atlântico",
   },
 };
