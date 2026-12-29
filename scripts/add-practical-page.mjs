@@ -192,7 +192,7 @@ function main(t, lang) {
         <div class="eyebrow">${esc(t.meetK)}</div>
         <h2>${esc(t.meetH)}</h2>
         <p>${esc(t.meetP)}</p>
-        <p class="t-paddr">Marina do Funchal, 9000-055 Funchal, Madeira, Portugal · 32.6442° N, 16.9165° W</p>
+        <p class="t-paddr">Marina do Funchal, 9000-055 Funchal, Madeira, Portugal · 32.6463° N, 16.9110° W</p>
         <a class="btn btn-g" href="${MAPS}" target="_blank" rel="noopener">${esc(t.maps)}</a>
       </article>
       <article class="t-pcard t-pwide rv">
