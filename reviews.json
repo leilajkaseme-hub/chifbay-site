@@ -3,7 +3,12 @@
   "aggregate": {
     "rating": 5,
     "count": 71,
-    "withComment": 59
+    "withComment": 59,
+    "bySource": {
+      "google": 38,
+      "getyourguide": 17,
+      "tripadvisor": 16
+    }
   },
   "reviews": [
     {
