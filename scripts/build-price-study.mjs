@@ -313,7 +313,7 @@ ${datasetJson}
 <body>
 
 <nav id="nav"><div class="wrap ni">
-  <a class="logo" href="/"><img decoding="async" src="../assets/logo-white.png" alt="Chifbay — private boat tours in Madeira, Funchal"></a>
+  <a class="logo" href="/"><img decoding="async" src="../assets/logo-white.png" alt="Chifbay"></a>
   <nav class="nl">
     <a href="/">Home</a>
     <a href="../experiences.html">Experiences</a>
