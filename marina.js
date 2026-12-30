@@ -147,13 +147,13 @@
   });
 })();
 
-/* Cabo Girão: the wide picture slides from the cliff to the boat while its section crosses the screen (29 Dec 2026) */
+/* Cabo Girão: our own drone film, half speed. It plays only while it is on the screen (30 Dec 2026, was a picture moved by the scroll). */
 (function () {
-  var s = document.querySelector(".bleed.girao"), i = s && s.querySelector(".im img"); if (!i) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { s.style.setProperty("--w", s.clientWidth + "px"); return; }
-  var on = false, wait = false;
-  function go() { wait = false; var b = s.getBoundingClientRect(), h = innerHeight, p = (h * .75 - b.top) / (b.height + h * .35); p = Math.max(0, Math.min(1, p)); s.style.setProperty("--w", s.clientWidth + "px"); s.style.setProperty("--pan", (p * p * (3 - 2 * p)).toFixed(4)); }
-  function ask() { if (on && !wait) { wait = true; requestAnimationFrame(go); } }
-  new IntersectionObserver(function (e) { on = e[0].isIntersecting; ask(); }, { rootMargin: "20%" }).observe(s);
-  addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); go();
+  var v = document.querySelector(".girao video.gv"); if (!v || !window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  v.muted = true; v.addEventListener("playing", function () { v.classList.add("on"); });
+  new IntersectionObserver(function (e) {
+    if (!e[e.length - 1].isIntersecting) { if (v.src) v.pause(); return; }
+    if (!v.src) v.src = v.getAttribute(matchMedia("(max-width:860px)").matches ? "data-phone" : "data-src");
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }, { rootMargin: "300px 0px" }).observe(v);
 })();

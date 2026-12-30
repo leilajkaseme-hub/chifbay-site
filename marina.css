@@ -687,7 +687,7 @@ h1 b,h2 b,h3 b,h1 strong,h2 strong{font-weight:900}
 /* Cabo Girão: one wide real picture (4K drone), the view slides along the wall to our boat while the page scrolls */
 .atlas .bleed.girao{height:min(100svh,940px);min-height:660px;align-items:flex-start;background:#071a2e}
 .atlas .bleed.girao .im{inset:0;height:100%;background:none;overflow:hidden}
-.bleed.girao .im img{position:absolute;left:0;top:0;height:100%;width:auto;min-width:100%;max-width:none;object-fit:cover;transform:translate3d(calc((var(--w,100vw) - 100%)*var(--pan,.8)),0,0);will-change:transform}
+.bleed.girao .im img,.bleed.girao .im video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}.bleed.girao .im video{opacity:0;transition:opacity .5s}.bleed.girao .im video.on{opacity:1}
 .atlas .bleed.girao .ov{background:linear-gradient(90deg,rgba(4,17,33,.82) 0%,rgba(4,17,33,.6) 34%,rgba(4,17,33,0) 66%),linear-gradient(0deg,rgba(4,17,33,.35),rgba(4,17,33,0) 22%)}
 .atlas .bleed.girao .bc{padding-top:clamp(64px,13vh,132px);padding-bottom:0}
 .atlas .bleed.girao .lead{max-width:44ch;color:rgba(255,255,255,.9)}
@@ -783,3 +783,9 @@ html .fappg img,html .fapp .fappb img,html .fg5 .fc-app .fappb img{width:148px;h
 .fappg.soon img{opacity:.62}.fappg em{display:block;font:500 .84rem/1.3 var(--rs);font-style:normal;color:var(--muted);margin-top:6px}
 .cb-app .fappg{display:none!important}
 @media(max-width:600px){html[lang^="de"] .annc,html[lang^="de"] .atlas .annc{font-size:.6rem}}
+
+/* photo and film cards: no thin line around them (Theo, 30 Dec 2026). The picture behind was drawn again under the 1 px border. */
+.minc .mi,section.minc .mi,.exc,.atlas .exc{border:0;background-origin:border-box}
+.minc .mi video,.minc .mi .mi-shots{inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px)}
+/* the small line above "Cabo Girão" was dark blue on dark blue */
+.bleed.girao .chead,.bleed.girao .chead *{color:rgba(255,255,255,.86)!important}

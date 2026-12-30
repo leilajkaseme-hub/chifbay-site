@@ -1,5 +1,5 @@
 /* Chifbay home page: our own map of the Funchal seafront (29 Dec 2026, Theo: « clean af, very aesthetic »).
-   Drawn by map-funchal/build.py from OpenStreetMap, in the blue and cream of our Instagram. One file of ours, no outside tiles.
+   Drawn by map-funchal/build.py from OpenStreetMap, in the blue and cream of our Instagram. One file of ours, no outside tiles. The credit OpenStreetMap asks for is on the legal notice page (30 Dec 2026).
    Leaflet only moves it: drag, + and -, pinch. The wheel keeps scrolling the page. */
 (function () {
   var box = document.getElementById("mapBox"), stub = document.getElementById("mapStub"), btn = document.getElementById("mapLoad");
@@ -26,8 +26,7 @@
   function draw(txt) {
     if (stub) stub.remove();
     var c = document.createElement("div"); c.className = "fm-map"; box.appendChild(c); box.classList.add("fm-on");
-    var map = L.map(c, { zoomControl: false, scrollWheelZoom: false, zoomSnap: .25, zoomDelta: .75, maxZoom: 18.5, attributionControl: true, maxBoundsViscosity: 1 });
-    map.attributionControl.setPrefix(false).addAttribution('&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>');
+    var map = L.map(c, { zoomControl: false, scrollWheelZoom: false, zoomSnap: .25, zoomDelta: .75, maxZoom: 18.5, attributionControl: false, maxBoundsViscosity: 1 });
     L.control.zoom({ position: "topright" }).addTo(map);
     var svg = new DOMParser().parseFromString(txt, "image/svg+xml").documentElement, B = L.latLngBounds(SW, NE);
     L.svgOverlay(document.importNode(svg, true), B, { interactive: false }).addTo(map);
