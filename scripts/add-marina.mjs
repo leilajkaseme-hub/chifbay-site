@@ -50,8 +50,8 @@ for (const rel of pages()) {
     h = h.replace(`\n${CSS}`, "").replace(CSS, "").replace(`\n${JS}`, "").replace(JS, "");
   } else {
     h = h.replace(FONTSHARE, "");
-    if (!h.includes(CSS)) h = h.replace(/<\/head>/i, `${CSS}\n</head>`);
-    if (!h.includes(JS)) h = h.replace(/<\/body>/i, `${JS}\n</body>`);
+    if (!/\/marina\.min\.css/.test(h)) h = h.replace(/<\/head>/i, `${CSS}\n</head>`);
+    if (!/\/marina\.min\.js/.test(h)) h = h.replace(/<\/body>/i, `${JS}\n</body>`);
   }
   if (h !== before) { changed++; if (WRITE || UNDO) writeFileSync(abs, h); }
 }
