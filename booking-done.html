@@ -44,6 +44,16 @@
   @media (max-width:520px){ .dnwa{display:flex;width:100%;padding:17px 18px} }
   .dnback{display:inline-block;margin-top:18px;font-size:14.5px;opacity:.55;
   color:inherit;text-decoration:underline}
+  /* The ticket for the phone (Apple Wallet, Google Wallet), right under the booking card. */
+  .dntk{margin-top:18px;padding:22px;border-radius:13px;text-align:left;
+  background:rgba(var(--edge-rgb),.04);border:1px solid rgba(var(--edge-rgb),.11)}
+  .dntkh{margin:0 0 6px;font-size:18px;font-weight:650}
+  .dntkp{margin:0 0 16px;font-size:14.5px;opacity:.7;line-height:1.6}
+  .dntkb{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:50px;padding:0 24px;
+  border-radius:11px;background:#06121e;border:1px solid rgba(255,255,255,.22);color:#fff;font-weight:600;font-size:16px;text-decoration:none}
+  .dntkb svg{width:22px;height:22px;flex:0 0 22px;fill:none;stroke:#e0be7a;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .dntkg,.dntkg img{display:inline-block;vertical-align:top}
+  @media (max-width:520px){ .dntkb{width:100%} }
 .dnsub a{color:var(--teal,#e0be7a)}
 .dntest{margin:0 0 18px;padding:10px 14px;border-radius:10px;font-size:13px;letter-spacing:.04em;
   background:rgba(212,84,84,.12);border:1px solid rgba(212,84,84,.45);color:#ffc9c9}
@@ -71,6 +81,8 @@
   var id = qs.get("session_id");
   // A booking made without paying (since 21 Nov 2026): ?booking=<id>&date=<day>.
   var freeId = qs.get("booking"), freeDate = qs.get("date");
+  // Opened from the confirmation mail to get the ticket: the same page, but not a new sale.
+  var ticketOnly = qs.get("ticket") === "1";
   var body = document.getElementById("dnbody");
   if (!id && !(freeId && freeDate)) { location.replace("/book.html"); return; }
   if (!id) id = freeId;
@@ -86,13 +98,16 @@
         .then(function (r) { return r.json(); })
         .then(function (res) {
           // Same shape as a paid session, so the page below draws both.
-          return { paid: !!res.booked, free: true, email: res.email, amount: res.total || 0,
-                   onBoard: res.total || 0, currency: res.currency, test: res.test, booking: res.booking, code: res.code };
+          // A deposit paid online: only the rest is paid on board.
+          var dep = res.paid || 0, total = res.total || 0;
+          return { paid: !!res.booked, free: !dep, email: res.email, amount: dep || total, balance: dep ? total - dep : 0,
+                   onBoard: total, currency: res.currency, test: res.test, booking: res.booking, code: res.code,
+                   wallet: res.wallet };
         })
     : fetch(window.CHIFBAY_API + "/v1/session?id=" + encodeURIComponent(id)).then(function (r) { return r.json(); });
   ask
     .then(function (res) {
-      if (!res.paid && res.free) {
+      if (!res.paid && freeDate) {
         body.innerHTML =
           '<h1 class="dnh">We could not find this booking</h1>' +
           '<p class="dnsub">If you just booked, check your email for the confirmation, or ' +
@@ -161,7 +176,8 @@
       }
       // Deferred tracking scripts finish before DOMContentLoaded. A fast
       // session response must not mark a purchase sent before they are ready.
-      if (window.cbTrack || document.readyState === "complete") trackPurchase();
+      if (ticketOnly) { /* counted the day it was booked */ }
+      else if (window.cbTrack || document.readyState === "complete") trackPurchase();
       else document.addEventListener("DOMContentLoaded", trackPurchase, { once: true });
 
       // Le numero WhatsApp de Chifbay, celui deja affiche partout sur le site.
@@ -173,6 +189,27 @@
         if (bk.guests) bits.push("Guests: " + bk.guests + ".");
         if (bk.name) bits.push("Name: " + bk.name + ".");
         return "https://wa.me/351937200320?text=" + encodeURIComponent(bits.join(" "));
+      }
+
+      // The ticket for the phone. An iPhone or a Mac gets the Apple ticket, an Android phone the Google one (or
+      // the Apple file, which Google Wallet can open too). Any other computer is told to open the mail on the
+      // phone: a ticket is of no use there. In English like the rest of this page; the ticket itself and the mail
+      // are in the language of the booking.
+      function ticketBox(w) {
+        if (!w) return "";
+        var ua = navigator.userAgent, apple = /iPhone|iPad|iPod|Macintosh/.test(ua), android = /Android/.test(ua);
+        var shows = "Keep it on your phone. It shows on the lock screen 3 hours before departure, like a boarding pass.";
+        var own = function (href, label) {
+          return '<a class="dntkb" href="' + esc(href) + '"><svg viewBox="0 0 24 24" aria-hidden="true">' +
+            '<path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14 6v2M14 11v2M14 16v2"/></svg>' + label + '</a>';
+        };
+        var text = "Your ticket is in the confirmation email. Open it on your phone to add it.", button = "";
+        if (apple && w.apple) { text = shows; button = own(w.apple, "Add to Apple Wallet"); }
+        else if (android && w.google) {
+          text = shows;
+          button = '<a class="dntkg" href="' + esc(w.google) + '"><img src="/assets/wallet/google-en.svg" width="181" height="50" alt="Add to Google Wallet"></a>';
+        } else if (android && w.apple) { text = "Your ticket for the trip, on your phone."; button = own(w.apple, "Save the ticket to my phone"); }
+        return '<div class="dntk"><p class="dntkh">Your ticket</p><p class="dntkp">' + text + '</p>' + button + '</div>';
       }
 
       var d = b.date ? new Date(b.date + "T00:00:00Z")
@@ -196,6 +233,7 @@
             : '<div class="dnrow"><span>' + (res.balance ? 'Deposit paid' : 'Paid') + '</span><span>€' + ((res.amount || 0) / 100).toFixed(0) + '</span></div>' +
               (res.balance ? '<div class="dnrow"><span>To pay on board</span><span>€' + (res.balance / 100).toFixed(0) + ', on the day</span></div>' : '')) +
         '</div>' +
+        ticketBox(res.wallet) +
         '<div class="dnwabox">' +
         '<p class="dnwahead">Say hello, and we will look after the rest</p>' +
         '<p class="dnwawhy">A question, a birthday on board, someone who cannot swim, ' +
