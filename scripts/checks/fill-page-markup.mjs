@@ -109,7 +109,7 @@ for (const page of PAGES) {
 
     // 1. le partage: sans og:title, un lien colle dans WhatsApp sort nu
     if (!prop(h, "og:title")) {
-      const enOg = prop(en, "og:image") || "https://chifbay.com/assets/og.jpg";
+      const enOg = prop(en, "og:image") || "https://chifbay.com/assets/serp/chifbay-coast.jpg";
       const og = [
         `<meta property="og:type" content="website"/>`,
         `<meta property="og:title" content="${title(h).replace(/"/g, "&quot;")}"/>`,
