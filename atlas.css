@@ -135,13 +135,8 @@ html.atlas body{background:var(--ink);color:var(--paper);font-weight:300;letter-
    without that ramp there is a hard horizontal seam at the fold.
    Legibility moves to a shadow on the text itself (below), which costs the
    picture nothing. */
-/* .hero is 100svh — the height with the browser bars showing. Once Safari
-   collapses its bars the window gets taller, the hero does not, and the next
-   section shows under it: that is the band of video below the copy with a hard
-   line across it. dvh tracks the height actually on screen, so the copy really
-   does sit on the bottom edge. svh stays as the fallback for browsers without
-   dvh. Only the video hero — the photo heroes are fine as they are. */
-.atlas .hero-v{height:100svh;height:100dvh}
+/* .hero is 100svh, the height with the browser bars showing, and it stays that size: with 100dvh (until 30 Dec 2026) the section grew
+   and its words slid down each time Safari hid its bars. */
 .atlas .hero-v .hov{background:linear-gradient(to bottom,
   rgba(var(--scrim-rgb),0) 0%,
   rgba(var(--scrim-rgb),0) 56%,

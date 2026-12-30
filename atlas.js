@@ -156,11 +156,9 @@
     },{threshold:.6}).observe(el);
   });
 
-  /* ---------- scroll-linked hero + parallax (rAF, in-view only) ---------- */
+  /* ---------- parallax (rAF, in-view only). The first section has none: it keeps its size and
+     leaves with the scroll like any page (Theo, 30 Dec 2026: « j'aime pas du tout cet effet-là ») ---------- */
   if(!reduce){
-    var heroMedia=document.querySelector('.hero-media .hbg, .hero-media .hvid');
-    var heroCopy=document.querySelector('.hero .hc');
-    var hero=document.querySelector('.hero');
     var paras=[].slice.call(document.querySelectorAll('[data-parallax]'));
     var ticking=false, vh=innerHeight;
 
@@ -169,16 +167,6 @@
 
     function frame(){
       ticking=false;
-      var y=scrollY;
-      // hero: media drifts down slowly, copy lifts + fades → arrival to exploration
-      if(hero){
-        var hr=hero.getBoundingClientRect();
-        if(hr.bottom>0 && hr.top<vh){
-          var p=Math.min(Math.max(-hr.top/hero.offsetHeight,0),1);
-          if(heroMedia) heroMedia.style.transform='translate3d(0,'+(p*7).toFixed(2)+'%,0) scale('+(1+p*0.06).toFixed(4)+')';
-          if(heroCopy){ heroCopy.style.transform='translate3d(0,'+(p*-46).toFixed(1)+'px,0)'; heroCopy.style.opacity=(1-p*1.15).toFixed(3); }
-        }
-      }
       // low-amplitude parallax (3–6%) on flagged background images, in view only
       if(!mobile){
         for(var i=0;i<paras.length;i++){
