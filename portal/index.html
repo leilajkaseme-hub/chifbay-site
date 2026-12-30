@@ -2,11 +2,22 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<!-- Clean link chifbay.com/portal: opens the owner portal on the booking API (Theo, 2 Nov 2026). Keeps ?query and #hash. -->
+<!-- The owner portal, shown full screen from portal.chifbay.com so the address stays chifbay.com/portal (Theo, 30 Dec 2026). See /portal/frame.js. -->
 <title>Portail Chifbay</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="refresh" content="0;url=https://chifbay-booking-api.chifandcopt.workers.dev/portal">
-<script>location.replace('https://chifbay-booking-api.chifandcopt.workers.dev/portal' + location.search + location.hash);</script>
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; frame-src https://portal.chifbay.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/assets/favicon.ico" sizes="any"> <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"> <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; visibility: hidden; }
+</style>
 </head>
-<body><a href="https://chifbay-booking-api.chifandcopt.workers.dev/portal">Portail Chifbay</a></body>
+<body>
+<iframe id="portal" title="Portail Chifbay" allow="clipboard-write"></iframe>
+<noscript><a href="https://portal.chifbay.com/portal">Portail Chifbay</a></noscript>
+<script src="/portal/frame.js?v=1"></script>
+</body>
 </html>
