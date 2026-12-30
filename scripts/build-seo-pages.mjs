@@ -706,6 +706,8 @@ PAGES.push({
 });
 
 // 7. New Year's Eve fireworks night, 31 Dec 2026 (scripts/data/nye-2026.mjs) --
+// 30 Dec 2026: do NOT rebuild this group (--only nye --write). The live pages have photos, FAQ icons and title
+// styles added by hand on 28 Dec that this script does not know. Change the text in both places.
 PAGES.push(...nyePages({ ed, timeline, faq, reserve, WA }));
 
 // 8. "Boat trips in Madeira" in the five other languages (scripts/data/guide-boat-trips.mjs), native, with the English guide

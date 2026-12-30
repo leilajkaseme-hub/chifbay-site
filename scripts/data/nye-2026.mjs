@@ -1,7 +1,7 @@
 // nye-2026.mjs: the New Year's Eve fireworks night, 31 December 2026.
 // 22:00 to 01:00 from Marina do Funchal, everything included.
 // Since 23 Dec 2026 (Theo): sold by the seat on a SHARED boat, 500 EUR per
-// person, 5 seats for sale out of 9. Since 25 Dec (Theo): 20% deposit on
+// person, 5 seats for sale. Since 25 Dec (Theo): 20% deposit on
 // Stripe, 100 EUR per seat, the rest on board.
 //
 // Read by build-seo-pages.mjs, which owns the page shell (menu, footer, head).
@@ -24,7 +24,7 @@ export const NYE = {
   seatPrice: 50000,        // cents, per person: must equal the quote
   seatDeposit: 10000,      // cents, per person, paid online: must equal the quote
   guests: 5,               // seats for sale (the API counts them)
-  // The text says "5 of 9" (Theo, 24 Dec 2026): 9 = the boat's limit, 7 guests + 2 skippers
+  // The text gives only the seats still free, read live; never the size of the boat (Theo, 30 Dec 2026)
   slug: "new-years-eve-fireworks-boat-madeira",
 };
 
@@ -42,18 +42,18 @@ const SEATS = '<span data-nye-left>…</span>';   // filled live by the page scr
 T.en = {
   price: "€500", perPerson: "€500 per person",
   title: "New Year's Eve Fireworks Boat Trip in Funchal, Madeira | Chifbay",
-  description: "Watch the Madeira New Year fireworks from the sea on 31 Dec 2026: €500 per person on a small shared boat with 9 seats, dinner and Champagne, 20% deposit.",
+  description: "Watch the Madeira New Year fireworks from the sea on 31 Dec 2026: €500 per person on a small shared boat, dinner and Champagne, 20% deposit.",
   heroAlt: "New Year's Eve fireworks over Funchal bay seen from a small boat, Madeira",
   badge: "One night only · 31 December 2026",
   h1: "New Year's Eve<br><em>fireworks by boat</em>",
-  hsub: "Watch the Madeira New Year fireworks from the middle of Funchal bay, on a small boat with 9 seats. You book your seat and share the night with a few other guests: three hours on the water, a Madeiran dinner on deck, Champagne at midnight and the whole night filmed in 360°.",
+  hsub: "Watch the Madeira New Year fireworks from the middle of Funchal bay, on a small boat. You book your seat and share the night with a few other guests: three hours on the water, a Madeiran dinner on deck, Champagne at midnight and the whole night filmed in 360°.",
   bookLabel: "Book your seat", waLabel: "Ask the skippers",
-  meta: [["Per person", "€500"], ["Date", "31 Dec 2026"], ["On the water", "22:00 to 01:00"], ["Seats available", `${SEATS} of 9`]],
+  meta: [["Per person", "€500"], ["Date", "31 Dec 2026"], ["On the water", "22:00 to 01:00"], ["Seats still available", SEATS]],
   crumbs: [["Home", "/"], ["Experiences", "/experiences"], ["New Year's Eve fireworks boat", `/${slugFor("en")}`]],
   sbar: { aria: "Book New Year's Eve", k: "31 Dec · per person", label: "Book your seat" },
   event: {
     name: "New Year's Eve Fireworks Boat Trip, Funchal 2026",
-    description: "Small shared boat on Funchal bay for the Madeira New Year fireworks, 31 December 2026, 22:00 to 01:00. Boat with 9 seats, price per person, two skippers, Madeiran dinner, Champagne for midnight, poncha and Madeira wine, Insta360 360° video, drone shots before the show and camera photos.",
+    description: "Small shared boat on Funchal bay for the Madeira New Year fireworks, 31 December 2026, 22:00 to 01:00. Price per person, two skippers, Madeiran dinner, Champagne for midnight, poncha and Madeira wine, Insta360 360° video, drone shots before the show and camera photos.",
   },
   intro: {
     label: "Why from the water", h2: "The whole bay lights up.<br>You sit in the middle of it",
@@ -104,7 +104,7 @@ T.en = {
         "Everything sent to you after the trip",
       ]],
       ["On board", [
-        "A 2026 Karnic R8S with 9 seats, toilet on board",
+        "A 2026 Karnic R8S, toilet on board",
         "Two licensed skippers from Madeira",
         "Blankets and warm lights on deck for a December night",
         "Music on the speakers",
@@ -115,14 +115,15 @@ T.en = {
   book: {
     label: "Book", h2: "One boat. One night.<br><em>Your seat.</em>",
     unit: "per person, everything included: €100 deposit now, €400 on board",
-    facts: [["Date", "Thursday 31 December 2026"], ["On the water", "22:00 to 01:00 (meet at 21:45)"], ["Meeting point", "Marina do Funchal, Pontoon C"], ["Seats", "9 on the boat, shared with other guests"], ["Payment", "20% deposit online, the rest on board"]],
+    facts: [["Date", "Thursday 31 December 2026"], ["On the water", "22:00 to 01:00 (meet at 21:45)"], ["Meeting point", "Marina do Funchal, Pontoon C"], ["Boat", "Shared with other guests"], ["Payment", "20% deposit online, the rest on board"]],
     note: "You book a seat, not the whole boat: other guests will be on board.",
     name: "Your name", email: "Email", phone: "Phone, WhatsApp works", guests: "Guests",
     pay: "Pay the deposit", busy: "Opening the payment page…", total: "Deposit to pay now (20%)", rest: "Then on board",
     small: "Secure card payment with Stripe. Your seats are booked once the deposit is paid. The rest is paid on board on the night.",
     s: {
       checking: "Checking the night…",
-      open: "{n} of 9 seats available.",
+      open: "{n} seats still available.",
+      one: "1 seat still available.",
       taken: "The boat is full. Message us for next year's fireworks or for another evening.",
       past: "This night has passed. See you for the next New Year.",
       closed: "Booking for this night is closed. Message us on WhatsApp.",
@@ -136,7 +137,7 @@ T.en = {
       ["When do the Madeira New Year fireworks start, and how long do they last?", "At midnight, from 31 December to 1 January. The show lasts about eight minutes and fires from many points around Funchal bay at the same time, so the whole city lights up in a circle. The ships in the harbour sound their horns at midnight."],
       ["Why watch the fireworks from a boat?", "The fireworks go up all around the bay, so the best seat is in the middle of it. On land the seafront is full from early evening and the streets close; on the boat you have the whole view, no crowd, and the reflections on the water."],
       ["What is included in the €500?", "Everything on this page: your seat for three hours on the water, two skippers, a Madeiran dinner on deck, Champagne at midnight, poncha, Madeira wine, Portuguese wine, beer and soft drinks, Insta360 360° video of the night, drone shots before the show, camera photos and blankets. The price is per person."],
-      ["Is the boat private?", "No. On this night the boat is shared. It has 9 seats, two of them for the skippers, so there may be people you do not know on board. You can book 1 to 5 seats, as long as they are free."],
+      ["Is the boat private?", "No. On this night the boat is shared. There may be people you do not know on board. You can book 1 to 5 seats, as long as they are free."],
       ["When do I pay?", "A 20% deposit when you book, €100 per person, by card. The remaining €400 per person is paid on board, on the night."],
       ["What if the weather is bad?", "The skippers decide on the day, for your safety. We tell you as early as we can."],
       ["Is it cold on the water at night in December?", "Funchal is mild in winter, around 15 °C at night, but it feels cooler on the water. Bring a warm layer and a jacket. Blankets are on board."],
@@ -225,7 +226,7 @@ ${b.facts.map(([k, v]) => `          <li><span>${k}</span><b>${v}</b></li>`).joi
   var T = ${JSON.stringify(strings)};
   var form = document.getElementById("nye-form"), st = document.getElementById("nye-status"), err = document.getElementById("nye-err");
   var btn = form.querySelector("button"), total = document.getElementById("nye-total"), rest = document.getElementById("nye-rest");
-  function show(k, n) { st.dataset.s = k; st.textContent = T.s[k].replace("{n}", n); btn.disabled = k !== "open"; }
+  function show(k, n) { st.dataset.s = k; st.textContent = (k === "open" && n === 1 && T.s.one || T.s[k]).replace("{n}", n); btn.disabled = k !== "open"; }
   function eur(cents) { return new Intl.NumberFormat(LANG, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(cents / 100); }
   function sum() {
     total.textContent = eur(form.guests.value * DEP);

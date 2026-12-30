@@ -65,7 +65,7 @@ const TEXT = {
 const WIDTH = {};
 for (const t of Object.values(TEXT)) {
   const svg = fs.readFileSync(path.join(ROOT, "assets", "app-store", `badge-${t.badge}.svg`), "utf8");
-  const m = svg.match(/viewBox="\s*[\d.]+\s+[\d.]+\s+([\d.]+)\s+([\d.]+)\s*"/);
+  const m = svg.match(/viewBox="\s*-?[\d.]+\s+[\d.]+\s+([\d.]+)\s+([\d.]+)\s*"/);
   if (!m) throw new Error(`no viewBox in badge-${t.badge}.svg`);
   WIDTH[t.badge] = Math.round((Number(m[1]) / Number(m[2])) * BADGE_H);
 }
