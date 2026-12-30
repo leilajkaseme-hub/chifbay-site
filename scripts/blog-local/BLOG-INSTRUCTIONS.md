@@ -12,8 +12,8 @@ the whole boat is yours (up to 5 guests). TWO packs only — there is no full-da
   Câmara de Lobos → Cabo Girão + drone → Fajã dos Padres (swim, jump in, paddle) →
   Ribeira Brava (swim) → fast run back to Funchal. 2h30 €500, or 3h €600 continuing 30
   minutes further west to Ponta do Sol. Drinks and food aboard.
-- **Sunset Trip** (`sunset-cruise.html`), leaves 1 h 15 before that day's sunset, rounded down
-  to the quarter hour, so the light is right all year (about 16:45 in December, 20:00 in June;
+- **Sunset Trip** (`sunset-cruise.html`), leaves 1 h 30 to 2 h before that day's sunset, rounded down
+  to the quarter hour, so the light is right all year (about 16:30 in December, 19:45 in June;
   never give it one fixed time): same coast, no swimming (the
   water is too cold that late). 2h €400 turning at Cabo Girão, or 2h30 €500 turning at
   Ribeira Brava. Drinks and food aboard.

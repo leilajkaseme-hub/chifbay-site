@@ -78,10 +78,10 @@ const PAGES = [
     h1: "Book the <em>sunset</em> trip",
     lede: "The same west coast taken as the light turns. Drinks and food on deck, the drone over Cabo Girão, and the coast to your group alone.",
     title: "Book the Sunset Trip | Private Boat, Funchal Madeira — Chifbay",
-    desc: "Book the private sunset trip from Funchal. Leaves 1 h 15 before sunset: 2h to Cabo Girão €400 or 2h30 to Ribeira Brava €500. Live calendar, pay by card.",
+    desc: "Book the private sunset trip from Funchal. Leaves 1 h 30 to 2 h before sunset: 2h to Cabo Girão €400 or 2h30 to Ribeira Brava €500. Live calendar, pay by card.",
     schema: {
       name: "Private Sunset Boat Trip - Madeira",
-      description: "Private sunset boat trip from Funchal, Madeira. Leaves 1 h 15 before sunset, 2h to Cabo Girao, or 2h30 on to Ribeira Brava. Insta360 360° video, drone footage (weather allowing), camera photos, drinks and food aboard, the whole boat for up to 5 guests.",
+      description: "Private sunset boat trip from Funchal, Madeira. Leaves 1 h 30 to 2 h before sunset, 2h to Cabo Girao, or 2h30 on to Ribeira Brava. Insta360 360° video, drone footage (weather allowing), camera photos, drinks and food aboard, the whole boat for up to 5 guests.",
       image: "assets/exp-sunset.jpg",
       low: "400", high: "500", count: "2",
       offers: [
@@ -241,8 +241,13 @@ ${productSchema(p)}
       <div class="bkpicked" id="bkpicked"></div>
       <h2 class="bkh" data-t="step.2">Pick your day</h2>
       <p class="bksub" data-t="step.2.sub">Days with a dot are open. Every time is Funchal time.</p>
-      <div id="bkcal"></div>
-      <div id="bktimes"></div>
+      <div id="bkwhen">
+        <div id="bkcal"></div>
+        <div>
+          <div id="bksky" role="img" hidden></div>
+          <div id="bktimes"></div>
+        </div>
+      </div>
       <div class="bkactions">
         <button type="button" class="bkbtn" id="bkto3" disabled><span data-t="ui.continue">Continue</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>

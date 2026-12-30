@@ -28,7 +28,7 @@
 <link rel="preload" as="image" type="image/webp" href="assets/exp-sunset-800.webp" media="(max-width:760px)" fetchpriority="high"/>
 <link rel="preload" as="image" type="image/webp" href="assets/exp-sunset.webp" media="(min-width:761px)" fetchpriority="high"/>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Product","name":"Private Sunset Boat Trip - Madeira","description":"Private sunset boat trip from Funchal, Madeira. Leaves 1 h 15 before sunset, 2h to Cabo Girao, or 2h30 on to Ribeira Brava. Insta360 360° video, drone footage (weather allowing), camera photos, drinks and food aboard, the whole boat for up to 5 guests.","image":"https://chifbay.com/assets/exp-sunset.jpg","brand":{"@id":"https://chifbay.com/#business"},"offers":{"@type":"AggregateOffer","url":"https://chifbay.com/book-sunset","lowPrice":"400","highPrice":"500","offerCount":"2","priceCurrency":"EUR","availability":"https://schema.org/InStock","offers":[{"@type":"Offer","name":"Sunset 2h - Cabo Girao","price":"400","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://chifbay.com/book-sunset"},{"@type":"Offer","name":"Sunset 2h30 - Ribeira Brava","price":"500","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://chifbay.com/book-sunset"}]}}
+{"@context":"https://schema.org","@type":"Product","name":"Private Sunset Boat Trip - Madeira","description":"Private sunset boat trip from Funchal, Madeira. Leaves 1 h 30 to 2 h before sunset, 2h to Cabo Girao, or 2h30 on to Ribeira Brava. Insta360 360° video, drone footage (weather allowing), camera photos, drinks and food aboard, the whole boat for up to 5 guests.","image":"https://chifbay.com/assets/exp-sunset.jpg","brand":{"@id":"https://chifbay.com/#business"},"offers":{"@type":"AggregateOffer","url":"https://chifbay.com/book-sunset","lowPrice":"400","highPrice":"500","offerCount":"2","priceCurrency":"EUR","availability":"https://schema.org/InStock","offers":[{"@type":"Offer","name":"Sunset 2h - Cabo Girao","price":"400","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://chifbay.com/book-sunset"},{"@type":"Offer","name":"Sunset 2h30 - Ribeira Brava","price":"500","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://chifbay.com/book-sunset"}]}}
 </script>
   <script defer src="https://dashboard-pink-nine-58.vercel.app/t.js" data-store="chifbay"></script>
 <script defer src="/track.min.js"></script>
@@ -126,8 +126,13 @@
       <div class="bkpicked" id="bkpicked"></div>
       <h2 class="bkh" data-t="step.2">Pick <em>your day</em></h2>
       <p class="bksub" data-t="step.2.sub">Days with a dot are open. Every time is Funchal time.</p>
-      <div id="bkcal"></div>
-      <div id="bktimes"></div>
+      <div id="bkwhen">
+        <div id="bkcal"></div>
+        <div>
+          <div id="bksky" role="img" hidden></div>
+          <div id="bktimes"></div>
+        </div>
+      </div>
       <div class="bkactions">
         <button type="button" class="bkbtn" id="bkto3" disabled><span data-t="ui.continue">Continue</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>

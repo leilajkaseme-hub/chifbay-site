@@ -37,7 +37,7 @@ const T = {
   en: {
     k: { from: "From", dur: "Duration", dep: "Departs", light: "The light", swim: "Swimming", far: "Furthest point", film: "On film" },
     perBoat: "per boat, up to 5 guests",
-    sunDep: "1 h 15 before sunset", sunToday: ", today",
+    sunDep: "1 h 30 to 2 h before sunset", sunToday: ", today",
     day: { lede: "Swim and paddle in clear water at Fajã dos Padres, in the midday light.", n: "01 · Day", h: "The Day Trip", light: "Midday sun, water you can see the bottom of", swim: "Yes, at Fajã dos Padres. Paddle boards on board", far: "Ribeira Brava, or Ponta do Sol on the 3h", film: "Drone, Insta360 video and photos, every trip", alt: "Drone view of the Chifbay boat at anchor in turquoise water off Madeira" },
     sun: { lede: "The coast in the evening light, drinks on deck, back to a lit-up Funchal.", n: "02 · Sunset", h: "The Sunset Trip", light: "The sun sets during the trip, all year round", swim: "No. A cruising trip, drinks and food on deck", far: "Cabo Girão, or Ribeira Brava on the 2h30", film: "Drone, Insta360 video and photos, every trip", alt: "A guest on the bow of the Chifbay boat at sunset off Madeira" },
     dates: "Choose a date", see: "See the trip",
@@ -63,7 +63,7 @@ const T = {
   fr: {
     k: { from: "À partir de", dur: "Durée", dep: "Départ", light: "La lumière", swim: "Baignade", far: "Le plus loin", film: "En images" },
     perBoat: "par bateau, jusqu'à 5 personnes",
-    sunDep: "1 h 15 avant le coucher du soleil", sunToday: ", aujourd'hui",
+    sunDep: "1 h 30 à 2 h avant le coucher du soleil", sunToday: ", aujourd'hui",
     day: { lede: "Baignade et paddle dans l'eau claire de Fajã dos Padres, en pleine journée.", n: "01 · Jour", h: "La sortie de jour", light: "Soleil de midi, une eau où l'on voit le fond", swim: "Oui, à Fajã dos Padres. Paddles à bord", far: "Ribeira Brava, ou Ponta do Sol en 3h", film: "Drone, vidéo Insta360 et photos, à chaque sortie", alt: "Vue de drone du bateau Chifbay au mouillage dans une eau turquoise à Madère" },
     sun: { lede: "La côte dans la lumière du soir, un verre sur le pont, retour vers Funchal illuminée.", n: "02 · Coucher de soleil", h: "La sortie coucher de soleil", light: "Le soleil se couche pendant la sortie, toute l'année", swim: "Non. Une balade, boissons et en-cas sur le pont", far: "Cabo Girão, ou Ribeira Brava en 2h30", film: "Drone, vidéo Insta360 et photos, à chaque sortie", alt: "Une invitée à la proue du bateau Chifbay au coucher du soleil à Madère" },
     dates: "Choisir une date", see: "Voir la sortie",
@@ -89,7 +89,7 @@ const T = {
   de: {
     k: { from: "Ab", dur: "Dauer", dep: "Abfahrt", light: "Das Licht", swim: "Baden", far: "Am weitesten", film: "Im Film" },
     perBoat: "pro Boot, bis zu 5 Gäste",
-    sunDep: "1 Std. 15 Min. vor Sonnenuntergang", sunToday: ", heute",
+    sunDep: "1,5 bis 2 Stunden vor Sonnenuntergang", sunToday: ", heute",
     day: { lede: "Baden und Paddeln im klaren Wasser der Fajã dos Padres, mitten am Tag.", n: "01 · Tag", h: "Die Tagestour", light: "Mittagssonne, Wasser bis auf den Grund klar", swim: "Ja, in Fajã dos Padres. Paddleboards an Bord", far: "Ribeira Brava, oder Ponta do Sol bei 3 Std.", film: "Drohne, Insta360 Video und Fotos, bei jeder Fahrt", alt: "Drohnenblick auf das Chifbay Boot vor Anker in türkisem Wasser vor Madeira" },
     sun: { lede: "Die Küste im Abendlicht, Getränke an Deck, zurück ins beleuchtete Funchal.", n: "02 · Sonnenuntergang", h: "Die Sonnenuntergangstour", light: "Die Sonne geht während der Fahrt unter, das ganze Jahr", swim: "Nein. Eine Genussfahrt, Getränke und Snacks an Deck", far: "Cabo Girão, oder Ribeira Brava bei 2,5 Std.", film: "Drohne, Insta360 Video und Fotos, bei jeder Fahrt", alt: "Ein Gast am Bug des Chifbay Boots bei Sonnenuntergang vor Madeira" },
     dates: "Datum wählen", see: "Zur Tour",
@@ -115,7 +115,7 @@ const T = {
   pt: {
     k: { from: "Desde", dur: "Duração", dep: "Partida", light: "A luz", swim: "Banho", far: "Ponto mais longe", film: "Em vídeo" },
     perBoat: "por barco, até 5 pessoas",
-    sunDep: "1 h 15 antes do pôr do sol", sunToday: ", hoje",
+    sunDep: "1 h 30 a 2 h antes do pôr do sol", sunToday: ", hoje",
     day: { lede: "Banho e paddle na água clara da Fajã dos Padres, em pleno dia.", n: "01 · Dia", h: "O passeio de dia", light: "Sol do meio dia, água onde se vê o fundo", swim: "Sim, na Fajã dos Padres. Pranchas de paddle a bordo", far: "Ribeira Brava, ou Ponta do Sol no de 3h", film: "Drone, vídeo Insta360 e fotos, em todos os passeios", alt: "Vista de drone do barco Chifbay ancorado em água turquesa na Madeira" },
     sun: { lede: "A costa com a luz do fim do dia, bebidas no convés, regresso a um Funchal iluminado.", n: "02 · Pôr do sol", h: "O passeio ao pôr do sol", light: "O sol põe-se durante o passeio, todo o ano", swim: "Não. Um passeio, bebidas e petiscos no convés", far: "Cabo Girão, ou Ribeira Brava no de 2h30", film: "Drone, vídeo Insta360 e fotos, em todos os passeios", alt: "Uma convidada na proa do barco Chifbay ao pôr do sol na Madeira" },
     dates: "Escolher data", see: "Ver o passeio",
@@ -141,7 +141,7 @@ const T = {
   es: {
     k: { from: "Desde", dur: "Duración", dep: "Salida", light: "La luz", swim: "Baño", far: "Punto más lejano", film: "En vídeo" },
     perBoat: "por barco, hasta 5 personas",
-    sunDep: "1 h 15 antes de la puesta de sol", sunToday: ", hoy",
+    sunDep: "entre 1 h 30 y 2 h antes de la puesta de sol", sunToday: ", hoy",
     day: { lede: "Baño y paddle en el agua clara de Fajã dos Padres, en pleno día.", n: "01 · Día", h: "La salida de día", light: "Sol de mediodía, agua en la que se ve el fondo", swim: "Sí, en Fajã dos Padres. Tablas de paddle a bordo", far: "Ribeira Brava, o Ponta do Sol en la de 3h", film: "Dron, vídeo Insta360 y fotos, en cada salida", alt: "Vista de dron del barco Chifbay fondeado en agua turquesa en Madeira" },
     sun: { lede: "La costa con la luz de la tarde, bebidas en cubierta, vuelta a un Funchal iluminado.", n: "02 · Atardecer", h: "La salida al atardecer", light: "El sol se pone durante la salida, todo el año", swim: "No. Un paseo, bebidas y picoteo en cubierta", far: "Cabo Girão, o Ribeira Brava en la de 2h30", film: "Dron, vídeo Insta360 y fotos, en cada salida", alt: "Una invitada en la proa del barco Chifbay al atardecer en Madeira" },
     dates: "Elegir fecha", see: "Ver la salida",
@@ -167,7 +167,7 @@ const T = {
   it: {
     k: { from: "Da", dur: "Durata", dep: "Partenza", light: "La luce", swim: "Bagno", far: "Punto più lontano", film: "In video" },
     perBoat: "a barca, fino a 5 persone",
-    sunDep: "1 h 15 prima del tramonto", sunToday: ", oggi",
+    sunDep: "da 1 h 30 a 2 h prima del tramonto", sunToday: ", oggi",
     day: { lede: "Bagno e paddle nell'acqua limpida di Fajã dos Padres, in pieno giorno.", n: "01 · Giorno", h: "L'uscita di giorno", light: "Sole di mezzogiorno, acqua in cui si vede il fondo", swim: "Sì, a Fajã dos Padres. Tavole da paddle a bordo", far: "Ribeira Brava, o Ponta do Sol con le 3h", film: "Drone, video Insta360 e foto, in ogni uscita", alt: "Vista dal drone della barca Chifbay all'ancora in acqua turchese a Madeira" },
     sun: { lede: "La costa nella luce della sera, drink in coperta, rientro verso Funchal illuminata.", n: "02 · Tramonto", h: "L'uscita al tramonto", light: "Il sole tramonta durante l'uscita, tutto l'anno", swim: "No. Un giro in barca, drink e stuzzichini in coperta", far: "Cabo Girão, o Ribeira Brava con le 2h30", film: "Drone, video Insta360 e foto, in ogni uscita", alt: "Un'ospite a prua della barca Chifbay al tramonto a Madeira" },
     dates: "Scegli una data", see: "Vedi l'uscita",

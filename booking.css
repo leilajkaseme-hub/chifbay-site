@@ -415,3 +415,24 @@
    always be scrolled above it. */
 html.has-consent-bar .bkwrap{padding-bottom:calc(90px + var(--consent-h,0px))}
 html.has-consent-bar .wa{bottom:calc(22px + var(--consent-h,0px))}
+
+/* the sunset of the chosen day (booking.js renderSky), beside the calendar on a wide screen */
+#bksky{max-width:547px;margin-top:24px;padding:18px 0 0;border:1px solid #cfdae6;border-radius:20px;background:#edf2f7;overflow:hidden;color:#0f1c2b}
+#bksky p{margin:0;padding:0 22px}
+.bkskyd{color:#56657a;font-size:.9rem}
+.bkskyt{display:flex;align-items:baseline;gap:10px;font-size:1.05rem}
+.bkskyt b{font-size:2rem;line-height:1.25;font-weight:700;letter-spacing:-.02em;min-width:5ch}
+#bksky svg{display:block;width:100%;height:auto;margin-top:2px}
+#bksky .land{fill:#f7f5ef;stroke:#b9c6d6;stroke-width:1.2}
+#bksky .disc{fill:#ee9348}
+#bksky .water{fill:#d3deea}
+#bksky .glow{fill:none;stroke:#ee9348;stroke-width:2.4;stroke-linecap:round}
+#bksky .way{fill:none;stroke:#8fa3bb;stroke-width:2;stroke-dasharray:3 7;stroke-linecap:round}
+#bksky .done{fill:none;stroke:#1f4a7d;stroke-width:2.4;stroke-linecap:round}
+#bksky .stop{fill:#1f4a7d}
+#bksky .stop.end{fill:#d3deea;stroke:#1f4a7d;stroke-width:2.4}
+#bksky .boat{fill:#fff;stroke:#1f4a7d;stroke-width:1.8;stroke-linejoin:round}
+#bksky text{fill:#3c4d63;font-size:14.5px;font-family:inherit}
+#bksky tspan{fill:#0f1c2b;font-weight:700}
+@media(min-width:1000px){#bkwhen.sun{display:grid;grid-template-columns:minmax(0,547px) minmax(0,1fr);gap:0 40px;align-items:start}#bkwhen.sun #bksky{margin-top:0}}
+@media(max-width:480px){#bksky text{font-size:17px}.bkskyt b{font-size:1.75rem}}

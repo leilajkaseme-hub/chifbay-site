@@ -20,7 +20,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {sunsetDeparture} from '../lib/sunset.mjs';
+import {sunsetDeparture, sunsetReturn} from '../lib/sunset.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CANCEL_HOURS = 24;
@@ -81,29 +81,33 @@ test('no "same or less than a shared tour" price claim', () => {
   assert.deepEqual(bad, []);
 });
 
-test('the sunset trip has no fixed 18:00 departure', () => {
-  const bad = hits(/(sunset|pôr do sol|coucher (?:du|de) soleil|Sonnenuntergang|atardecer|tramonto)[^.]{0,80}?\b18:00\b|\b18:00\b[^.]{0,60}?(sunset|pôr do sol|Sonnenuntergang|atardecer|tramonto)/gi);
-  assert.deepEqual(bad, []);
-});
+// The rule of 30 Dec 2026 written out: back 30 minutes after sunset, so it leaves 1 h 30 (2 h trip) or 2 h (2 h 30 trip) before it.
+const RULE = /30 (?:min(?:utes|uten|utos|uti)?\.?) (?:after|après|nach|danach|depois|después|dopo)/i;
+const LEAVES = /1 h 30|1,5 (?:bis 2 )?Stunden/;
 
-// The rule written out: "1 h 15" in five languages, "1 Std. 15 Min." in German.
-const RULE = /1\s?h\s?15|1 Std\. 15 Min\./;
-
-test('no sentence gives the sunset trip a fixed 18:30 (it leaves 1 h 15 before sunset)', () => {
-  // A sentence naming 18:30 must carry the rule with it. The month table of
-  // the practical page (ul.t-pmonths) is computed from the rule and skipped.
+test('no sentence gives the sunset trip a fixed 18:00 or 18:30 (its hour follows the sun)', () => {
+  // A sentence that sends the trip off at 18:00 or 18:30 must name the month or carry the rule. "Sunset is about
+  // 18:00 in December" speaks of the sun, not of the boat. The month tables are computed from the rule and skipped.
+  const TRIP = /sunset (?:trip|cruise|boat)|(?:sortie|croisière) (?:au )?coucher (?:du|de) soleil|Sonnenuntergangs(?:tour|fahrt)|Sunset[- ]T(?:rip|our)|passeio ao p[oô]r do sol|(?:salida|paseo) al atardecer|(?:uscita|gita) al tramonto/i;
+  const GOES = /leav|depart|cast|sets off|starts?\b|\bpart(?:e|ent|ida|enza)?\b|départ|startet|Abfahrt|legt|\bsai\b|\bsale\b|salida a/i;
+  const MONTH = /jan|f[eé]v|feb|mar[sçzc]|m[aä]rz|a[pvb]r|ma[iygj]|jui?n|jul|aug|ao[uû]t|ago|sep|set|o[ck]t|out|ott|nov|d[eéi][czs]|gen|lug|giu/i;
   const bad = [];
   for (const rel of files()) {
-    const html = fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(/<ul class="t-pmonths">[\s\S]*?<\/ul>/g, ' ');
+    const html = fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(/<ul class="t-pmonths">[\s\S]*?<\/ul>|<table[\s\S]*?<\/table>/g, ' ');
     const t = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
     for (const sentence of t.split(/(?<=[.!?])\s|"\s*[,}\]]/)) {
-      if (/\b18[:h.]30\b/.test(sentence) && !RULE.test(sentence)) bad.push(`${rel}: …${sentence.trim().slice(0, 160)}…`);
+      if (/\b18[:h.][03]0\b/.test(sentence) && TRIP.test(sentence) && GOES.test(sentence) && !MONTH.test(sentence) && !LEAVES.test(sentence) && !RULE.test(sentence)) bad.push(`${rel}: …${sentence.trim().slice(0, 160)}…`);
     }
   }
   assert.deepEqual(bad, []);
 });
 
-test('the sunset page and the practical page state the 1 h 15 rule in every language', () => {
+test('no page still says the boat leaves 1 h 15 before sunset (the rule until 30 Dec 2026)', () => {
+  const bad = hits(/(?:1\s?h\s?15|1 Std\. ?15(?: Min\.)?|75[ -]min\w*|an hour and a quarter)[^.<]{0,30}(?:before|ahead of|avant|vor|antes|prima)[^.<]{0,25}(?:sun|coucher|Sonnen|p[oô]r do sol|puesta|tramonto)/gi);
+  assert.deepEqual(bad, []);
+});
+
+test('the sunset page and the practical page say "back 30 minutes after sunset" in every language', () => {
   const missing = [];
   for (const l of ['', 'fr/', 'de/', 'pt/', 'es/', 'it/']) for (const p of ['sunset-cruise', 'practical']) {
     if (!RULE.test(text(`${l}${p}.html`))) missing.push(`${l}${p}`);
@@ -112,8 +116,10 @@ test('the sunset page and the practical page state the 1 h 15 rule in every lang
 });
 
 test('the departure rule gives the owner\'s reference times', () => {
-  assert.deepEqual(['2026-10-04', '2026-10-25', '2026-12-15', '2027-06-15'].map(sunsetDeparture),
-    ['18:30', '17:00', '16:45', '20:00']);
+  const days = ['2026-10-04', '2026-12-15', '2026-12-31', '2027-03-27', '2027-06-15'];
+  assert.deepEqual(days.map((d) => sunsetReturn(d)), ['20:15', '18:30', '18:45', '20:00', '21:45']);
+  assert.deepEqual(days.map((d) => sunsetDeparture(d, 120)), ['18:15', '16:30', '16:45', '18:00', '19:45']);
+  assert.deepEqual(days.map((d) => sunsetDeparture(d, 150)), ['17:45', '16:00', '16:15', '17:30', '19:15']);
 });
 
 test('the browser copies of the rule (tide.js, booking.js) agree with scripts/lib/sunset.mjs', () => {
@@ -124,7 +130,8 @@ test('the browser copies of the rule (tide.js, booking.js) agree with scripts/li
     const SUN = new Function(src.slice(a, b + 8) + '\nreturn SUN;')();
     for (let t = Date.UTC(2026, 0, 1); t < Date.UTC(2027, 0, 1); t += 864e5 * 3) {
       const d = new Date(t).toISOString().slice(0, 10);
-      assert.equal(SUN.departure(d), sunsetDeparture(d), `${f} ${d}`);
+      for (const m of [120, 150]) assert.equal(SUN.departure(d, m), sunsetDeparture(d, m), `${f} ${d} ${m}`);
+      assert.equal(SUN.back(d), sunsetReturn(d), `${f} ${d} back`);
     }
   }
 });

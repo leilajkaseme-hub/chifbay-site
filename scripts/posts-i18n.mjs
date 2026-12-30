@@ -274,7 +274,7 @@ const FACTS = [
   "Chifbay is a private boat company in Funchal, Madeira: the whole boat for one group only, up to 5 guests, two licensed skippers from Madeira, a 2026 Karnic R8S.",
   "Meeting point: Marina do Funchal, Pontoon C.",
   "Day trip: leaves at 10:00 or 14:00. 2 h 30 to Ribeira Brava for 500 EUR, or 3 h on to Ponta do Sol for 600 EUR. Câmara de Lobos, Cabo Girão, a swim and paddle boards at Fajã dos Padres.",
-  "Sunset trip: leaves 1 h 15 before sunset, all year. 2 h to Cabo Girão for 400 EUR, or 2 h 30 to Ribeira Brava for 500 EUR. No swim stop.",
+  "Sunset trip: leaves 1 h 30 to 2 h before sunset, all year. 2 h to Cabo Girão for 400 EUR, or 2 h 30 to Ribeira Brava for 500 EUR. No swim stop.",
   "Prices are for the whole boat, never per person.",
   "Every trip includes food and drinks on board, an Insta360 360° video, drone footage (weather allowing) and photos taken with a real camera.",
   "Free cancellation up to 24 hours before departure.",

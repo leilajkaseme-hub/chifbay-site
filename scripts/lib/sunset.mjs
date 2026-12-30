@@ -1,9 +1,10 @@
 // sunset.mjs: when the sunset trip leaves, for any date.
 //
-// The rule, set by the owner on 4 Oct 2026: the sunset trip leaves 1 h 15
-// before that day's sunset in Funchal, rounded DOWN to the quarter hour.
-// Checks: 4 Oct 2026 18:30, 25 Oct 2026 17:00, 15 Dec 2026 16:45,
-// 15 Jun 2027 20:00 (scripts/checks/policy.test.mjs runs them).
+// The rule, set by the owner on 30 Dec 2026: the sunset trip is back at the
+// marina 30 minutes after that day's sunset in Funchal, to the nearest quarter
+// hour, and leaves 2 h or 2 h 30 before that, depending on the trip.
+// Checks (2 h trip): 4 Oct 2026 18:15, 15 Dec 2026 16:30, 31 Dec 2026 16:45,
+// 15 Jun 2027 19:45 (scripts/checks/policy.test.mjs runs them).
 //
 // The sunset is the NOAA solar calculator (the spreadsheet method, sun's
 // upper edge with refraction, 90.833 degrees) for Marina do Funchal,
@@ -11,7 +12,7 @@
 // server (GET /v1/sunset, /v1/availability) uses the same rule; the browser
 // copies of this function live in booking.js and tide.js.
 const LAT = 32.65, LON = -16.9083, RAD = Math.PI / 180;
-export const LEAD_MINUTES = 75;
+export const BACK_AFTER = 30;
 
 // minutes after 00:00 UTC of that date
 function sunsetUtcMinutes(y, m, d) {
@@ -56,21 +57,19 @@ export function sunsetFunchal(date) {
   return hm(sunsetMs(date));
 }
 
-// "YYYY-MM-DD" -> sunset trip departure "HH:MM", Funchal time
-export function sunsetDeparture(date) {
-  const ms = sunsetMs(date) - LEAD_MINUTES * 60000;
-  const [h, min] = hm(ms).split(":").map(Number);
-  const q = h * 60 + Math.floor(min / 15) * 15;
-  return String(Math.floor(q / 60)).padStart(2, "0") + ":" + String(q % 60).padStart(2, "0");
-}
+// "YYYY-MM-DD" -> back at the marina "HH:MM", and departure of a trip of `minutes`, Funchal time
+const two = (q) => String(Math.floor(q / 60)).padStart(2, "0") + ":" + String(q % 60).padStart(2, "0");
+const back = (date) => { const [h, min] = sunsetFunchal(date).split(":").map(Number); return Math.round((h * 60 + min + BACK_AFTER) / 15) * 15; };
+export const sunsetReturn = (date) => two(back(date));
+export const sunsetDeparture = (date, minutes = 120) => two(back(date) - minutes);
 
-// [{month: 1..12, from: "HH:MM", to: "HH:MM"}]: earliest and latest departure of each month
-export function departureRanges(year) {
+// [{month: 1..12, from: "HH:MM", to: "HH:MM"}]: earliest and latest departure of each month, for a trip of `minutes`
+export function departureRanges(year, minutes = 120) {
   const out = [];
   for (let m = 1; m <= 12; m++) {
     const days = new Date(Date.UTC(year, m, 0)).getUTCDate();
     const deps = [];
-    for (let d = 1; d <= days; d++) deps.push(sunsetDeparture(`${year}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`));
+    for (let d = 1; d <= days; d++) deps.push(sunsetDeparture(`${year}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`, minutes));
     deps.sort();
     out.push({ month: m, from: deps[0], to: deps[deps.length - 1] });
   }

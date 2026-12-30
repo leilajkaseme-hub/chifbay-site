@@ -41,11 +41,11 @@ const BOX = {
 const TRIP = {
   "sunset-cruise": {
     en: { hero: ["A private sunset cruise from Funchal:", "Chifbay's private sunset cruise from Funchal, Madeira:"], faq: ["The sunset trip leaves", "Chifbay's sunset trip leaves"] },
-    fr: { hero: ["Départ 1 h 15 avant", "La sortie privée au coucher du soleil de Chifbay, au départ de Funchal (Madère). Départ 1 h 15 avant"], faq: ["La sortie coucher de soleil quitte", "La sortie coucher de soleil de Chifbay quitte"] },
+    fr: { hero: ["Départ 1 h 30 à 2 h avant", "La sortie privée au coucher du soleil de Chifbay, au départ de Funchal (Madère). Départ 1 h 30 à 2 h avant"], faq: ["La sortie coucher de soleil quitte", "La sortie coucher de soleil de Chifbay quitte"] },
     de: { hero: ["Ablegen 1 Std. 15 Min.", "Die private Sonnenuntergangsfahrt von Chifbay ab Funchal, Madeira. Ablegen 1 Std. 15 Min."], faq: ["Die Sonnenuntergangstour legt", "Die Sonnenuntergangstour von Chifbay legt"] },
-    pt: { hero: ["Largamos 1 h 15 antes", "O passeio privado ao pôr do sol da Chifbay, a partir do Funchal (Madeira). Largamos 1 h 15 antes"], faq: ["O passeio ao pôr do sol larga", "O passeio ao pôr do sol da Chifbay larga"] },
-    es: { hero: ["Zarpamos 1 h 15 antes", "La salida privada al atardecer de Chifbay desde Funchal (Madeira). Zarpamos 1 h 15 antes"], faq: ["La salida al atardecer zarpa", "La salida al atardecer de Chifbay zarpa"] },
-    it: { hero: ["Si salpa 1 h 15 prima", "L'uscita privata al tramonto di Chifbay da Funchal (Madeira). Si salpa 1 h 15 prima"], faq: ["L'uscita al tramonto salpa", "L'uscita al tramonto di Chifbay salpa"] },
+    pt: { hero: ["Largamos entre 1 h 30 y 2 h antes", "O passeio privado ao pôr do sol da Chifbay, a partir do Funchal (Madeira). Largamos entre 1 h 30 y 2 h antes"], faq: ["O passeio ao pôr do sol larga", "O passeio ao pôr do sol da Chifbay larga"] },
+    es: { hero: ["Zarpamos entre 1 h 30 y 2 h antes", "La salida privada al atardecer de Chifbay desde Funchal (Madeira). Zarpamos entre 1 h 30 y 2 h antes"], faq: ["La salida al atardecer zarpa", "La salida al atardecer de Chifbay zarpa"] },
+    it: { hero: ["Si salpa da 1 h 30 a 2 h prima", "L'uscita privata al tramonto di Chifbay da Funchal (Madeira). Si salpa da 1 h 30 a 2 h prima"], faq: ["L'uscita al tramonto salpa", "L'uscita al tramonto di Chifbay salpa"] },
   },
   "hidden-coves-half-day": {
     en: { hero: ["A private day boat trip from Funchal along the whole west coast:", "Chifbay's private day boat trip from Funchal, Madeira, along the whole west coast:"], faq: ["Two slots a day from Marina do Funchal", "Chifbay runs two slots a day from Marina do Funchal"] },

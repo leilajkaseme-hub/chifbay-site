@@ -551,8 +551,9 @@
     inView(host, function (v) { visible = v; if (v && !userPaused) play(); else if (!v) pause(); }, { threshold: 0.25 });
   });
 
-  /* Sunset trip departure, the owner's rule of 4 Oct 2026: 1 h 15 before that
-     day's sunset in Funchal, rounded down to the quarter hour. The sunset is
+  /* The sunset trip, the owner's rule of 30 Dec 2026: back at the marina 30
+     minutes after that day's sunset in Funchal, to the nearest quarter hour, so
+     it leaves 2 h or 2 h 30 before that. The sunset is
      the NOAA solar calculator for lat 32.65 N, lon 16.9083 W, in
      Atlantic/Madeira time: the same code as scripts/lib/sunset.mjs (keep the
      copies in tide.js and booking.js in step with it). */
@@ -576,17 +577,17 @@
       }
       return t;
     }
-    // sunset rounded to the nearest minute, like the booking server, then the lead
-    function at(date, lead) {
+    // rounded to the nearest minute, like the booking server
+    function sunset(date) {
       var p = date.split("-").map(Number);
-      return fmt.format(new Date(Date.UTC(p[0], p[1] - 1, p[2]) + (Math.round(utcMin(p[0], p[1], p[2])) - lead) * 6e4));
+      return fmt.format(new Date(Date.UTC(p[0], p[1] - 1, p[2]) + Math.round(utcMin(p[0], p[1], p[2])) * 6e4));
     }
+    function back(date) { var x = sunset(date).split(":").map(Number); return Math.round((x[0] * 60 + x[1] + 30) / 15) * 15; }
+    function hm(q) { return String(Math.floor(q / 60)).padStart(2, "0") + ":" + String(q % 60).padStart(2, "0"); }
     return {
-      sunset: function (date) { return at(date, 0); },
-      departure: function (date) {
-        var x = at(date, 75).split(":").map(Number), q = x[0] * 60 + Math.floor(x[1] / 15) * 15;
-        return String(Math.floor(q / 60)).padStart(2, "0") + ":" + String(q % 60).padStart(2, "0");
-      },
+      sunset: sunset,
+      back: function (date) { return hm(back(date)); },
+      departure: function (date, minutes) { return hm(back(date) - (minutes || 120)); },
       today: function () {
         return new Intl.DateTimeFormat("en-CA", { timeZone: "Atlantic/Madeira", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
       },
@@ -602,10 +603,10 @@
   })();
 
   /* ================================================ 4a. SUNSET DEPARTURE
-     The pages say "1 h 15 before sunset" in words; an element with
-     data-cb-sundep (hidden in the HTML, so no stale time is ever indexed)
-     gets today's real departure in its <b>, from the booking server when it
-     answers, worked out here when it does not. */
+     The pages give the rule in words; an element with data-cb-sundep (hidden in
+     the HTML, so no stale time is ever indexed) gets today's two real
+     departures in its <b>, 2 h trip then 2 h 30 trip, from the booking server
+     when it answers, worked out here when it does not. */
   (function () {
     var els = $$("[data-cb-sundep]");
     if (!els.length) return;
@@ -613,10 +614,13 @@
     var show = function (hm) {
       els.forEach(function (el) { var b = el.querySelector("b") || el; b.textContent = hm; el.hidden = false; });
     };
-    show(SUN.departure(day));
+    show(SUN.departure(day, 120) + " / " + SUN.departure(day, 150));
     if (!window.fetch) return;
     fetch(API + "/v1/sunset?from=" + day + "&to=" + day).then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (res) { var x = SUN.pick(res, day); if (x && /^\d\d:\d\d$/.test(x.departure)) show(x.departure); })
+      .then(function (res) {
+        var x = SUN.pick(res, day), list = x && x.departures && Object.keys(x.departures).map(function (v) { return x.departures[v]; });
+        if (list && list.length && list.every(function (hm) { return /^\d\d:\d\d$/.test(hm); })) show(list.join(" / "));
+      })
       .catch(function () {});
   })();
 

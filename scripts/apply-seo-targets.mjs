@@ -66,7 +66,7 @@ const EXTRA = {
   "private-boat-tour-madeira.html": { lang: "en", url: "/private-boat-tour-madeira", about: "#trip", nodes: [crumb([["Home", "/"], ["Experiences", "/experiences"], ["Private boat tour Madeira", "/private-boat-tour-madeira"]])] },
   "sunset-cruise.html": { lang: "en", url: "/sunset-cruise", about: "#trip", nodes: [
     { "@type": "TouristTrip", "@id": `${SITE}/sunset-cruise#trip`, name: "Private sunset cruise from Funchal, Madeira",
-      description: "Private sunset boat trip from Marina do Funchal along Madeira's west coast. Leaves 1 h 15 before sunset: 2 h to Cabo Girão or 2 h 30 to Ribeira Brava. Drinks, food and complimentary Portuguese wine on deck, Insta360 360° video, drone footage (weather allowing) and camera photos. Whole boat for up to 5 guests, two local skippers.",
+      description: "Private sunset boat trip from Marina do Funchal along Madeira's west coast. Leaves 1 h 30 to 2 h before sunset: 2 h to Cabo Girão or 2 h 30 to Ribeira Brava. Drinks, food and complimentary Portuguese wine on deck, Insta360 360° video, drone footage (weather allowing) and camera photos. Whole boat for up to 5 guests, two local skippers.",
       url: `${SITE}/sunset-cruise`, image: `${SITE}/assets/exp-sunset.jpg`, touristType: ["Couples", "Families", "Small groups"], provider: BIZ,
       itinerary: stops(["Marina do Funchal, Pontoon C", "Câmara de Lobos", "Cabo Girão", "Fajã dos Padres (2 h 30 only)", "Ribeira Brava (2 h 30 only)"]),
       offers: [offer("Sunset cruise 2 h, turns at Cabo Girão", 400, "/book-sunset?v=cabo-girao"), offer("Sunset cruise 2 h 30, on to Ribeira Brava", 500, "/book-sunset?v=ribeira-brava")] },

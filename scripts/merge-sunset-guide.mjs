@@ -44,7 +44,7 @@ const ICON = {
 const T = {
   "": {
     label: "When to go", h2: "Sunset times, season by season",
-    lead: "In Funchal the sun goes down at about 6 pm in early December and close to 9:20 pm in late June. We always cast off 1 h 15 before it, so every season gets the full show, just at a different hour.",
+    lead: "In Funchal the sun goes down at about 6 pm in early December and close to 9:20 pm in late June. We always cast off 1 h 30 to 2 h before it, so every season gets the full show, just at a different hour.",
     cards: [
       ["sun", "June to August", "The longest, warmest evenings. We leave between 19:15 and 20:00 and come home under the first lights of Funchal. Evening slots go first in July and August, so book a few days ahead."],
       ["dusk", "Spring and autumn", "April, May, September and October: quieter months, the same light. The departure moves with the sun, from about 19:00 in April to 17:00 once the clocks go back in late October."],
@@ -58,7 +58,7 @@ const T = {
   },
   fr: {
     label: "Quand partir", h2: "Le coucher du soleil, saison par saison",
-    lead: "À Funchal, le soleil se couche vers 18 h début décembre et vers 21 h 20 fin juin. Nous partons toujours 1 h 15 avant : chaque saison a droit au même spectacle, simplement à une autre heure.",
+    lead: "À Funchal, le soleil se couche vers 18 h début décembre et vers 21 h 20 fin juin. Nous partons toujours 1 h 30 à 2 h avant : chaque saison a droit au même spectacle, simplement à une autre heure.",
     cards: [
       ["sun", "De juin à août", "Les soirées les plus longues et les plus douces. Départ entre 19h15 et 20h00, retour sous les premières lumières de Funchal. En juillet et en août, les créneaux du soir partent en premier : réservez quelques jours à l'avance."],
       ["dusk", "Printemps et automne", "Avril, mai, septembre et octobre : des mois plus calmes, la même lumière. L'heure de départ suit le soleil, d'environ 19h00 en avril à 17h00 après le changement d'heure de fin octobre."],
@@ -86,7 +86,7 @@ const T = {
   },
   pt: {
     label: "Quando ir", h2: "O pôr do sol, estação a estação",
-    lead: "No Funchal, o sol põe-se por volta das 18h no início de dezembro e perto das 21h20 no fim de junho. Largamos sempre 1 h 15 antes, por isso todas as estações têm o mesmo espetáculo, só que a outra hora.",
+    lead: "No Funchal, o sol põe-se por volta das 18h no início de dezembro e perto das 21h20 no fim de junho. Largamos sempre entre 1 h 30 y 2 h antes, por isso todas as estações têm o mesmo espetáculo, só que a outra hora.",
     cards: [
       ["sun", "Junho a agosto", "As noites mais longas e mais quentes. Partida entre as 19:15 e as 20:00, regresso com as primeiras luzes do Funchal. Em julho e agosto, os horários do fim do dia são os primeiros a esgotar: reserve com alguns dias de antecedência."],
       ["dusk", "Primavera e outono", "Abril, maio, setembro e outubro: meses mais calmos, a mesma luz. A hora de partida acompanha o sol, de cerca das 19:00 em abril até às 17:00 depois da mudança da hora, no fim de outubro."],
@@ -114,7 +114,7 @@ const T = {
   },
   it: {
     label: "Quando andare", h2: "Il tramonto, stagione per stagione",
-    lead: "A Funchal il sole tramonta verso le 18 a inizio dicembre e verso le 21:20 a fine giugno. Partiamo sempre 1 h 15 prima, così ogni stagione ha lo stesso spettacolo, solo a un'altra ora.",
+    lead: "A Funchal il sole tramonta verso le 18 a inizio dicembre e verso le 21:20 a fine giugno. Partiamo sempre da 1 h 30 a 2 h prima, così ogni stagione ha lo stesso spettacolo, solo a un'altra ora.",
     cards: [
       ["sun", "Da giugno ad agosto", "Le serate più lunghe e calde. Partenza tra le 19:15 e le 20:00, rientro con le prime luci di Funchal. A luglio e agosto le uscite serali finiscono per prime: prenotate qualche giorno prima."],
       ["dusk", "Primavera e autunno", "Aprile, maggio, settembre e ottobre: mesi più tranquilli, la stessa luce. L'orario di partenza segue il sole, da circa le 19:00 ad aprile alle 17:00 dopo il cambio dell'ora di fine ottobre."],

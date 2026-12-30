@@ -325,7 +325,7 @@ PAGES.push({
       lead: "Choose by time of day. The sunset cruise is for the light and a drink on deck; the day trip adds a swim just past the cliff.",
       cards: [
         { dur: "Evening · 2 h or 2 h 30", h3: "Sunset cruise", turn: "Câmara de Lobos · Cabo Girão · Ribeira Brava on the 2 h 30", price: `€${P.sunset2}`, live: "sunset", unit: "From · whole boat · up to 5",
-          li: ["Leaves 1 h 15 before sunset, so the light is right all year", "Cabo Girão from the water, drone up over the boat", "Drinks, food and complimentary Portuguese wine on deck", `2 h turns at the cliff (€${P.sunset2}), 2 h 30 goes on to Ribeira Brava (€${P.sunset25})`],
+          li: ["Leaves 1 h 30 to 2 h before sunset, so the light is right all year", "Cabo Girão from the water, drone up over the boat", "Drinks, food and complimentary Portuguese wine on deck", `2 h turns at the cliff (€${P.sunset2}), 2 h 30 goes on to Ribeira Brava (€${P.sunset25})`],
           href: "/book-sunset?v=cabo-girao", btn: "Book the sunset cruise", more: ["sunset-cruise", "Read about the sunset cruise"] },
         { dur: "10:00 or 14:00 · 2 h 30 or 3 h", h3: "Day trip with a swim", turn: "Cabo Girão · Fajã dos Padres · Ribeira Brava", price: `€${P.day25}`, live: "day-trip", unit: "From · whole boat · up to 5",
           li: ["Under Cabo Girão with the drone up at about 10:45 or 14:45", "Swim, jump in and paddle at Fajã dos Padres", "A second swim stop at Ribeira Brava", `3 h option goes on to Ponta do Sol (€${P.day3})`],
@@ -343,7 +343,7 @@ PAGES.push({
       ],
       img: "exp-coastal", alt: "The Chifbay boat off Câmara de Lobos on the way to Cabo Girão", cap: "Câmara de Lobos, 6 km from the marina" }),
     t.route,
-    timeline({ n: "04", label: "The run, step by step", h2: "Funchal to the cliff and back", lead: "Times for the day trip on the 10:00 slot. The sunset cruise runs the same coast, leaving 1 h 15 before sunset.",
+    timeline({ n: "04", label: "The run, step by step", h2: "Funchal to the cliff and back", lead: "Times for the day trip on the 10:00 slot. The sunset cruise runs the same coast, leaving 1 h 30 to 2 h before sunset.",
       items: [
         ["10:00", "anchor", "Marina do Funchal, Pontoon C", "Meet the skippers on the pontoon, 15 minutes before."],
         ["10:20", "village", "Câmara de Lobos", "The fishing harbour Churchill painted, seen from the sea."],
@@ -477,7 +477,7 @@ PAGES.push({
           li: ["Swim and paddle at Fajã dos Padres", "Drone footage at Cabo Girão, weather allowing", "Drinks and food aboard", `3 h option on to Ponta do Sol (€${P.day3})`],
           href: "/book-day", btn: "Book the day trip", more: ["hidden-coves-half-day", "Read about the day trip"] },
         { dur: "Evening · 2 h or 2 h 30", h3: "Sunset cruise", turn: "Câmara de Lobos · Cabo Girão · Ribeira Brava", price: `€${P.sunset2}`, live: "sunset", unit: "From · whole boat · up to 5",
-          li: ["Leaves 1 h 15 before sunset", "Drinks, food and complimentary Portuguese wine on deck", "Cabo Girão in the evening light", `2 h 30 option on to Ribeira Brava (€${P.sunset25})`],
+          li: ["Leaves 1 h 30 to 2 h before sunset", "Drinks, food and complimentary Portuguese wine on deck", "Cabo Girão in the evening light", `2 h 30 option on to Ribeira Brava (€${P.sunset25})`],
           href: "/book-sunset", btn: "Book the sunset cruise", more: ["sunset-cruise", "Read about the sunset cruise"] },
       ] }),
     feat([
@@ -609,7 +609,7 @@ PAGES.push({
       ["Was kostet eine private Bootstour auf Madeira?", `Ein fester Preis für das ganze Boot, bis zu 5 Gäste: ${P.sunset2} € für 2 Std. zum Sonnenuntergang, ${P.sunset25} € für 2,5 Std. (Sonnenuntergang oder Tagestour) und ${P.day3} € für die Tagestour mit 3 Std. Nie pro Person.`],
       ["Ist das Boot wirklich nur für uns?", "Ja. Das Boot, die zwei Skipper und die Route gehören nur Ihrer Gruppe, von 1 bis 5 Gästen. Wir mischen nie Gruppen."],
       ["Was ist inklusive?", "Essen und Getränke an Bord, auf beiden Touren. Auf jeder Fahrt außerdem ein Insta360-360°-Video, Drohnenaufnahmen von oben (wenn das Wetter es erlaubt) und hochwertige Fotos mit einer echten Kamera. Paddleboards gibt es auf der Tagestour."],
-      ["Wann fahren die Touren?", "Die Tagestour startet um 10:00 oder 14:00 Uhr. Die Fahrt zum Sonnenuntergang startet 1 Std. 15 Min. vor Sonnenuntergang, damit das Licht das ganze Jahr passt. Der Buchungskalender zeigt die genaue Zeit für Ihr Datum."],
+      ["Wann fahren die Touren?", "Die Tagestour startet um 10:00 oder 14:00 Uhr. Die Fahrt zum Sonnenuntergang startet 1,5 bis 2 Stunden vor Sonnenuntergang, damit das Licht das ganze Jahr passt. Der Buchungskalender zeigt die genaue Zeit für Ihr Datum."],
       ["Wo ist der Treffpunkt?", "Marina do Funchal, Steg C, neben der Statue. Bitte 15 Minuten vor der Abfahrt da sein."],
       ["Kann ich stornieren?", "Ja, kostenlos bis 24 Stunden vor der Abfahrt."],
     ],
@@ -626,7 +626,7 @@ PAGES.push({
           li: ["Baden und Paddeln an der Fajã dos Padres", "Zweiter Badestopp in Ribeira Brava", "Essen und Getränke an Bord", `3 Std. bis Ponta do Sol (${P.day3} €)`],
           href: "/book-day?lang=de", btn: "Tagestour buchen", more: ["hidden-coves-half-day", "Mehr zur Tagestour"] },
         { dur: "Abends · 2 oder 2,5 Std.", h3: "Zum Sonnenuntergang", turn: "Câmara de Lobos · Cabo Girão · Ribeira Brava", price: `€${P.sunset2}`, live: "sunset", unit: "Ab · ganzes Boot · bis zu 5",
-          li: ["Abfahrt 1 Std. 15 Min. vor Sonnenuntergang", "Essen, Getränke und portugiesischer Wein inklusive", "Drohnenaufnahmen an Cabo Girão", `2,5 Std. bis Ribeira Brava (${P.sunset25} €)`],
+          li: ["Abfahrt 1,5 bis 2 Stunden vor Sonnenuntergang", "Essen, Getränke und portugiesischer Wein inklusive", "Drohnenaufnahmen an Cabo Girão", `2,5 Std. bis Ribeira Brava (${P.sunset25} €)`],
           href: "/book-sunset?lang=de", btn: "Sonnenuntergang buchen", more: ["sunset-cruise", "Mehr zur Abendfahrt"] },
       ] }),
     feat([
@@ -670,7 +670,7 @@ PAGES.push({
       ["Combien coûte une excursion en bateau privé à Madère ?", `Un prix fixe pour tout le bateau, jusqu'à 5 personnes : ${P.sunset2} € pour le coucher de soleil de 2 h, ${P.sunset25} € pour 2 h 30 (coucher de soleil ou sortie de jour) et ${P.day3} € pour la sortie de jour de 3 h. Jamais par personne.`],
       ["Le bateau est-il vraiment privé ?", "Oui. Le bateau, les deux skippers et le parcours sont à votre groupe seul, de 1 à 5 personnes. Nous ne mélangeons jamais les groupes."],
       ["Qu'est-ce qui est inclus ?", "Repas et boissons à bord, sur les deux sorties. Sur chaque sortie aussi : une vidéo 360° Insta360, des images de drone vues du ciel (si la météo le permet) et des photos de qualité prises avec un vrai appareil photo. Les paddles sont sur la sortie de jour."],
-      ["À quelle heure partent les sorties ?", "La sortie de jour part à 10:00 ou 14:00. Le coucher de soleil part 1 h 15 avant le coucher du soleil, pour que la lumière soit belle toute l'année. Le calendrier de réservation affiche l'heure exacte de votre date."],
+      ["À quelle heure partent les sorties ?", "La sortie de jour part à 10:00 ou 14:00. Le coucher de soleil part 1 h 30 à 2 h avant le coucher du soleil, pour que la lumière soit belle toute l'année. Le calendrier de réservation affiche l'heure exacte de votre date."],
       ["Où est le point de rendez-vous ?", "Marina do Funchal, ponton C, à côté de la statue. Arrivez 15 minutes avant le départ."],
       ["Puis-je annuler ?", "Oui, gratuitement jusqu'à 24 heures avant le départ."],
     ],
@@ -687,7 +687,7 @@ PAGES.push({
           li: ["Baignade et paddle à Fajã dos Padres", "Deuxième baignade à Ribeira Brava", "Repas et boissons à bord", `3 h jusqu'à Ponta do Sol (${P.day3} €)`],
           href: "/book-day?lang=fr", btn: "Réserver la sortie de jour", more: ["hidden-coves-half-day", "En savoir plus sur la sortie de jour"] },
         { dur: "En soirée · 2 h ou 2 h 30", h3: "Au coucher du soleil", turn: "Câmara de Lobos · Cabo Girão · Ribeira Brava", price: `€${P.sunset2}`, live: "sunset", unit: "Dès · tout le bateau · jusqu'à 5",
-          li: ["Départ 1 h 15 avant le coucher du soleil", "Repas, boissons et vin portugais offert", "Images de drone à Cabo Girão", `2 h 30 jusqu'à Ribeira Brava (${P.sunset25} €)`],
+          li: ["Départ 1 h 30 à 2 h avant le coucher du soleil", "Repas, boissons et vin portugais offert", "Images de drone à Cabo Girão", `2 h 30 jusqu'à Ribeira Brava (${P.sunset25} €)`],
           href: "/book-sunset?lang=fr", btn: "Réserver le coucher de soleil", more: ["sunset-cruise", "En savoir plus sur le coucher de soleil"] },
       ] }),
     feat([
