@@ -1,12 +1,15 @@
 {
  "book-sunset.html": {
-  "description": "Book the private sunset trip from Funchal. Leaves 1 h 15 before sunset: 2h to Cabo Girão €400 or 2h30 to Ribeira Brava €500. Live calendar, pay by card."
+  "description": "Book the private Chifbay sunset trip from Funchal: 2h for €400 or 2h30 for €500. Live calendar, pay by card.",
+  "title": "Book the Sunset Trip from Funchal | Chifbay"
  },
  "book.html": {
-  "title": "Book Your Boat: Private Boat Trips from Funchal | Chifbay"
+  "title": "Book Your Private Boat Trip from Funchal | Chifbay",
+  "description": "Book your private Chifbay boat trip from Funchal. Day trips from €500, sunset trips from €400. Live calendar, pay by card."
  },
  "de/contact.html": {
-  "description": "Kontaktieren Sie Chifbay für eine private Bootstour ab Funchal, Madeira: per WhatsApp, E-Mail oder Anruf beim Skipper. Ohne Mittelsmänner und Gebühren."
+  "description": "Kontaktieren Sie Chifbay für Ihre private Bootstour ab Funchal. WhatsApp, E-Mail oder Telefon, direkt beim Skipper und ohne Gebühren.",
+  "title": "Kontakt und Buchung | Chifbay"
  },
  "de/posts/aguardente-de-cana-madeira-rum-guide.html": {
   "title": "Aguardente de Cana: Madeiras Zuckerrohr-Rum erklärt | Chifbay"
@@ -174,7 +177,8 @@
   "title": "Warum hat Madeira schwarzen Sand? Vulkanstrände erklärt"
  },
  "es/contact.html": {
-  "description": "Contacta con Chifbay para reservar un paseo en barco privado desde Funchal, Madeira. WhatsApp, email o llama al patrón: sin intermediarios ni comisiones."
+  "description": "Contacta con Chifbay para reservar tu excursión en barco privado desde Funchal. WhatsApp, email o teléfono, sin intermediarios.",
+  "title": "Contacto y Reservas | Chifbay"
  },
  "es/posts/aguardente-de-cana-madeira-rum-guide.html": {
   "title": "Aguardente de Cana: el ron de caña de Madeira | Chifbay",
@@ -314,12 +318,12 @@
   "title": "¿Por qué Madeira tiene arena negra? Sus playas volcánicas"
  },
  "fr/contact.html": {
-  "title": "Contact & Réservation : bateau privé à Madère | Chifbay",
-  "description": "Contactez Chifbay pour réserver une sortie en bateau privé depuis Funchal, Madère. WhatsApp, e-mail ou appel au skipper : sans intermédiaire ni frais."
+  "title": "Contact et Réservation | Chifbay",
+  "description": "Contactez Chifbay pour réserver votre sortie en bateau privé depuis Funchal. WhatsApp, e-mail ou téléphone, sans intermédiaire ni frais."
  },
  "fr/index.html": {
-  "description": "Sorties en bateau privé depuis Funchal : tout le bateau pour 5 personnes max., de jour ou au coucher du soleil, dès 400 €. Vidéo 360°, drone et photos inclus.",
-  "title": "Excursion en Bateau Privé à Madère · Funchal | Chifbay"
+  "description": "Chifbay organise des sorties en bateau privé depuis Funchal. Le bateau entier jusqu'à 5 personnes, de jour ou au coucher du soleil, dès 400 €.",
+  "title": "Excursion en Bateau Privé à Madère, Funchal | Chifbay"
  },
  "fr/posts/aguardente-de-cana-madeira-rum-guide.html": {
   "title": "Aguardente de cana : le rhum de canne de Madère | Chifbay"
@@ -466,12 +470,12 @@
   "title": "Pourquoi Madère a-t-elle du sable noir ? | Chifbay"
  },
  "index.html": {
-  "description": "Private boat tours in Madeira from Funchal: the whole boat for up to 5 guests, day or sunset, from €400. 360° video, drone and photos included.",
+  "description": "Chifbay runs private boat tours from Funchal, Madeira. The whole boat for up to 5 guests, by day or at sunset, from €400.",
   "title": "Private Boat Tours & Trips in Madeira from Funchal | Chifbay"
  },
  "it/contact.html": {
-  "title": "Contatti e Prenotazioni | Chifbay, barca privata a Madeira",
-  "description": "Contatta Chifbay per prenotare una gita in barca privata da Funchal, Madeira. WhatsApp, email o chiama lo skipper: nessun intermediario, nessuna commissione."
+  "title": "Contatti e Prenotazioni | Chifbay",
+  "description": "Contatta Chifbay per prenotare la tua gita in barca privata da Funchal. WhatsApp, email o telefono, senza intermediari."
  },
  "it/posts/aguardente-de-cana-madeira-rum-guide.html": {
   "title": "Aguardente de Cana: il rum di canna da zucchero di Madeira"
@@ -968,16 +972,16 @@
   "title": "Why Does Madeira Have Black Sand? Volcanic Beaches Explained"
  },
  "private-boat-tour-madeira.html": {
-  "title": "Private Boat Tour & Charter in Madeira from Funchal | Chifbay",
-  "description": "Private boat tour and charter in Madeira from Funchal: the whole 2026 Karnic R8S for up to 5 guests, two skippers, a swim at Fajã dos Padres. From €400."
+  "title": "Private Boat Tour Madeira: Whole Boat from €400 | Chifbay",
+  "description": "Private Chifbay boat tour from Funchal: the whole boat for up to 5 guests, two skippers, a swim stop or the sunset. From €400."
  },
  "private-boat-vs-catamaran-madeira.html": {
   "title": "Private Boat vs Shared Catamaran in Madeira | Chifbay",
-  "description": "Private boat charter vs shared catamaran tour in Madeira: group size, pricing breakdown, dolphin watching, swimming at Fajã dos Padres and the real value."
+  "description": "Private boat or shared catamaran in Madeira? Group size, real prices, dolphins and swimming compared, so you pick the right trip."
  },
  "pt/contact.html": {
-  "title": "Contacto e Reservas | Chifbay, Passeios de Barco Privados",
-  "description": "Contacte a Chifbay para reservar um passeio de barco privado no Funchal, Madeira. WhatsApp, email ou ligue ao skipper: sem intermediários nem taxas extra."
+  "title": "Contacto e Reservas | Chifbay",
+  "description": "Contacte a Chifbay para reservar o seu passeio de barco privado no Funchal. WhatsApp, email ou telefone, sem intermediários nem taxas."
  },
  "pt/posts/aguardente-de-cana-madeira-rum-guide.html": {
   "title": "Aguardente de Cana: o rum de cana-de-açúcar da Madeira",
@@ -1140,94 +1144,283 @@
   "title": "Porque é que a Madeira tem areia negra? As praias vulcânicas"
  },
  "reviews.html": {
-  "description": "What Chifbay guests really say: every review was written by a verified guest on GetYourGuide or Google, reproduced word for word. 5.0 out of 5, every trip."
+  "description": "Chifbay reviews from verified guests on Google, Tripadvisor and GetYourGuide, copied word for word with a link to each original.",
+  "title": "Guest Reviews of Our Madeira Boat Tours | Chifbay"
  },
  "de/index.html": {
-  "title": "Private Bootstour Madeira ab Funchal · Privatboot | Chifbay",
-  "description": "Private Bootstouren ab Funchal, Madeira: das ganze Boot für bis zu 5 Gäste, tagsüber oder abends, ab 400 €. Insta360-360°-Video, Drohne und Fotos inklusive."
+  "title": "Private Bootstour Madeira ab Funchal | Chifbay",
+  "description": "Chifbay bietet private Bootstouren ab Funchal, Madeira. Das ganze Boot für bis zu 5 Gäste, tagsüber oder zum Sonnenuntergang, ab 400 €."
  },
  "experiences.html": {
-  "title": "Madeira Boat Trips and Tours from Funchal · Chifbay",
-  "description": "Every Chifbay boat trip from Funchal on one page: the day trip with a swim at Fajã dos Padres and the sunset cruise. Private, up to 5 guests, from €400."
+  "title": "Madeira Boat Trips and Tours from Funchal | Chifbay",
+  "description": "All Chifbay boat trips from Funchal: a day trip with a swim stop or a sunset cruise. Private boat for up to 5 guests, from €400."
  },
  "hidden-coves-half-day.html": {
-  "title": "Private Day Boat Trip from Funchal, Madeira · Swim & Paddle",
-  "description": "Private day boat trip from Funchal: Cabo Girão, a swim and paddle at Fajã dos Padres, 2h30 or 3h. Whole boat for up to 5 guests from €500, food and drinks."
+  "title": "Private Day Boat Trip from Funchal with Swimming | Chifbay",
+  "description": "Private Chifbay day trip from Funchal: Cabo Girão, swim and paddle at Fajã dos Padres, food and drinks. Up to 5 guests, from €500."
  },
  "sunset-cruise.html": {
-  "title": "Sunset Cruise Funchal: Private Sunset Boat Trip in Madeira",
-  "description": "Private sunset cruise from Funchal on Madeira's west coast: drinks, food and Portuguese wine on deck, 2h or 2h30. Whole boat for up to 5 from €400."
+  "title": "Sunset Cruise in Funchal: Private Boat Trip | Chifbay",
+  "description": "Private Chifbay sunset cruise from Funchal to Cabo Girão. Food, drinks and drone footage included. Up to 5 guests, from €400."
  },
  "de/experiences.html": {
-  "title": "Bootstouren auf Madeira ab Funchal: alle Fahrten | Chifbay",
-  "description": "Alle Bootstouren von Chifbay ab Funchal auf einer Seite: Tagesausflug mit Baden oder Sonnenuntergang, ganzes Boot für bis zu 5 Gäste, ab 400 €."
+  "title": "Bootstouren auf Madeira ab Funchal | Chifbay",
+  "description": "Alle Chifbay Bootstouren ab Funchal: Tagesausflug mit Baden oder Sonnenuntergang. Privates Boot für bis zu 5 Gäste, ab 400 €."
  },
  "de/hidden-coves-half-day.html": {
-  "title": "Bootsausflug ab Funchal mit Baden, Madeira | Chifbay",
-  "description": "Privater Bootsausflug ab Funchal um 10:00 oder 14:00: Cabo Girão, Baden und Paddeln an der Fajã dos Padres, Essen und Getränke. Bis 5 Gäste, ab 500 €."
+  "title": "Bootsausflug ab Funchal mit Baden | Chifbay",
+  "description": "Privater Chifbay Bootsausflug ab Funchal: Cabo Girão, Baden und SUP an der Fajã dos Padres, Essen und Getränke. Bis 5 Gäste, ab 500 €."
  },
  "de/sunset-cruise.html": {
-  "title": "Bootstour zum Sonnenuntergang ab Funchal, Madeira | Chifbay",
-  "description": "Privates Boot zum Sonnenuntergang ab Funchal: los 1 Std. 15 Min. vor Sonnenuntergang, bis Cabo Girão, Essen, Getränke, Drohne. Bis 5 Gäste, ab 400 €."
+  "title": "Bootstour zum Sonnenuntergang ab Funchal | Chifbay",
+  "description": "Private Chifbay Sonnenuntergangstour ab Funchal bis Cabo Girão. Essen, Getränke und Drohnenaufnahmen inklusive. Bis 5 Gäste, ab 400 €."
  },
  "es/experiences.html": {
   "title": "Excursiones en Barco en Madeira desde Funchal | Chifbay",
-  "description": "Todas las salidas en barco de Chifbay desde Funchal: de día con baño o al atardecer, el barco entero para hasta 5 personas, desde 400 €."
+  "description": "Todas las salidas de Chifbay desde Funchal: de día con baño o al atardecer. Barco privado para hasta 5 personas, desde 400 €."
  },
  "es/hidden-coves-half-day.html": {
   "title": "Excursión en Barco con Baño desde Funchal | Chifbay",
-  "description": "Excursión en barco privado a las 10:00 o 14:00: Cabo Girão, baño y paddle en Fajã dos Padres, comida y bebidas a bordo. Hasta 5 personas, desde 500 €."
+  "description": "Salida privada Chifbay desde Funchal: Cabo Girão, baño y paddle en Fajã dos Padres, comida y bebidas. Hasta 5 personas, desde 500 €."
  },
  "es/index.html": {
   "title": "Excursiones en Barco Privado en Madeira, Funchal | Chifbay",
-  "description": "Excursiones en barco privado desde Funchal: el barco entero para hasta 5 personas, dos patrones, baño en Fajã dos Padres o atardecer. Desde 400 €."
+  "description": "Chifbay organiza excursiones en barco privado desde Funchal. El barco entero para hasta 5 personas, de día o al atardecer, desde 400 €."
  },
  "es/sunset-cruise.html": {
-  "title": "Paseo en Barco al Atardecer en Funchal, Madeira | Chifbay",
-  "description": "Barco privado al atardecer desde Funchal: sale 1 h 15 antes de la puesta de sol, hasta Cabo Girão, comida, bebidas y dron. Hasta 5 personas, desde 400 €."
+  "title": "Paseo en Barco al Atardecer en Funchal | Chifbay",
+  "description": "Atardecer en barco privado Chifbay, de Funchal a Cabo Girão. Comida, bebidas y dron incluidos. Hasta 5 personas, desde 400 €."
  },
  "fr/experiences.html": {
-  "title": "Excursions en bateau à Madère depuis Funchal | Chifbay",
-  "description": "Toutes les sorties en bateau Chifbay depuis Funchal : la journée avec baignade ou le coucher du soleil, tout le bateau pour 5 personnes max., dès 400 €."
+  "title": "Excursions en Bateau à Madère depuis Funchal | Chifbay",
+  "description": "Toutes les sorties Chifbay depuis Funchal : la journée avec baignade ou le coucher du soleil. Bateau privé jusqu'à 5 personnes, dès 400 €."
  },
  "fr/hidden-coves-half-day.html": {
-  "title": "Sortie en bateau depuis Funchal avec baignade | Chifbay",
-  "description": "Sortie en bateau privé depuis Funchal à 10:00 ou 14:00 : Cabo Girão, baignade et paddle à Fajã dos Padres, repas et boissons. 5 personnes max., dès 500 €."
+  "title": "Sortie en Bateau depuis Funchal avec Baignade | Chifbay",
+  "description": "Sortie privée Chifbay depuis Funchal : Cabo Girão, baignade et paddle à Fajã dos Padres, repas et boissons. Jusqu'à 5 personnes, dès 500 €."
  },
  "fr/sunset-cruise.html": {
-  "title": "Balade en bateau au coucher du soleil, Funchal | Chifbay",
-  "description": "Bateau privé au coucher du soleil depuis Funchal : départ 1 h 15 avant le coucher, jusqu'à Cabo Girão, repas, boissons, drone. 5 personnes max., dès 400 €."
+  "title": "Balade en Bateau au Coucher du Soleil, Funchal | Chifbay",
+  "description": "Coucher du soleil en bateau privé Chifbay, de Funchal à Cabo Girão. Repas, boissons et drone inclus. Jusqu'à 5 personnes, dès 400 €."
  },
  "it/experiences.html": {
-  "title": "Gite in Barca a Madeira da Funchal: tutte le uscite | Chifbay",
-  "description": "Tutte le uscite in barca di Chifbay da Funchal: di giorno con bagno o al tramonto, la barca intera fino a 5 persone, da 400 €."
+  "title": "Gite in Barca a Madeira da Funchal | Chifbay",
+  "description": "Tutte le uscite Chifbay da Funchal: di giorno con bagno o al tramonto. Barca privata fino a 5 persone, da 400 €."
  },
  "it/hidden-coves-half-day.html": {
-  "title": "Gita in Barca con Bagno da Funchal, Madeira | Chifbay",
-  "description": "Gita in barca privata alle 10:00 o alle 14:00: Cabo Girão, bagno e paddle a Fajã dos Padres, cibo e bevande a bordo. Fino a 5 persone, da 500 €."
+  "title": "Gita in Barca con Bagno da Funchal | Chifbay",
+  "description": "Uscita privata Chifbay da Funchal: Cabo Girão, bagno e paddle a Fajã dos Padres, cibo e bevande. Fino a 5 persone, da 500 €."
  },
  "it/index.html": {
-  "title": "Gite in Barca Privata a Madeira, da Funchal | Chifbay",
-  "description": "Gite in barca privata da Funchal: la barca intera fino a 5 persone, due skipper, bagno a Fajã dos Padres o tramonto in mare. Da 400 €."
+  "title": "Gite in Barca Privata a Madeira da Funchal | Chifbay",
+  "description": "Chifbay organizza gite in barca privata da Funchal. La barca intera fino a 5 persone, di giorno o al tramonto, da 400 €."
  },
  "it/sunset-cruise.html": {
-  "title": "Gita in Barca al Tramonto a Funchal, Madeira | Chifbay",
-  "description": "Barca privata al tramonto da Funchal: parte 1 h 15 prima del tramonto, fino a Cabo Girão, cibo, bevande e drone. Fino a 5 persone, da 400 €."
+  "title": "Gita in Barca al Tramonto a Funchal | Chifbay",
+  "description": "Tramonto in barca privata Chifbay, da Funchal a Cabo Girão. Cibo, bevande e drone inclusi. Fino a 5 persone, da 400 €."
  },
  "pt/experiences.html": {
   "title": "Passeios de Barco na Madeira a partir do Funchal | Chifbay",
-  "description": "Todos os passeios de barco Chifbay a partir do Funchal: de dia com banhos ou ao pôr do sol, o barco inteiro para até 5 pessoas, desde 400 €."
+  "description": "Todos os passeios Chifbay a partir do Funchal: de dia com banhos ou ao pôr do sol. Barco privado para até 5 pessoas, desde 400 €."
  },
  "pt/hidden-coves-half-day.html": {
-  "title": "Passeio de Barco com Banhos a partir do Funchal | Chifbay",
-  "description": "Passeio de barco privado às 10:00 ou 14:00: Cabo Girão, banhos e paddle na Fajã dos Padres, comida e bebidas a bordo. Até 5 pessoas, desde 500 €."
+  "title": "Passeio de Barco com Banhos no Funchal | Chifbay",
+  "description": "Passeio privado Chifbay a partir do Funchal: Cabo Girão, banhos e paddle na Fajã dos Padres, comida e bebidas. Até 5 pessoas, desde 500 €."
  },
  "pt/index.html": {
   "title": "Passeios de Barco Privados na Madeira, Funchal | Chifbay",
-  "description": "Passeios de barco privados a partir do Funchal: o barco inteiro para até 5 pessoas, dois skippers, banhos em Fajã dos Padres ou pôr do sol. Desde 400 €."
+  "description": "A Chifbay organiza passeios de barco privados no Funchal. O barco inteiro para até 5 pessoas, de dia ou ao pôr do sol, desde 400 €."
  },
  "pt/sunset-cruise.html": {
   "title": "Passeio de Barco ao Pôr do Sol no Funchal | Chifbay",
-  "description": "Barco privado ao pôr do sol a partir do Funchal: sai 1 h 15 antes do pôr do sol, até ao Cabo Girão, comida, bebidas e drone. Até 5 pessoas, desde 400 €."
+  "description": "Pôr do sol em barco privado Chifbay, do Funchal ao Cabo Girão. Comida, bebidas e drone incluídos. Até 5 pessoas, desde 400 €."
+ },
+ "about.html": {
+  "title": "Our Boat and Crew in Madeira | Chifbay",
+  "description": "Meet the Chifbay boat and crew: a 2026 Karnic R8S and two local skippers from Funchal, taking one private group at a time."
+ },
+ "fr/about.html": {
+  "title": "Notre Bateau et Notre Équipage à Madère | Chifbay",
+  "description": "Le bateau et l'équipage Chifbay : un Karnic R8S de 2026 et deux skippers de Funchal, un seul groupe privé à la fois."
+ },
+ "de/about.html": {
+  "title": "Unser Boot und Unsere Crew auf Madeira | Chifbay",
+  "description": "Boot und Crew von Chifbay: eine Karnic R8S von 2026 und zwei Skipper aus Funchal, immer nur eine private Gruppe."
+ },
+ "pt/about.html": {
+  "title": "O Nosso Barco e a Tripulação na Madeira | Chifbay",
+  "description": "O barco e a tripulação Chifbay: um Karnic R8S de 2026 e dois skippers do Funchal, um só grupo privado de cada vez."
+ },
+ "es/about.html": {
+  "title": "Nuestro Barco y Tripulación en Madeira | Chifbay",
+  "description": "El barco y la tripulación de Chifbay: un Karnic R8S de 2026 y dos patrones de Funchal, un solo grupo privado cada vez."
+ },
+ "it/about.html": {
+  "title": "La Nostra Barca e l'Equipaggio a Madeira | Chifbay",
+  "description": "La barca e l'equipaggio Chifbay: un Karnic R8S del 2026 e due skipper di Funchal, un solo gruppo privato alla volta."
+ },
+ "practical.html": {
+  "title": "Practical Information for Your Boat Trip | Chifbay",
+  "description": "Meeting point, departure times, what is on board and what to bring for your private Chifbay boat trip from Marina do Funchal."
+ },
+ "fr/practical.html": {
+  "title": "Infos Pratiques pour Votre Sortie en Bateau | Chifbay",
+  "description": "Point de rendez-vous, horaires, ce qui est à bord et quoi apporter pour votre sortie privée Chifbay depuis la Marina do Funchal."
+ },
+ "de/practical.html": {
+  "title": "Praktische Infos zu Ihrer Bootstour | Chifbay",
+  "description": "Treffpunkt, Abfahrtszeiten, was an Bord ist und was Sie mitbringen für Ihre private Chifbay Bootstour ab der Marina do Funchal."
+ },
+ "pt/practical.html": {
+  "title": "Informações Práticas para o Seu Passeio | Chifbay",
+  "description": "Ponto de encontro, horários, o que há a bordo e o que levar no seu passeio privado Chifbay a partir da Marina do Funchal."
+ },
+ "es/practical.html": {
+  "title": "Información Práctica para tu Excursión | Chifbay",
+  "description": "Punto de encuentro, horarios, qué hay a bordo y qué llevar a tu salida privada Chifbay desde la Marina do Funchal."
+ },
+ "it/practical.html": {
+  "title": "Informazioni Pratiche per la Tua Gita | Chifbay",
+  "description": "Punto d'incontro, orari, cosa c'è a bordo e cosa portare per la tua uscita privata Chifbay dalla Marina do Funchal."
+ },
+ "contact.html": {
+  "title": "Contact and Booking | Chifbay",
+  "description": "Contact Chifbay to book a private boat tour from Funchal, Madeira. WhatsApp, email or phone, direct with the skipper and no booking fees."
+ },
+ "blog.html": {
+  "title": "Madeira Travel Guides and Stories | Chifbay",
+  "description": "Madeira travel guides, top 10 lists, things to do and island stories from the Chifbay crew in Funchal."
+ },
+ "fr/blog.html": {
+  "title": "Guides de Voyage et Récits de Madère | Chifbay",
+  "description": "Guides de voyage, top 10, choses à faire et récits de Madère par l'équipage Chifbay à Funchal."
+ },
+ "de/blog.html": {
+  "title": "Reiseführer und Geschichten aus Madeira | Chifbay",
+  "description": "Reiseführer, Top 10 Listen, Ausflugstipps und Inselgeschichten von der Chifbay Crew in Funchal."
+ },
+ "pt/blog.html": {
+  "title": "Guias de Viagem e Histórias da Madeira | Chifbay",
+  "description": "Guias de viagem, listas top 10, o que fazer e histórias da Madeira pela tripulação Chifbay no Funchal."
+ },
+ "es/blog.html": {
+  "title": "Guías de Viaje e Historias de Madeira | Chifbay",
+  "description": "Guías de viaje, listas top 10, qué hacer e historias de Madeira de la tripulación Chifbay en Funchal."
+ },
+ "it/blog.html": {
+  "title": "Guide di Viaggio e Storie di Madeira | Chifbay",
+  "description": "Guide di viaggio, top 10, cose da fare e storie di Madeira dall'equipaggio Chifbay a Funchal."
+ },
+ "best-boat-trips-madeira.html": {
+  "title": "Boat Trips in Madeira 2026: Best Tours Compared | Chifbay",
+  "description": "Boat trips in Madeira compared: private boats, shared catamarans, whale watching and sailing, with prices and real operators."
+ },
+ "fr/best-boat-trips-madeira.html": {
+  "title": "Excursion en Bateau à Madère : Comparatif 2026 | Chifbay",
+  "description": "Excursions en bateau à Madère comparées : bateau privé, catamaran, dauphins et voilier, avec les prix et les vrais opérateurs."
+ },
+ "de/best-boat-trips-madeira.html": {
+  "title": "Bootstour Madeira: Die Besten Touren 2026 | Chifbay",
+  "description": "Bootstouren auf Madeira im Vergleich: Privatboot, Katamaran, Delfine und Segeln, mit Preisen und echten Anbietern."
+ },
+ "pt/best-boat-trips-madeira.html": {
+  "title": "Passeios de Barco na Madeira: Os Melhores em 2026 | Chifbay",
+  "description": "Passeios de barco na Madeira comparados: barco privado, catamarã, golfinhos e veleiro, com preços e operadores reais."
+ },
+ "es/best-boat-trips-madeira.html": {
+  "title": "Excursiones en Barco en Madeira: Las Mejores 2026 | Chifbay",
+  "description": "Excursiones en barco en Madeira comparadas: barco privado, catamarán, delfines y velero, con precios y empresas reales."
+ },
+ "it/best-boat-trips-madeira.html": {
+  "title": "Gite in Barca a Madeira: Le Migliori nel 2026 | Chifbay",
+  "description": "Gite in barca a Madeira a confronto: barca privata, catamarano, delfini e barca a vela, con prezzi e operatori reali."
+ },
+ "fr/private-boat-tour-madeira.html": {
+  "title": "Excursion Bateau Privé Madère depuis Funchal | Chifbay",
+  "description": "Excursion privée Chifbay depuis Funchal : le bateau entier jusqu'à 5 personnes, deux skippers, baignade ou coucher du soleil, dès 400 €."
+ },
+ "de/private-boat-tour-madeira.html": {
+  "title": "Private Bootstour Madeira: Privatboot ab Funchal | Chifbay",
+  "description": "Private Chifbay Bootstour ab Funchal: das ganze Boot für bis zu 5 Gäste, zwei Skipper, Baden oder Sonnenuntergang, ab 400 €."
+ },
+ "new-years-eve-fireworks-boat-madeira.html": {
+  "title": "New Year's Eve Fireworks by Boat in Funchal | Chifbay",
+  "description": "Watch the Madeira New Year fireworks from the sea on 31 Dec 2026. €500 per person on a small shared boat, dinner and Champagne included."
+ },
+ "fr/new-years-eve-fireworks-boat-madeira.html": {
+  "title": "Feu d'Artifice du Nouvel An en Bateau, Funchal | Chifbay",
+  "description": "Le feu d'artifice du Nouvel An à Madère vu de la mer, le 31 déc. 2026. 500 € par personne, petit bateau partagé, dîner inclus."
+ },
+ "de/new-years-eve-fireworks-boat-madeira.html": {
+  "title": "Silvesterfeuerwerk vom Boot in Funchal | Chifbay",
+  "description": "Das Silvesterfeuerwerk auf Madeira vom Meer aus, 31.12.2026. 500 € pro Person auf einem kleinen geteilten Boot, Abendessen inklusive."
+ },
+ "pt/new-years-eve-fireworks-boat-madeira.html": {
+  "title": "Fogo de Artifício de Fim de Ano de Barco, Funchal | Chifbay",
+  "description": "O fogo de artifício da passagem de ano na Madeira visto do mar, 31 dez 2026. 500 € por pessoa, barco pequeno partilhado."
+ },
+ "es/new-years-eve-fireworks-boat-madeira.html": {
+  "title": "Fuegos Artificiales de Nochevieja en Barco, Funchal | Chifbay",
+  "description": "Los fuegos artificiales de Nochevieja en Madeira desde el mar, 31 dic 2026. 500 € por persona, barco pequeño compartido."
+ },
+ "it/new-years-eve-fireworks-boat-madeira.html": {
+  "title": "Fuochi di Capodanno in Barca a Funchal | Chifbay",
+  "description": "I fuochi di Capodanno a Madeira visti dal mare, 31 dic 2026. 500 € a persona, piccola barca condivisa, cena inclusa."
+ },
+ "privacy.html": {
+  "title": "Privacy Policy | Chifbay",
+  "description": "How Chifbay collects, uses and protects your personal data when you book a private boat tour in Funchal, Madeira."
+ },
+ "fr/privacy.html": {
+  "title": "Politique de Confidentialité | Chifbay",
+  "description": "Comment Chifbay collecte, utilise et protège vos données personnelles pour vos excursions en bateau privé à Funchal."
+ },
+ "de/privacy.html": {
+  "title": "Datenschutzerklärung | Chifbay",
+  "description": "Wie Chifbay Ihre personenbezogenen Daten bei privaten Bootstouren in Funchal erhebt, verwendet und schützt."
+ },
+ "pt/privacy.html": {
+  "title": "Política de Privacidade | Chifbay",
+  "description": "Como a Chifbay recolhe, utiliza e protege os seus dados pessoais nos passeios de barco privados no Funchal."
+ },
+ "es/privacy.html": {
+  "title": "Política de Privacidad | Chifbay",
+  "description": "Cómo Chifbay recopila, utiliza y protege tus datos personales en las excursiones en barco privado en Funchal."
+ },
+ "it/privacy.html": {
+  "title": "Informativa sulla Privacy | Chifbay",
+  "description": "Come Chifbay raccoglie, utilizza e protegge i tuoi dati personali per le gite in barca privata a Funchal."
+ },
+ "boat-rental-with-skipper-funchal.html": {
+  "title": "Boat Rental with Skipper in Funchal | Chifbay",
+  "description": "Rent a boat with skipper in Funchal: a private 2026 Karnic R8S with two licensed local skippers. Up to 5 guests, from €400."
+ },
+ "book-day.html": {
+  "title": "Book the Day Trip from Funchal | Chifbay",
+  "description": "Book the private Chifbay day trip from Funchal: 2h30 for €500 or 3h for €600. Swimming, paddle and drone. Live calendar."
+ },
+ "cabo-girao-boat-tour.html": {
+  "title": "Cabo Girão Boat Tour from Funchal | Chifbay",
+  "description": "Private Cabo Girão boat tour from Funchal. See the 580 m cliff from below, with drone footage, food and drinks. From €400."
+ },
+ "faja-dos-padres-boat-trip.html": {
+  "title": "Fajã dos Padres Boat Trip: Swim and Paddle | Chifbay",
+  "description": "Private boat trip from Funchal to Fajã dos Padres. Swim and paddle at the cove with no road in. Up to 5 guests, from €500."
+ },
+ "review.html": {
+  "title": "Leave a Review | Chifbay",
+  "description": "Sailed with Chifbay? Tell us how your private boat trip in Madeira went. The skipper personally reads your feedback."
+ },
+ "terms.html": {
+  "title": "Terms of Service | Chifbay",
+  "description": "Booking terms for Chifbay private boat tours in Funchal, Madeira: payment, weather, cancellations and safety on board."
+ },
+ "de/bootstour-funchal.html": {
+  "title": "Bootstour Funchal: Privat ab der Marina | Chifbay",
+  "description": "Private Chifbay Bootstour ab der Marina do Funchal. Tagestour mit Baden oder Sonnenuntergang am Abend, ab 400 € pro Boot."
+ },
+ "pt/passeio-de-barco-funchal.html": {
+  "title": "Passeio de Barco no Funchal: Barco Privado | Chifbay",
+  "description": "Passeio de barco privado Chifbay a partir da Marina do Funchal. De dia com banhos ou ao pôr do sol, desde 400 € por barco."
  }
 }

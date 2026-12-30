@@ -156,7 +156,7 @@ ${productSchema(p)}
 <body>
 
 <nav id="nav"><div class="wrap ni">
-  <a class="logo" href="/"><img decoding="async" src="assets/logo-white.png" alt="Chifbay — private boat tours in Madeira, Funchal"></a>
+  <a class="logo" href="/"><img decoding="async" src="assets/logo-white.png" alt="Chifbay"></a>
   <nav class="nl">
     <a href="/">Home</a>
     <a href="experiences.html">Experiences</a>
@@ -303,7 +303,7 @@ ${productSchema(p)}
   <div class="wrap">
     <div class="fg">
       <div class="fb2">
-        <div class="logo" style="margin-bottom:16px"><img decoding="async" src="assets/logo-white.png" alt="Chifbay — private boat tours in Madeira, Funchal" loading="lazy" style="height:42px;width:auto;display:block"></div>
+        <div class="logo" style="margin-bottom:16px"><img decoding="async" src="assets/logo-white.png" alt="Chifbay" loading="lazy" style="height:42px;width:auto;display:block"></div>
         <p>Private boat tours from Funchal, Madeira. Sunset runs along the west coast and day trips with swimming and paddle - your group only, always.</p>
       </div>
       <div class="fc"><h3>Book</h3>
