@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/*theme*/(function(){var d=document.documentElement;try{var t=localStorage.getItem('cb-theme2');if(t!=='light'&&t!=='dark')t='light';d.setAttribute('data-theme',t)}catch(e){d.setAttribute('data-theme','light')}try{var x=JSON.parse(sessionStorage.getItem('cb-tx')||'null'),n=function(p){return p.replace(/(index)?(\.html)?\/?$/,'')||'/'};if(x&&Date.now()-x.t<6000&&n(String(x.u).split('?')[0])===n(location.pathname)){d.classList.add('cbtx');d.style.setProperty('--txp','"'+(x.p|0)+'%"')}}catch(e){}})();</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex"/>
+<title>Your boat ticket | Chifbay</title>
+<meta name="description" content="Your ticket for the boat trip in Madeira. Add it to your phone."/>
+<meta property="og:title" content="Your boat ticket"/>
+<meta property="og:description" content="Boat trip in Madeira with Chifbay. Tap to put the ticket on your phone."/>
+<meta property="og:image" content="https://chifbay.com/assets/mail/v2/hero-sunset-en.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="1000"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="/assets/favicon.ico" sizes="any"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/peak.min.css"/>
+<script defer src="/track.min.js"></script>
+<style>
+.dnwrap{max-width:640px;margin:0 auto;padding:90px 20px 110px;text-align:center}
+.dnmark{width:74px;height:74px;border-radius:50%;margin:0 auto 26px;display:flex;align-items:center;
+  justify-content:center;background:rgba(var(--teal-rgb),.12);border:1px solid rgba(var(--teal-rgb),.45);font-size:32px}
+.dnh{font-family:'Satoshi','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:clamp(28px,4.4vw,40px);margin:0 0 12px}
+.dnsub{opacity:.66;font-size:16px;line-height:1.65;margin:0 0 34px}
+.dnnext{margin-top:32px;font-size:14.5px;opacity:.62;line-height:1.7}
+.dnbtn{display:inline-block;margin-top:28px;padding:14px 32px;border-radius:100px;
+  background:var(--teal,#e0be7a);color:var(--on-accent,#050f18);font-weight:600;text-decoration:none}
+  .dnback{display:inline-block;margin-top:18px;font-size:14.5px;opacity:.55;
+  color:inherit;text-decoration:underline}
+.dnsub a{color:var(--teal,#e0be7a)}
+.dntest{margin:0 0 18px;padding:10px 14px;border-radius:10px;font-size:13px;letter-spacing:.04em;
+  background:rgba(212,84,84,.12);border:1px solid rgba(212,84,84,.45);color:#ffc9c9}
+:root[data-theme="light"] .dntest{color:#8c1d1d;background:rgba(212,84,84,.1)}
+</style>
+<link rel="stylesheet" href="/ticket.css?v=1"/>
+<link rel="stylesheet" href="/tide.min.css"/>
+<link rel="stylesheet" href="/marina.min.css"/>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap ni">
+  <a class="logo" href="/"><img decoding="async" src="/assets/logo-white.png" alt="Chifbay"></a>
+</div></nav>
+
+<main class="dnwrap">
+  <div id="dnbody"><p class="dnsub">Getting your ticket…</p></div>
+</main>
+
+<script src="/booking-config.min.js"></script>
+<script src="/ticket.js?v=1"></script>
+<script>
+/* The ticket of the other guests: chifbay.com/ticket?t=<code>, sent by the one who booked. No price, no e-mail here. */
+(function () {
+  var body = document.getElementById("dnbody"), t = new URLSearchParams(location.search).get("t") || "";
+  function say(title, text) { body.innerHTML = '<h1 class="dnh">' + title + '</h1><p class="dnsub">' + text + '</p>'; }
+  var help = '<a href="https://wa.me/351937200320">Message us on WhatsApp</a> and we will help.';
+  if (!/^[0-9a-f]{20}$/.test(t)) return say("This link is not complete", "Ask the person who booked to send it again, or " + help.replace("Message", "message"));
+  fetch(window.CHIFBAY_API + "/v1/ticket?t=" + t).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (res) {
+    if (res.cancelled) return say("This trip is cancelled", "Ask the person who booked. " + help);
+    if (!res.booked) return say("We could not find this ticket", "Ask the person who booked to send the link again. " + help);
+    res.guest = true;
+    res.link = "https://chifbay.com/ticket?t=" + t;
+    var day = new Date(res.booking.date + "T00:00:00Z").toLocaleDateString("en", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    body.innerHTML = '<div class="dnmark">⚓</div><h1 class="dnh">See you on board</h1>' +
+      '<p class="dnsub">Your own ticket for the trip.</p>' + cbTicket.html(res, day) +
+      '<p class="dnnext">Arriving at the pontoon 5 minutes before departure is plenty. Bring a towel, sunscreen and a light layer for the run back.</p>' +
+      '<div><a class="dnbtn" href="https://maps.google.com/?q=Marina+do+Funchal" target="_blank" rel="noopener">Open in Maps</a></div>' +
+      '<div><a class="dnback" href="/">Discover Chifbay</a></div>';
+    cbTicket.ready(res, true);
+  }).catch(function () { say("We could not load your ticket", "Please try again in a minute. " + help); });
+})();
+</script>
+<script src="/tide.min.js" defer></script>
+<script src="/vendor/motion/motion-11.18.2.min.js" defer></script>
+<script src="/marina.min.js" defer></script>
+</body>
+</html>
