@@ -53,6 +53,45 @@
 .nye-inc li{position:relative;padding:7px 0 7px 22px;font-size:.92rem;line-height:1.45;border-top:1px solid var(--line)}
 .nye-inc li:first-child{border-top:0}
 .nye-inc li::before{content:"";position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--m-gold)}
+/* booking block, right under the first picture (31 Dec 2026) */
+.nb{padding-top:clamp(92px,9vw,120px)}
+.nb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);grid-template-areas:"head form" "facts form";grid-template-rows:auto 1fr;gap:0 clamp(32px,6vw,96px);align-items:start}
+.nb-head{grid-area:head}.nb-form{grid-area:form}.nb-facts{grid-area:facts}
+.nb h2{font-size:clamp(2.1rem,4.4vw,3.6rem);line-height:1.05;margin:0}
+.nb-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:16px 0 0}
+.nb-price b{font-size:clamp(2rem,3.4vw,2.8rem);font-weight:900;letter-spacing:-.035em;line-height:1}
+.nb-price span,.nb-rv,.nb-small,.nb-line span{color:var(--mist)}
+.nb-rv{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:14px 0 0;font-size:.92rem}
+.nb-rv svg{width:92px;height:16px;fill:var(--m-gold);flex:none}
+.nb-facts{margin-top:32px}
+.nb-form{border:1px solid var(--line-2,var(--line));border-radius:var(--radius-lg,14px);padding:28px;box-shadow:var(--m-shadow)}
+.nb-status{margin:0 0 20px;font-size:.95rem;line-height:1.45;font-weight:600}
+.nb-status small{display:block;font-size:.88rem;font-weight:400;color:var(--mist)}
+.nb-form fieldset{border:0;margin:0;padding:0;min-width:0}
+.nb-form legend,.nb-form label.f{display:block;padding:0;margin:0 0 8px;font-size:.9rem;font-weight:600}
+.nb-seats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:20px}
+.nb-seats label{position:relative;display:block}
+.nb-seats input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.nb-seats span{display:flex;align-items:center;justify-content:center;height:52px;border:1px solid var(--line-2,var(--line));border-radius:10px;font-size:1.1rem;font-weight:700}
+.nb-seats input:checked+span{background:#0b2236;border-color:#0b2236;color:#fff}
+:root:not([data-theme="light"]) .nb-seats input:checked+span{background:#fff;border-color:#fff;color:#0b2236}
+.nb-seats input:focus-visible+span{outline:2px solid var(--m-gold);outline-offset:2px}
+.nb-seats input:disabled{cursor:not-allowed}.nb-seats input:disabled+span{opacity:.35;text-decoration:line-through}
+.nb-f{margin-bottom:14px}
+.nb-f input{width:100%;box-sizing:border-box;height:52px;padding:0 14px;border-radius:10px;border:1px solid var(--line-2,var(--line));background:transparent;color:inherit;font:inherit;font-size:1rem}
+.nb-f input:focus{outline:2px solid var(--m-gold);outline-offset:1px}
+.nb-f input[aria-invalid="true"]{border-color:#c0392b}
+.nb-err{color:#c0392b;font-size:.88rem;line-height:1.4;margin:6px 0 0}.nb-err:empty{display:none}
+:root:not([data-theme="light"]) .nb-err{color:#ff9d8f}
+.nb-line{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:0;font-size:.95rem}
+.nb-line b{white-space:nowrap}
+.nb-line.now{margin-top:20px}.nb-line.now span{color:inherit;font-weight:600}.nb-line.now b{font-size:1.5rem;font-weight:900;letter-spacing:-.03em}
+.nb-form .btn{width:100%;min-height:56px;justify-content:center;margin-top:16px;white-space:nowrap}
+.nb-form .btn[disabled]{opacity:.45;cursor:not-allowed}
+.nb-small{font-size:.84rem;line-height:1.5;margin:12px 0 0}
+.nb-form[data-s="off"] .nb-in{display:none}.nb-form:not([data-s="off"]) .nb-wa{display:none}
+.nb-on .wa{opacity:0;pointer-events:none}
+@media (max-width:860px){.nb-grid{display:flex;flex-direction:column;gap:24px;align-items:stretch}.nb-facts{margin-top:8px}.nb-form{padding:22px 18px}}
 @media (max-width:1100px){.nye-inc{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:820px){.nye-book{grid-template-columns:1fr}}
 @media (max-width:560px){.nye-inc{grid-template-columns:1fr}.nye-form{padding:22px 18px}}
@@ -87,7 +126,7 @@
   </nav>
   <div style="display:flex;align-items:center">
     <div class="langsel" style="margin-right:14px"><button class="langbtn" title="Language"><span aria-hidden="true">🌐</span> <span class="langcode">DE</span> <span aria-hidden="true">▾</span></button><div class="langmenu"><a href="/new-years-eve-fireworks-boat-madeira">English</a><a href="/fr/new-years-eve-fireworks-boat-madeira">Français</a><a href="/de/new-years-eve-fireworks-boat-madeira">Deutsch</a><a href="/pt/new-years-eve-fireworks-boat-madeira">Português</a><a href="/es/new-years-eve-fireworks-boat-madeira">Español</a><a href="/it/new-years-eve-fireworks-boat-madeira">Italiano</a></div></div>
-    <a class="nc" href="/book?lang=de">Jetzt buchen</a>
+    <a class="nc" href="#book">Jetzt buchen</a>
     <button class="navtoggle" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </div></nav>
@@ -114,6 +153,120 @@
     </div>
   </div>
 </header>
+
+<section class="chapter nb" id="book">
+  <div class="wrap-w nb-grid">
+    <div class="nb-head">
+      <h2 class="display">Buchen Sie <em>Ihren Platz</em></h2>
+      <p class="nb-price"><b>250 €</b><span>pro Person, alles inklusive</span></p>
+      <p class="nb-rv"><svg viewBox="0 0 92 16" aria-hidden="true"><path transform="translate(0)" d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6l-4.9 2.6.9-5.5-4-3.9L5.6 5z"/><path transform="translate(19)" d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6l-4.9 2.6.9-5.5-4-3.9L5.6 5z"/><path transform="translate(38)" d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6l-4.9 2.6.9-5.5-4-3.9L5.6 5z"/><path transform="translate(57)" d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6l-4.9 2.6.9-5.5-4-3.9L5.6 5z"/><path transform="translate(76)" d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6l-4.9 2.6.9-5.5-4-3.9L5.6 5z"/></svg><span>73 Bewertungen auf Google, Tripadvisor und GetYourGuide</span></p>
+    </div>
+    <form class="nb-form" id="nye-form" novalidate>
+      <p class="nb-status" id="nye-status" role="status" aria-live="polite">Die Nacht wird geprüft…</p>
+      <div class="nb-in">
+        <fieldset><legend>Wie viele Plätze?</legend><div class="nb-seats"><label><input type="radio" name="guests" value="1"><span>1</span></label><label><input type="radio" name="guests" value="2" checked><span>2</span></label><label><input type="radio" name="guests" value="3"><span>3</span></label><label><input type="radio" name="guests" value="4"><span>4</span></label><label><input type="radio" name="guests" value="5"><span>5</span></label></div></fieldset>
+          <div class="nb-f"><label class="f" for="nye-name">Ihr Name</label><input id="nye-name" name="name" type="text" autocomplete="name" aria-describedby="nye-name-err" required><p class="nb-err" id="nye-name-err"></p></div>
+          <div class="nb-f"><label class="f" for="nye-email">E-Mail</label><input id="nye-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" aria-describedby="nye-email-err" required><p class="nb-err" id="nye-email-err"></p></div>
+          <div class="nb-f"><label class="f" for="nye-phone">Telefon, WhatsApp geht auch</label><input id="nye-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="nye-phone-err" required><p class="nb-err" id="nye-phone-err"></p></div>
+        <p class="nb-line now"><span>Anzahlung jetzt (20 %)</span><b id="nye-total"></b></p>
+        <p class="nb-line"><span>Danach an Bord</span><b id="nye-rest"></b></p>
+        <button class="btn btn-p btn-lg" id="nye-pay" type="submit" disabled>Anzahlung leisten</button>
+        <p class="nb-err" id="nye-err" role="alert"></p>
+        <p class="nb-small">Sichere Kartenzahlung mit Stripe. Ihre Plätze sind gebucht, sobald die Anzahlung bezahlt ist. Den Rest zahlen Sie am Abend selbst an Bord.</p>
+      </div>
+      <a class="btn btn-p btn-lg nb-wa" href="https://wa.me/351937200320" target="_blank" rel="noopener">Skipper fragen</a>
+    </form>
+    <div class="nb-facts">
+      <ul class="nye-facts">
+        <li><span>Datum</span><b>Donnerstag, 31. Dezember 2026</b></li>
+        <li><span>Auf dem Wasser</span><b>22:00 bis 01:00 (Treffen um 21:45)</b></li>
+        <li><span>Treffpunkt</span><b>Marina do Funchal, Steg C</b></li>
+      </ul>
+      <p class="nye-note">Sie buchen einen Platz, nicht das ganze Boot: Es sind andere Gäste an Bord.</p>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  "use strict";
+  var API = "https://chifbay-booking-api.chifandcopt.workers.dev", ID = "nye-2026", SEAT = 25000, DEP = 5000, LANG = "de";
+  var T = {"s":{"checking":"Die Nacht wird geprüft…","open":"Noch {n} Plätze verfügbar.","one":"Noch 1 Platz verfügbar.","taken":"Das Boot ist voll. Schreiben Sie uns für das Feuerwerk im nächsten Jahr oder für einen anderen Abend.","past":"Die Online-Buchung ist für heute Abend geschlossen. Schreiben Sie uns auf WhatsApp.","closed":"Die Buchung für diese Nacht ist geschlossen. Schreiben Sie uns auf WhatsApp.","error":"Die Nacht konnte gerade nicht geprüft werden. Versuchen Sie es noch einmal oder schreiben Sie uns auf WhatsApp."},"e":{"name":"Bitte geben Sie Ihren Namen an.","email":"Bitte geben Sie eine gültige E-Mail an.","phone":"Bitte geben Sie eine Telefonnummer an (WhatsApp geht auch).","fail":"Die Zahlungsseite ließ sich nicht öffnen. Versuchen Sie es noch einmal oder schreiben Sie uns auf WhatsApp."},"pay":"Anzahlung leisten","busy":"Zahlungsseite wird geöffnet…","closes":"Online buchbar bis 21:00 Uhr."};
+  var root = document.documentElement, form = document.getElementById("nye-form"), st = document.getElementById("nye-status"), btn = document.getElementById("nye-pay");
+  var F = ["name", "email", "phone"], busy = false;
+  function $(id) { return document.getElementById(id); }
+  function eur(cents) { return new Intl.NumberFormat("de", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(cents / 100); }
+  function n() { return +form.guests.value; }
+  function show(k, left) {
+    var open = k === "open", wait = k === "checking";
+    st.textContent = (open && left === 1 && T.s.one || T.s[k]).replace("{n}", left);
+    if (open) { var c = document.createElement("small"); c.textContent = T.closes; st.appendChild(c); }
+    form.dataset.s = open || wait ? k : "off";
+    btn.disabled = !open;
+  }
+  function sum() {
+    $("nye-total").textContent = eur(n() * DEP);
+    $("nye-rest").textContent = eur(n() * (SEAT - DEP));
+    if (!busy) btn.textContent = T.pay + " · " + eur(n() * DEP);
+  }
+  // never offer more seats than are left
+  function seats(left) {
+    document.querySelectorAll("[data-nye-left]").forEach(function (el) { el.textContent = left; });
+    Array.prototype.forEach.call(form.guests, function (r) {
+      r.disabled = +r.value > left;
+      if (left > 0 && n() > left && +r.value === left) r.checked = true;
+    });
+    sum();
+  }
+  function load() {
+    return fetch(API + "/v1/quote?id=" + ID)
+      .then(function (r) { if (!r.ok) throw new Error(r.status === 404 ? "closed" : "error"); return r.json(); })
+      .then(function (q) {
+        // the page and the store must agree on the price. An old copy of the page loads itself again, once.
+        if (q.kind === "seats" && q.state === "open" && (q.seatPrice !== SEAT || q.seatDeposit !== DEP) && !/[?&]r=/.test(location.search)) {
+          location.replace(location.pathname + "?r=" + Date.now() + "#book"); return;
+        }
+        if (q.kind !== "seats" || q.seatPrice !== SEAT || q.seatDeposit !== DEP || q.state !== "open") return show("closed");
+        seats(q.seatsLeft);
+        show(q.availability || "error", q.seatsLeft);
+      })
+      .catch(function (e) { show(e && e.message === "closed" ? "closed" : "error"); });
+  }
+  function bad(k, on) { form[k].setAttribute("aria-invalid", on ? "true" : "false"); $("nye-" + k + "-err").textContent = on ? T.e[k] : ""; }
+  function good(k) {
+    var v = form[k].value.trim();
+    return k === "name" ? v.length > 1 : k === "email" ? /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) : v.replace(/[^\d]/g, "").length > 5;
+  }
+  F.forEach(function (k) { form[k].addEventListener("input", function () { if (good(k)) bad(k, false); }); });
+  form.addEventListener("change", function (ev) { if (ev.target.name === "guests") sum(); });
+  sum();
+  show("checking");
+  load();
+  // back from the payment page: the browser may show this page as it was left
+  window.addEventListener("pageshow", function (ev) { if (ev.persisted) { busy = false; sum(); load(); } });
+  // the round WhatsApp button never sits on the form
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { root.classList.toggle("nb-on", e[0].isIntersecting); }).observe(form);
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (btn.disabled) return;
+    $("nye-err").textContent = "";
+    var wrong = F.filter(function (k) { bad(k, !good(k)); return !good(k); });
+    if (wrong.length) { form[wrong[0]].focus(); return; }
+    busy = true; btn.disabled = true; btn.textContent = T.busy;
+    fetch(API + "/v1/quote-checkout", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: ID, name: form.name.value.trim(), email: form.email.value.trim(), phone: form.phone.value.trim(), guests: n(), seatDeposit: DEP, lang: LANG }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.url) throw new Error("refused");
+        location.href = j.url;
+      })
+      .catch(function () {
+        // read the seats again: someone may have taken the last ones
+        busy = false; sum();
+        load().then(function () { $("nye-err").textContent = T.e.fail; });
+      });
+  });
+})();
+</script>
 
 <section class="chapter">
   <div class="wrap-w">
@@ -215,101 +368,10 @@
   </div>
 </section>
 
-<section class="chapter" style="padding-top:0" id="book">
-  <div class="wrap-w">
-    <div class="chead reveal"><span class="cn">04</span><span class="cl">Buchen</span></div>
-    <div class="nye-book">
-      <div>
-        <h2 class="display reveal" data-mask style="font-size:clamp(1.9rem,3.6vw,3rem)">Ein Boot. Eine Nacht.<br><em>Ihr Platz.</em></h2>
-        <div class="nye-price reveal d1"><span class="amt">250 €</span><span class="unit">pro Person, alles inklusive: 50 € Anzahlung jetzt, 200 € an Bord</span></div>
-        <ul class="nye-facts reveal d1">
-          <li><span>Datum</span><b>Donnerstag, 31. Dezember 2026</b></li>
-          <li><span>Auf dem Wasser</span><b>22:00 bis 01:00 (Treffen um 21:45)</b></li>
-          <li><span>Treffpunkt</span><b>Marina do Funchal, Steg C</b></li>
-          <li><span>Boot</span><b>Geteilt mit anderen Gästen</b></li>
-          <li><span>Zahlung</span><b>20 % Anzahlung online, der Rest an Bord</b></li>
-        </ul>
-        <p class="nye-note reveal d2">Sie buchen einen Platz, nicht das ganze Boot: Es sind andere Gäste an Bord.</p>
-      </div>
-      <form class="nye-form reveal d1" id="nye-form" novalidate>
-        <div class="nye-status" id="nye-status" role="status" aria-live="polite">Die Nacht wird geprüft…</div>
-        <label for="nye-n">Ihr Name</label><input id="nye-n" name="name" autocomplete="name" required>
-        <label for="nye-e">E-Mail</label><input id="nye-e" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-        <label for="nye-p">Telefon, WhatsApp geht auch</label><input id="nye-p" name="phone" type="tel" autocomplete="tel" placeholder="+351 900 000 000" required>
-        <label for="nye-g">Gäste</label><select id="nye-g" name="guests"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
-        <p class="nye-total"><span>Anzahlung jetzt (20 %)</span><b id="nye-total"></b></p>
-        <p class="nye-total nye-rest"><span>Danach an Bord</span><b id="nye-rest"></b></p>
-        <button class="btn btn-p btn-lg" type="submit" disabled>Anzahlung leisten</button>
-        <div class="nye-err" id="nye-err" role="alert"></div>
-        <p class="nye-small">Sichere Kartenzahlung mit Stripe. Ihre Plätze sind gebucht, sobald die Anzahlung bezahlt ist. Den Rest zahlen Sie am Abend selbst an Bord.</p>
-      </form>
-    </div>
-  </div>
-</section>
-<script>
-(function () {
-  "use strict";
-  var API = "https://chifbay-booking-api.chifandcopt.workers.dev", ID = "nye-2026", SEAT = 25000, DEP = 5000, LANG = "de";
-  var T = {"s":{"checking":"Die Nacht wird geprüft…","open":"Noch {n} Plätze verfügbar.","one":"Noch 1 Platz verfügbar.","taken":"Das Boot ist voll. Schreiben Sie uns für das Feuerwerk im nächsten Jahr oder für einen anderen Abend.","past":"Diese Nacht ist vorbei. Bis zum nächsten Silvester.","closed":"Die Buchung für diese Nacht ist geschlossen. Schreiben Sie uns auf WhatsApp.","error":"Die Nacht konnte gerade nicht geprüft werden. Versuchen Sie es noch einmal oder schreiben Sie uns auf WhatsApp."},"e":{"name":"Bitte geben Sie Ihren Namen an.","email":"Bitte geben Sie eine gültige E-Mail an.","phone":"Bitte geben Sie eine Telefonnummer an (WhatsApp geht auch).","fail":"Die Zahlungsseite ließ sich nicht öffnen. Versuchen Sie es noch einmal oder schreiben Sie uns auf WhatsApp."},"pay":"Anzahlung leisten","busy":"Zahlungsseite wird geöffnet…","total":"Anzahlung jetzt (20 %)"};
-  var form = document.getElementById("nye-form"), st = document.getElementById("nye-status"), err = document.getElementById("nye-err");
-  var btn = form.querySelector("button"), total = document.getElementById("nye-total"), rest = document.getElementById("nye-rest");
-  function show(k, n) { st.dataset.s = k; st.textContent = (k === "open" && n === 1 && T.s.one || T.s[k]).replace("{n}", n); btn.disabled = k !== "open"; }
-  function eur(cents) { return new Intl.NumberFormat(LANG, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(cents / 100); }
-  function sum() {
-    total.textContent = eur(form.guests.value * DEP);
-    rest.textContent = eur(form.guests.value * (SEAT - DEP));
-  }
-  // never offer more seats than are left
-  function seats(n) {
-    document.querySelectorAll("[data-nye-left]").forEach(function (el) { el.textContent = n; });
-    Array.prototype.forEach.call(form.guests.options, function (o) { o.disabled = +o.value > n; });
-    if (n > 0 && +form.guests.value > n) form.guests.value = n;
-    sum();
-  }
-  function load() {
-    return fetch(API + "/v1/quote?id=" + ID)
-      .then(function (r) { if (!r.ok) throw new Error(r.status === 404 ? "closed" : "error"); return r.json(); })
-      .then(function (q) {
-        // the page text and the store must agree on the price, or nobody books
-        if (q.kind !== "seats" || q.seatPrice !== SEAT || q.seatDeposit !== DEP || q.state !== "open") return show("closed");
-        seats(q.seatsLeft);
-        show(q.availability || "error", q.seatsLeft);
-      })
-      .catch(function (e) { show(e && e.message === "closed" ? "closed" : "error"); });
-  }
-  form.guests.addEventListener("change", sum);
-  sum();
-  load();
-  // back from the payment page: the browser may show this page as it was left
-  window.addEventListener("pageshow", function (ev) { if (ev.persisted) { btn.textContent = T.pay; load(); } });
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    if (btn.disabled) return;
-    var name = form.name.value.trim(), email = form.email.value.trim(), phone = form.phone.value.trim();
-    err.textContent = "";
-    if (name.length < 2) { err.textContent = T.e.name; form.name.focus(); return; }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = T.e.email; form.email.focus(); return; }
-    if (phone.replace(/[^\d]/g, "").length < 6) { err.textContent = T.e.phone; form.phone.focus(); return; }
-    btn.disabled = true; btn.textContent = T.busy;
-    fetch(API + "/v1/quote-checkout", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: ID, name: name, email: email, phone: phone, guests: +form.guests.value, seatDeposit: DEP, lang: LANG }) })
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        if (!j.url) throw new Error("refused");
-        location.href = j.url;
-      })
-      .catch(function () {
-        // read the seats again: someone may have taken the last ones
-        btn.textContent = T.pay;
-        load().then(function () { err.textContent = T.e.fail; });
-      });
-  });
-})();
-</script>
 
 <section class="chapter" style="padding-top:0" id="faq">
   <div class="wrap-w">
-    <div class="chead reveal"><span class="cn">05</span><span class="cl">Gut zu wissen</span></div>
+    <div class="chead reveal"><span class="cn">04</span><span class="cl">Gut zu wissen</span></div>
     <h2 class="display reveal" data-mask style="font-size:clamp(1.9rem,3.6vw,3rem);margin-bottom:8px">Silvester auf dem Boot: <em>Fragen</em></h2>
     <div class="faq">
       <details class="reveal"><summary><i class="qi qi-clock" aria-hidden="true"></i>Wann beginnt das Silvesterfeuerwerk auf Madeira, und wie lange dauert es?<span class="fi">+</span></summary><p class="fb">Um Mitternacht, vom 31. Dezember auf den 1. Januar. Die Show dauert etwa acht Minuten und wird gleichzeitig an vielen Punkten rund um die Bucht von Funchal gezündet, so leuchtet die ganze Stadt im Kreis. Um Mitternacht lassen die Schiffe im Hafen ihre Hörner ertönen.</p></details>
