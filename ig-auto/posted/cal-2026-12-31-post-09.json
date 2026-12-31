@@ -37,5 +37,16 @@
   "created": "2026-12-14T12:00:00.000Z",
   "source": "calendar",
   "hand_picked": true,
-  "instagram_only": true
+  "instagram_only": true,
+  "posted_at": "2026-12-31T18:01:03.074Z",
+  "result": {
+    "transport": "graph",
+    "media_id": "18131007284512391",
+    "confirmed": true,
+    "recovered": true,
+    "via": "iphone",
+    "permalink": "https://www.instagram.com/p/Dhn0iJepQUE/",
+    "media_type": "CAROUSEL_ALBUM",
+    "timestamp": "2026-12-31T18:00:02+0000"
+  }
 }

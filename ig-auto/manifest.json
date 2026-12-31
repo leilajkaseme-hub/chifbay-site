@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T12:00:08.803Z",
+ "generated_at": "2026-12-31T18:01:03.077Z",
  "items": [
   {
    "id": "r15-daytrip",
@@ -612,34 +612,6 @@
     "at": "2026-10-20T15:09:33"
    },
    "posted": false
-  },
-  {
-   "id": "cal-2026-12-31-post-09",
-   "kind": "feed",
-   "media": "photo",
-   "caption": "Olives, crisps, a cold glass and the sea all around.\n\nThis is lunch with a view in Madeira. Snacks and drinks are on board on every trip, so you only bring a towel and good company.\n\nHere is to more days like this one in the new year.\n\nchifbay.com, link in bio.",
-   "hashtags": [
-    "#madeira",
-    "#boatlife",
-    "#aperitivo",
-    "#funchal",
-    "#privateboat"
-   ],
-   "cover": "https://chifbay-ig-media.pages.dev/cal-2026-12-31-post-09-1.jpg",
-   "video": null,
-   "slides": [
-    "https://chifbay-ig-media.pages.dev/cal-2026-12-31-post-09-1.jpg",
-    "https://chifbay-ig-media.pages.dev/cal-2026-12-31-post-09-2.jpg",
-    "https://chifbay-ig-media.pages.dev/cal-2026-12-31-post-09-3.jpg",
-    "https://chifbay-ig-media.pages.dev/cal-2026-12-31-post-09-4.jpg"
-   ],
-   "plan_index": null,
-   "set": null,
-   "alt": null,
-   "title": null,
-   "template": null,
-   "priority": null,
-   "created": "2026-12-14T12:00:00.000Z"
   },
   {
    "id": "cal-2026-12-31-story",
