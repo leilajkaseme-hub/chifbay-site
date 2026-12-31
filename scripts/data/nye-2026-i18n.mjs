@@ -6,15 +6,15 @@
 const SEATS = '<span data-nye-left>…</span>';
 
 const fr = {
-  price: "500 €", perPerson: "500 € par personne",
+  price: "250 €", perPerson: "250 € par personne",
   title: "Feu d'artifice du Nouvel An en bateau à Funchal, Madère | Chifbay",
-  description: "Le feu d'artifice du Nouvel An à Madère vu de la mer, le 31 déc. 2026 : 500 € par personne, petit bateau partagé, dîner, acompte de 20 %.",
+  description: "Le feu d'artifice du Nouvel An à Madère vu de la mer, le 31 déc. 2026 : 250 € par personne, petit bateau partagé, dîner, acompte de 20 %.",
   heroAlt: "Feu d'artifice du Nouvel An sur la baie de Funchal vu d'un petit bateau, Madère",
   badge: "Une seule soirée · 31 décembre 2026",
   h1: "Le Nouvel An<br><em>en bateau</em>",
   hsub: "Regardez le feu d'artifice du Nouvel An à Madère depuis le milieu de la baie de Funchal, sur un petit bateau. Vous réservez votre place et partagez la soirée avec quelques autres passagers : trois heures en mer, un dîner madérien à bord, le champagne à minuit et toute la soirée filmée en 360°.",
   bookLabel: "Réserver ma place", waLabel: "Écrire aux skippers",
-  meta: [["Par personne", "500 €"], ["Date", "31 déc. 2026"], ["En mer", "22:00 à 01:00"], ["Places encore disponibles", SEATS]],
+  meta: [["Par personne", "250 €"], ["Date", "31 déc. 2026"], ["En mer", "22:00 à 01:00"], ["Places encore disponibles", SEATS]],
   crumbs: [["Accueil", "/fr/"], ["Expériences", "/fr/experiences"], ["Nouvel An en bateau", "/fr/new-years-eve-fireworks-boat-madeira"]],
   sbar: { aria: "Réserver le Nouvel An", k: "31 déc. · par personne", label: "Réserver" },
   event: {
@@ -80,7 +80,7 @@ const fr = {
   },
   book: {
     label: "Réserver", h2: "Un bateau. Une soirée.<br><em>Votre place.</em>",
-    unit: "par personne, tout compris : 100 € d'acompte maintenant, 400 € à bord",
+    unit: "par personne, tout compris : 50 € d'acompte maintenant, 200 € à bord",
     facts: [["Date", "Jeudi 31 décembre 2026"], ["En mer", "22:00 à 01:00 (rendez-vous à 21:45)"], ["Rendez-vous", "Marina do Funchal, ponton C"], ["Bateau", "Partagé avec d'autres passagers"], ["Paiement", "Acompte de 20 % en ligne, le reste à bord"]],
     note: "Vous réservez une place, pas tout le bateau : il y aura d'autres passagers à bord.",
     name: "Votre nom", email: "E-mail", phone: "Téléphone, WhatsApp convient", guests: "Personnes",
@@ -102,9 +102,9 @@ const fr = {
     items: [
       ["À quelle heure commence le feu d'artifice du Nouvel An à Madère, et combien de temps dure-t-il ?", "À minuit, du 31 décembre au 1er janvier. Le spectacle dure environ huit minutes et part de nombreux points autour de la baie de Funchal en même temps : toute la ville s'illumine en cercle. Les navires du port sonnent leurs cornes à minuit."],
       ["Pourquoi regarder le feu d'artifice depuis un bateau ?", "Le feu d'artifice monte tout autour de la baie, donc la meilleure place est au milieu. À terre, le front de mer est plein dès le début de soirée et les rues ferment ; en bateau, vous avez toute la vue, pas de foule, et les reflets sur l'eau."],
-      ["Qu'est-ce qui est inclus dans les 500 € ?", "Tout ce qui est sur cette page : votre place pour trois heures en mer, deux skippers, un dîner madérien à bord, le champagne à minuit, poncha, vin de Madère, vin portugais, bière et boissons fraîches, la vidéo 360° Insta360 de la soirée, les images de drone avant le spectacle, les photos à l'appareil et les plaids. Le prix est par personne."],
+      ["Qu'est-ce qui est inclus dans les 250 € ?", "Tout ce qui est sur cette page : votre place pour trois heures en mer, deux skippers, un dîner madérien à bord, le champagne à minuit, poncha, vin de Madère, vin portugais, bière et boissons fraîches, la vidéo 360° Insta360 de la soirée, les images de drone avant le spectacle, les photos à l'appareil et les plaids. Le prix est par personne."],
       ["Le bateau est-il privatisé ?", "Non. Ce soir-là, le bateau est partagé. Il peut donc y avoir des personnes que vous ne connaissez pas. Vous pouvez réserver de 1 à 5 places, tant qu'elles sont libres."],
-      ["Quand est-ce que je paie ?", "Un acompte de 20 % à la réservation, soit 100 € par personne, par carte. Les 400 € restants par personne se règlent à bord, le soir même."],
+      ["Quand est-ce que je paie ?", "Un acompte de 20 % à la réservation, soit 50 € par personne, par carte. Les 200 € restants par personne se règlent à bord, le soir même."],
       ["Et si la météo est mauvaise ?", "Les skippers décident le jour même, pour votre sécurité. Nous vous prévenons le plus tôt possible."],
       ["Fait-il froid en mer la nuit en décembre ?", "Funchal est doux en hiver, environ 15 °C la nuit, mais on le ressent plus frais sur l'eau. Prenez une petite laine et une veste. Il y a des plaids à bord."],
       ["Les enfants peuvent-ils venir ?", "Oui, à tout âge. Il y a des gilets de sauvetage de toutes les tailles. Chaque enfant occupe une place."],
@@ -112,20 +112,20 @@ const fr = {
       ["Où se retrouve-t-on, et comment rentrer ?", "Marina do Funchal, ponton C, à 21:45. Retour à 01:00 au centre de Funchal, à quelques minutes à pied des grands hôtels. Les taxis sont très demandés le soir du Nouvel An : réservez-en un à l'avance, ou demandez-nous, on vous aide."],
     ],
   },
-  reserve: { lbl: "Marina do Funchal · Ponton C", h2: "Commencez l'année <em>en mer</em>", p: "Un petit bateau partagé : le 31 décembre 2026, de 22:00 à 01:00, 500 € par personne, tout compris.", bookLabel: "Réserver ma place", wa: "WhatsApp aux skippers", call: "Ou appelez directement" },
+  reserve: { lbl: "Marina do Funchal · Ponton C", h2: "Commencez l'année <em>en mer</em>", p: "Un petit bateau partagé : le 31 décembre 2026, de 22:00 à 01:00, 250 € par personne, tout compris.", bookLabel: "Réserver ma place", wa: "WhatsApp aux skippers", call: "Ou appelez directement" },
   ribbon: { k: "31 déc. 2026", t: "Le feu d'artifice du Nouvel An depuis la mer", cta: "Voir la soirée" },
 };
 
 const de = {
-  price: "500 €", perPerson: "500 € pro Person",
+  price: "250 €", perPerson: "250 € pro Person",
   title: "Silvesterfeuerwerk vom Boot in Funchal, Madeira | Chifbay",
-  description: "Das Silvesterfeuerwerk auf Madeira vom Meer aus, 31.12.2026: 500 € pro Person auf einem kleinen geteilten Boot, Abendessen, 20 % Anzahlung.",
+  description: "Das Silvesterfeuerwerk auf Madeira vom Meer aus, 31.12.2026: 250 € pro Person auf einem kleinen geteilten Boot, Abendessen, 20 % Anzahlung.",
   heroAlt: "Silvesterfeuerwerk über der Bucht von Funchal, gesehen von einem kleinen Boot, Madeira",
   badge: "Nur eine Nacht · 31. Dezember 2026",
   h1: "Silvester<br><em>auf dem Boot</em>",
   hsub: "Erleben Sie das Silvesterfeuerwerk auf Madeira mitten in der Bucht von Funchal, auf einem kleinen Boot. Sie buchen Ihren Platz und teilen die Nacht mit wenigen anderen Gästen: drei Stunden auf dem Wasser, ein madeirisches Abendessen an Deck, Champagner um Mitternacht und die ganze Nacht in 360° gefilmt.",
   bookLabel: "Platz buchen", waLabel: "Skipper fragen",
-  meta: [["Pro Person", "500 €"], ["Datum", "31.12.2026"], ["Auf dem Wasser", "22:00 bis 01:00"], ["Noch freie Plätze", SEATS]],
+  meta: [["Pro Person", "250 €"], ["Datum", "31.12.2026"], ["Auf dem Wasser", "22:00 bis 01:00"], ["Noch freie Plätze", SEATS]],
   crumbs: [["Startseite", "/de/"], ["Erlebnisse", "/de/experiences"], ["Silvester auf dem Boot", "/de/new-years-eve-fireworks-boat-madeira"]],
   sbar: { aria: "Silvester buchen", k: "31.12. · pro Person", label: "Buchen" },
   event: {
@@ -191,7 +191,7 @@ const de = {
   },
   book: {
     label: "Buchen", h2: "Ein Boot. Eine Nacht.<br><em>Ihr Platz.</em>",
-    unit: "pro Person, alles inklusive: 100 € Anzahlung jetzt, 400 € an Bord",
+    unit: "pro Person, alles inklusive: 50 € Anzahlung jetzt, 200 € an Bord",
     facts: [["Datum", "Donnerstag, 31. Dezember 2026"], ["Auf dem Wasser", "22:00 bis 01:00 (Treffen um 21:45)"], ["Treffpunkt", "Marina do Funchal, Steg C"], ["Boot", "Geteilt mit anderen Gästen"], ["Zahlung", "20 % Anzahlung online, der Rest an Bord"]],
     note: "Sie buchen einen Platz, nicht das ganze Boot: Es sind andere Gäste an Bord.",
     name: "Ihr Name", email: "E-Mail", phone: "Telefon, WhatsApp geht auch", guests: "Gäste",
@@ -213,9 +213,9 @@ const de = {
     items: [
       ["Wann beginnt das Silvesterfeuerwerk auf Madeira, und wie lange dauert es?", "Um Mitternacht, vom 31. Dezember auf den 1. Januar. Die Show dauert etwa acht Minuten und wird gleichzeitig an vielen Punkten rund um die Bucht von Funchal gezündet, so leuchtet die ganze Stadt im Kreis. Um Mitternacht lassen die Schiffe im Hafen ihre Hörner ertönen."],
       ["Warum das Feuerwerk vom Boot aus sehen?", "Das Feuerwerk steigt rund um die Bucht auf, deshalb ist der beste Platz in der Mitte. An Land ist die Promenade schon am frühen Abend voll und die Straßen sind gesperrt; auf dem Boot haben Sie die ganze Sicht, keine Menschenmenge und die Spiegelungen im Wasser."],
-      ["Was ist in den 500 € enthalten?", "Alles auf dieser Seite: Ihr Platz für drei Stunden auf dem Wasser, zwei Skipper, ein madeirisches Abendessen an Deck, Champagner um Mitternacht, Poncha, Madeirawein, portugiesischer Wein, Bier und Softdrinks, das 360°-Video der Nacht mit der Insta360, Drohnenaufnahmen vor der Show, Kamerafotos und Decken. Der Preis gilt pro Person."],
+      ["Was ist in den 250 € enthalten?", "Alles auf dieser Seite: Ihr Platz für drei Stunden auf dem Wasser, zwei Skipper, ein madeirisches Abendessen an Deck, Champagner um Mitternacht, Poncha, Madeirawein, portugiesischer Wein, Bier und Softdrinks, das 360°-Video der Nacht mit der Insta360, Drohnenaufnahmen vor der Show, Kamerafotos und Decken. Der Preis gilt pro Person."],
       ["Ist das Boot privat?", "Nein. In dieser Nacht wird das Boot geteilt. Es können also Menschen an Bord sein, die Sie nicht kennen. Sie können 1 bis 5 Plätze buchen, solange sie frei sind."],
-      ["Wann bezahle ich?", "Bei der Buchung 20 % Anzahlung, also 100 € pro Person, per Karte. Die restlichen 400 € pro Person zahlen Sie am Abend selbst an Bord."],
+      ["Wann bezahle ich?", "Bei der Buchung 20 % Anzahlung, also 50 € pro Person, per Karte. Die restlichen 200 € pro Person zahlen Sie am Abend selbst an Bord."],
       ["Was passiert bei schlechtem Wetter?", "Die Skipper entscheiden am Tag selbst, für Ihre Sicherheit. Wir sagen Ihnen so früh wie möglich Bescheid."],
       ["Ist es nachts im Dezember kalt auf dem Wasser?", "Funchal ist im Winter mild, nachts etwa 15 °C, auf dem Wasser fühlt es sich aber kühler an. Bringen Sie einen warmen Pullover und eine Jacke mit. Decken sind an Bord."],
       ["Können Kinder mitkommen?", "Ja, in jedem Alter. Es gibt Rettungswesten in allen Größen. Jedes Kind belegt einen Platz."],
@@ -223,20 +223,20 @@ const de = {
       ["Wo treffen wir uns, und wie kommen wir zurück?", "Marina do Funchal, Steg C, um 21:45. Um 01:00 sind wir zurück im Zentrum von Funchal, wenige Gehminuten von den großen Hotels. Taxis sind in der Silvesternacht sehr gefragt: bestellen Sie eins im Voraus, oder fragen Sie uns, wir helfen."],
     ],
   },
-  reserve: { lbl: "Marina do Funchal · Steg C", h2: "Das Jahr <em>auf dem Wasser</em> beginnen", p: "Ein kleines geteiltes Boot: 31. Dezember 2026, 22:00 bis 01:00, 500 € pro Person, alles inklusive.", bookLabel: "Platz buchen", wa: "WhatsApp an die Skipper", call: "Oder direkt anrufen" },
+  reserve: { lbl: "Marina do Funchal · Steg C", h2: "Das Jahr <em>auf dem Wasser</em> beginnen", p: "Ein kleines geteiltes Boot: 31. Dezember 2026, 22:00 bis 01:00, 250 € pro Person, alles inklusive.", bookLabel: "Platz buchen", wa: "WhatsApp an die Skipper", call: "Oder direkt anrufen" },
   ribbon: { k: "31.12.2026", t: "Das Silvesterfeuerwerk vom Wasser aus", cta: "Zur Nacht" },
 };
 
 const pt = {
-  price: "500 €", perPerson: "500 € por pessoa",
+  price: "250 €", perPerson: "250 € por pessoa",
   title: "Fogo de Artifício de Fim de Ano de Barco no Funchal | Chifbay",
-  description: "O fogo de artifício da passagem de ano na Madeira visto do mar, 31 dez 2026: 500 € por pessoa, barco pequeno partilhado, sinal de 20%.",
+  description: "O fogo de artifício da passagem de ano na Madeira visto do mar, 31 dez 2026: 250 € por pessoa, barco pequeno partilhado, sinal de 20%.",
   heroAlt: "Fogo de artifício da passagem de ano sobre a baía do Funchal visto de um barco pequeno, Madeira",
   badge: "Só uma noite · 31 de dezembro de 2026",
   h1: "Passagem de ano<br><em>de barco</em>",
   hsub: "Veja o fogo de artifício da passagem de ano na Madeira no meio da baía do Funchal, num barco pequeno. Reserva o seu lugar e partilha a noite com mais alguns passageiros: três horas no mar, um jantar madeirense a bordo, champanhe à meia-noite e a noite toda filmada em 360°.",
   bookLabel: "Reservar lugar", waLabel: "Falar com os skippers",
-  meta: [["Por pessoa", "500 €"], ["Data", "31 dez 2026"], ["No mar", "22:00 à 01:00"], ["Lugares ainda disponíveis", SEATS]],
+  meta: [["Por pessoa", "250 €"], ["Data", "31 dez 2026"], ["No mar", "22:00 à 01:00"], ["Lugares ainda disponíveis", SEATS]],
   crumbs: [["Início", "/pt/"], ["Experiências", "/pt/experiences"], ["Passagem de ano de barco", "/pt/new-years-eve-fireworks-boat-madeira"]],
   sbar: { aria: "Reservar a passagem de ano", k: "31 dez · por pessoa", label: "Reservar" },
   event: {
@@ -302,7 +302,7 @@ const pt = {
   },
   book: {
     label: "Reservar", h2: "Um barco. Uma noite.<br><em>O seu lugar.</em>",
-    unit: "por pessoa, tudo incluído: sinal de 100 € agora, 400 € a bordo",
+    unit: "por pessoa, tudo incluído: sinal de 50 € agora, 200 € a bordo",
     facts: [["Data", "Quinta-feira, 31 de dezembro de 2026"], ["No mar", "22:00 à 01:00 (encontro às 21:45)"], ["Ponto de encontro", "Marina do Funchal, pontão C"], ["Barco", "Partilhado com outros passageiros"], ["Pagamento", "Sinal de 20% online, o resto a bordo"]],
     note: "Reserva um lugar, não o barco inteiro: haverá outros passageiros a bordo.",
     name: "O seu nome", email: "E-mail", phone: "Telefone, pode ser WhatsApp", guests: "Pessoas",
@@ -323,9 +323,9 @@ const pt = {
     items: [
       ["A que horas começa o fogo de artifício da passagem de ano na Madeira, e quanto tempo dura?", "À meia-noite, de 31 de dezembro para 1 de janeiro. O espetáculo dura cerca de oito minutos e é lançado de muitos pontos à volta da baía do Funchal ao mesmo tempo, por isso a cidade inteira acende-se em círculo. Os navios no porto tocam as buzinas à meia-noite."],
       ["Porquê ver o fogo de artifício de barco?", "O fogo sobe à volta de toda a baía, por isso o melhor lugar é no meio. Em terra a marginal enche logo ao início da noite e as ruas fecham; no barco tem a vista toda, sem multidão, e os reflexos na água."],
-      ["O que está incluído nos 500 €?", "Tudo o que está nesta página: o seu lugar durante três horas no mar, dois skippers, um jantar madeirense no convés, champanhe à meia-noite, poncha, vinho Madeira, vinho português, cerveja e refrigerantes, o vídeo 360° Insta360 da noite, imagens de drone antes do espetáculo, fotos com máquina fotográfica e mantas. O preço é por pessoa."],
+      ["O que está incluído nos 250 €?", "Tudo o que está nesta página: o seu lugar durante três horas no mar, dois skippers, um jantar madeirense no convés, champanhe à meia-noite, poncha, vinho Madeira, vinho português, cerveja e refrigerantes, o vídeo 360° Insta360 da noite, imagens de drone antes do espetáculo, fotos com máquina fotográfica e mantas. O preço é por pessoa."],
       ["O barco é privado?", "Não. Nesta noite o barco é partilhado. Por isso, pode haver pessoas que não conhece. Pode reservar de 1 a 5 lugares, enquanto estiverem livres."],
-      ["Quando pago?", "Paga um sinal de 20% ao reservar, ou seja, 100 € por pessoa, com cartão. Os restantes 400 € por pessoa pagam-se a bordo, na própria noite."],
+      ["Quando pago?", "Paga um sinal de 20% ao reservar, ou seja, 50 € por pessoa, com cartão. Os restantes 200 € por pessoa pagam-se a bordo, na própria noite."],
       ["E se o tempo estiver mau?", "Os skippers decidem no próprio dia, pela vossa segurança. Avisamos o mais cedo possível."],
       ["Faz frio no mar à noite em dezembro?", "O Funchal é ameno no inverno, cerca de 15 °C à noite, mas no mar sente-se mais fresco. Traga uma camisola quente e um casaco. Há mantas a bordo."],
       ["As crianças podem vir?", "Sim, de qualquer idade. Há coletes salva-vidas de todos os tamanhos. Cada criança ocupa um lugar."],
@@ -333,20 +333,20 @@ const pt = {
       ["Onde nos encontramos, e como voltamos?", "Marina do Funchal, pontão C, às 21:45. Voltamos à 01:00 ao centro do Funchal, a poucos minutos a pé dos principais hotéis. Os táxis estão muito procurados na noite de fim de ano: reserve um com antecedência, ou peça-nos ajuda."],
     ],
   },
-  reserve: { lbl: "Marina do Funchal · Pontão C", h2: "Comece o ano <em>no mar</em>", p: "Um barco pequeno partilhado: 31 de dezembro de 2026, das 22:00 à 01:00, 500 € por pessoa, tudo incluído.", bookLabel: "Reservar lugar", wa: "WhatsApp aos skippers", call: "Ou ligue diretamente" },
+  reserve: { lbl: "Marina do Funchal · Pontão C", h2: "Comece o ano <em>no mar</em>", p: "Um barco pequeno partilhado: 31 de dezembro de 2026, das 22:00 à 01:00, 250 € por pessoa, tudo incluído.", bookLabel: "Reservar lugar", wa: "WhatsApp aos skippers", call: "Ou ligue diretamente" },
   ribbon: { k: "31 dez 2026", t: "O fogo de artifício de fim de ano visto do mar", cta: "Ver a noite" },
 };
 
 const es = {
-  price: "500 €", perPerson: "500 € por persona",
+  price: "250 €", perPerson: "250 € por persona",
   title: "Fuegos Artificiales de Nochevieja en Barco en Funchal | Chifbay",
-  description: "Los fuegos artificiales de Nochevieja en Madeira desde el mar, 31 dic 2026: 500 € por persona, barco pequeño compartido, anticipo del 20 %.",
+  description: "Los fuegos artificiales de Nochevieja en Madeira desde el mar, 31 dic 2026: 250 € por persona, barco pequeño compartido, anticipo del 20 %.",
   heroAlt: "Fuegos artificiales de Nochevieja sobre la bahía de Funchal vistos desde un barco pequeño, Madeira",
   badge: "Una sola noche · 31 de diciembre de 2026",
   h1: "Nochevieja<br><em>en barco</em>",
   hsub: "Vea los fuegos artificiales de Nochevieja en Madeira desde el centro de la bahía de Funchal, en un barco pequeño. Usted reserva su plaza y comparte la noche con unos pocos pasajeros más: tres horas en el mar, una cena madeirense a bordo, champán a medianoche y toda la noche grabada en 360°.",
   bookLabel: "Reservar plaza", waLabel: "Escribir a los patrones",
-  meta: [["Por persona", "500 €"], ["Fecha", "31 dic 2026"], ["En el mar", "22:00 a 01:00"], ["Plazas aún disponibles", SEATS]],
+  meta: [["Por persona", "250 €"], ["Fecha", "31 dic 2026"], ["En el mar", "22:00 a 01:00"], ["Plazas aún disponibles", SEATS]],
   crumbs: [["Inicio", "/es/"], ["Experiencias", "/es/experiences"], ["Nochevieja en barco", "/es/new-years-eve-fireworks-boat-madeira"]],
   sbar: { aria: "Reservar Nochevieja", k: "31 dic · por persona", label: "Reservar" },
   event: {
@@ -412,7 +412,7 @@ const es = {
   },
   book: {
     label: "Reservar", h2: "Un barco. Una noche.<br><em>Su plaza.</em>",
-    unit: "por persona, todo incluido: 100 € de anticipo ahora, 400 € a bordo",
+    unit: "por persona, todo incluido: 50 € de anticipo ahora, 200 € a bordo",
     facts: [["Fecha", "Jueves, 31 de diciembre de 2026"], ["En el mar", "22:00 a 01:00 (encuentro a las 21:45)"], ["Punto de encuentro", "Marina do Funchal, pantalán C"], ["Barco", "Compartido con otros pasajeros"], ["Pago", "Anticipo del 20 % online, el resto a bordo"]],
     note: "Usted reserva una plaza, no el barco entero: habrá otros pasajeros a bordo.",
     name: "Su nombre", email: "Correo electrónico", phone: "Teléfono, vale WhatsApp", guests: "Personas",
@@ -433,9 +433,9 @@ const es = {
     items: [
       ["¿A qué hora empiezan los fuegos artificiales de Nochevieja en Madeira, y cuánto duran?", "A medianoche, del 31 de diciembre al 1 de enero. El espectáculo dura unos ocho minutos y se lanza desde muchos puntos alrededor de la bahía de Funchal a la vez, así que toda la ciudad se ilumina en círculo. Los barcos del puerto hacen sonar sus sirenas a medianoche."],
       ["¿Por qué ver los fuegos desde un barco?", "Los fuegos suben alrededor de toda la bahía, así que el mejor sitio está en el centro. En tierra el paseo se llena desde primera hora de la noche y se cortan las calles; en el barco tiene toda la vista, sin multitudes, y los reflejos en el agua."],
-      ["¿Qué incluyen los 500 €?", "Todo lo que aparece en esta página: su plaza durante tres horas en el mar, dos patrones, una cena madeirense en cubierta, champán a medianoche, poncha, vino de Madeira, vino portugués, cerveza y refrescos, el vídeo 360° Insta360 de la noche, imágenes de dron antes del espectáculo, fotos con cámara y mantas. El precio es por persona."],
+      ["¿Qué incluyen los 250 €?", "Todo lo que aparece en esta página: su plaza durante tres horas en el mar, dos patrones, una cena madeirense en cubierta, champán a medianoche, poncha, vino de Madeira, vino portugués, cerveza y refrescos, el vídeo 360° Insta360 de la noche, imágenes de dron antes del espectáculo, fotos con cámara y mantas. El precio es por persona."],
       ["¿El barco es privado?", "No. Esa noche el barco se comparte. Así que puede haber personas que no conoce. Puede reservar de 1 a 5 plazas, mientras estén libres."],
-      ["¿Cuándo pago?", "Un anticipo del 20 % al reservar, es decir, 100 € por persona, con tarjeta. Los 400 € restantes por persona se pagan a bordo, esa misma noche."],
+      ["¿Cuándo pago?", "Un anticipo del 20 % al reservar, es decir, 50 € por persona, con tarjeta. Los 200 € restantes por persona se pagan a bordo, esa misma noche."],
       ["¿Y si hace mal tiempo?", "Los patrones deciden el mismo día, por su seguridad. Le avisamos lo antes posible."],
       ["¿Hace frío en el mar de noche en diciembre?", "Funchal es templado en invierno, unos 15 °C por la noche, pero en el agua se nota más fresco. Traiga una prenda de abrigo y una chaqueta. Hay mantas a bordo."],
       ["¿Pueden venir niños?", "Sí, de cualquier edad. Hay chalecos salvavidas de todas las tallas. Cada niño ocupa una plaza."],
@@ -443,20 +443,20 @@ const es = {
       ["¿Dónde nos encontramos, y cómo volvemos?", "Marina do Funchal, pantalán C, a las 21:45. Volvemos a la 01:00 al centro de Funchal, a pocos minutos a pie de los principales hoteles. Los taxis están muy solicitados en Nochevieja: reserve uno con antelación, o pídanos ayuda."],
     ],
   },
-  reserve: { lbl: "Marina do Funchal · Pantalán C", h2: "Empiece el año <em>en el mar</em>", p: "Un barco pequeño compartido: 31 de diciembre de 2026, de 22:00 a 01:00, 500 € por persona, todo incluido.", bookLabel: "Reservar plaza", wa: "WhatsApp a los patrones", call: "O llame directamente" },
+  reserve: { lbl: "Marina do Funchal · Pantalán C", h2: "Empiece el año <em>en el mar</em>", p: "Un barco pequeño compartido: 31 de diciembre de 2026, de 22:00 a 01:00, 250 € por persona, todo incluido.", bookLabel: "Reservar plaza", wa: "WhatsApp a los patrones", call: "O llame directamente" },
   ribbon: { k: "31 dic 2026", t: "Los fuegos de Nochevieja desde el mar", cta: "Ver la noche" },
 };
 
 const it = {
-  price: "500 €", perPerson: "500 € a persona",
+  price: "250 €", perPerson: "250 € a persona",
   title: "Fuochi di Capodanno in Barca a Funchal, Madeira | Chifbay",
-  description: "I fuochi di Capodanno a Madeira visti dal mare, 31 dic 2026: 500 € a persona su una piccola barca condivisa, cena inclusa, acconto del 20%.",
+  description: "I fuochi di Capodanno a Madeira visti dal mare, 31 dic 2026: 250 € a persona su una piccola barca condivisa, cena inclusa, acconto del 20%.",
   heroAlt: "Fuochi d'artificio di Capodanno sulla baia di Funchal visti da una piccola barca, Madeira",
   badge: "Una sola notte · 31 dicembre 2026",
   h1: "Capodanno<br><em>in barca</em>",
   hsub: "Guardate i fuochi di Capodanno a Madeira dal centro della baia di Funchal, su una piccola barca. Prenotate il vostro posto e condividete la notte con pochi altri ospiti: tre ore in mare, una cena madeirense a bordo, champagne a mezzanotte e tutta la notte filmata a 360°.",
   bookLabel: "Prenota il posto", waLabel: "Scrivi agli skipper",
-  meta: [["A persona", "500 €"], ["Data", "31 dic 2026"], ["In mare", "22:00 all'01:00"], ["Posti ancora disponibili", SEATS]],
+  meta: [["A persona", "250 €"], ["Data", "31 dic 2026"], ["In mare", "22:00 all'01:00"], ["Posti ancora disponibili", SEATS]],
   crumbs: [["Home", "/it/"], ["Esperienze", "/it/experiences"], ["Capodanno in barca", "/it/new-years-eve-fireworks-boat-madeira"]],
   sbar: { aria: "Prenota il Capodanno", k: "31 dic · a persona", label: "Prenota" },
   event: {
@@ -522,7 +522,7 @@ const it = {
   },
   book: {
     label: "Prenota", h2: "Una barca. Una notte.<br><em>Il tuo posto.</em>",
-    unit: "a persona, tutto incluso: 100 € di acconto ora, 400 € a bordo",
+    unit: "a persona, tutto incluso: 50 € di acconto ora, 200 € a bordo",
     facts: [["Data", "Giovedì 31 dicembre 2026"], ["In mare", "22:00 all'01:00 (ritrovo alle 21:45)"], ["Punto di ritrovo", "Marina do Funchal, pontile C"], ["Barca", "Condivisa con altri ospiti"], ["Pagamento", "Acconto del 20% online, il resto a bordo"]],
     note: "Prenoti un posto, non la barca intera: a bordo ci saranno altri ospiti.",
     name: "Il tuo nome", email: "E-mail", phone: "Telefono, va bene WhatsApp", guests: "Ospiti",
@@ -543,9 +543,9 @@ const it = {
     items: [
       ["A che ora iniziano i fuochi di Capodanno a Madeira, e quanto durano?", "A mezzanotte, tra il 31 dicembre e il 1° gennaio. Lo spettacolo dura circa otto minuti e parte da molti punti intorno alla baia di Funchal nello stesso momento, così tutta la città si accende in cerchio. Le navi nel porto suonano le sirene a mezzanotte."],
       ["Perché guardare i fuochi da una barca?", "I fuochi salgono tutto intorno alla baia, quindi il posto migliore è al centro. A terra il lungomare si riempie già in prima serata e le strade chiudono; in barca avete tutta la vista, nessuna folla e i riflessi sull'acqua."],
-      ["Cosa è incluso nei 500 €?", "Tutto quello che c'è in questa pagina: il vostro posto per tre ore in mare, due skipper, una cena madeirense sul ponte, champagne a mezzanotte, poncha, vino Madeira, vino portoghese, birra e bibite, il video 360° Insta360 della notte, le riprese col drone prima dello spettacolo, le foto con fotocamera e le coperte. Il prezzo è a persona."],
+      ["Cosa è incluso nei 250 €?", "Tutto quello che c'è in questa pagina: il vostro posto per tre ore in mare, due skipper, una cena madeirense sul ponte, champagne a mezzanotte, poncha, vino Madeira, vino portoghese, birra e bibite, il video 360° Insta360 della notte, le riprese col drone prima dello spettacolo, le foto con fotocamera e le coperte. Il prezzo è a persona."],
       ["La barca è privata?", "No. Quella notte la barca è condivisa. Potrebbero esserci persone che non conoscete. Potete prenotare da 1 a 5 posti, finché sono liberi."],
-      ["Quando si paga?", "Un acconto del 20% alla prenotazione, cioè 100 € a persona, con carta. I restanti 400 € a persona si pagano a bordo, la sera stessa."],
+      ["Quando si paga?", "Un acconto del 20% alla prenotazione, cioè 50 € a persona, con carta. I restanti 200 € a persona si pagano a bordo, la sera stessa."],
       ["E se il tempo è brutto?", "Gli skipper decidono il giorno stesso, per la vostra sicurezza. Vi avvisiamo il prima possibile."],
       ["Fa freddo in mare di notte a dicembre?", "Funchal è mite d'inverno, circa 15 °C di notte, ma in mare si sente più fresco. Portate un maglione caldo e una giacca. A bordo ci sono le coperte."],
       ["Possono venire i bambini?", "Sì, di ogni età. Ci sono giubbotti di salvataggio di tutte le taglie. Ogni bambino occupa un posto."],
@@ -553,7 +553,7 @@ const it = {
       ["Dove ci troviamo, e come torniamo?", "Marina do Funchal, pontile C, alle 21:45. Torniamo all'01:00 nel centro di Funchal, a pochi minuti a piedi dai principali hotel. A Capodanno i taxi sono molto richiesti: prenotatene uno in anticipo, o chiedeteci aiuto."],
     ],
   },
-  reserve: { lbl: "Marina do Funchal · Pontile C", h2: "Iniziate l'anno <em>in mare</em>", p: "Una piccola barca condivisa: 31 dicembre 2026, dalle 22:00 all'01:00, 500 € a persona, tutto incluso.", bookLabel: "Prenota il posto", wa: "WhatsApp agli skipper", call: "Oppure chiama direttamente" },
+  reserve: { lbl: "Marina do Funchal · Pontile C", h2: "Iniziate l'anno <em>in mare</em>", p: "Una piccola barca condivisa: 31 dicembre 2026, dalle 22:00 all'01:00, 250 € a persona, tutto incluso.", bookLabel: "Prenota il posto", wa: "WhatsApp agli skipper", call: "Oppure chiama direttamente" },
   ribbon: { k: "31 dic 2026", t: "I fuochi di Capodanno dal mare", cta: "Vedi la notte" },
 };
 

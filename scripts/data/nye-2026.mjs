@@ -1,8 +1,8 @@
 // nye-2026.mjs: the New Year's Eve fireworks night, 31 December 2026.
 // 22:00 to 01:00 from Marina do Funchal, everything included.
-// Since 23 Dec 2026 (Theo): sold by the seat on a SHARED boat, 500 EUR per
+// Since 23 Dec 2026 (Theo): sold by the seat on a SHARED boat, 250 EUR per
 // person, 5 seats for sale. Since 25 Dec (Theo): 20% deposit on
-// Stripe, 100 EUR per seat, the rest on board.
+// Stripe, 50 EUR per seat, the rest on board.
 //
 // Read by build-seo-pages.mjs, which owns the page shell (menu, footer, head).
 // Price and seats live in the booking API (quote "nye-2026", kind "seats":
@@ -21,8 +21,8 @@ export const NYE = {
   start: "22:00",
   end: "01:00",
   meet: "21:45",
-  seatPrice: 50000,        // cents, per person: must equal the quote
-  seatDeposit: 10000,      // cents, per person, paid online: must equal the quote
+  seatPrice: 25000,        // cents, per person: must equal the quote
+  seatDeposit: 5000,      // cents, per person, paid online: must equal the quote
   guests: 5,               // seats for sale (the API counts them)
   // The text gives only the seats still free, read live; never the size of the boat (Theo, 30 Dec 2026)
   slug: "new-years-eve-fireworks-boat-madeira",
@@ -40,15 +40,15 @@ const T = {};
 
 const SEATS = '<span data-nye-left>…</span>';   // filled live by the page script
 T.en = {
-  price: "€500", perPerson: "€500 per person",
+  price: "€250", perPerson: "€250 per person",
   title: "New Year's Eve Fireworks Boat Trip in Funchal, Madeira | Chifbay",
-  description: "Watch the Madeira New Year fireworks from the sea on 31 Dec 2026: €500 per person on a small shared boat, dinner and Champagne, 20% deposit.",
+  description: "Watch the Madeira New Year fireworks from the sea on 31 Dec 2026: €250 per person on a small shared boat, dinner and Champagne, 20% deposit.",
   heroAlt: "New Year's Eve fireworks over Funchal bay seen from a small boat, Madeira",
   badge: "One night only · 31 December 2026",
   h1: "New Year's Eve<br><em>fireworks by boat</em>",
   hsub: "Watch the Madeira New Year fireworks from the middle of Funchal bay, on a small boat. You book your seat and share the night with a few other guests: three hours on the water, a Madeiran dinner on deck, Champagne at midnight and the whole night filmed in 360°.",
   bookLabel: "Book your seat", waLabel: "Ask the skippers",
-  meta: [["Per person", "€500"], ["Date", "31 Dec 2026"], ["On the water", "22:00 to 01:00"], ["Seats still available", SEATS]],
+  meta: [["Per person", "€250"], ["Date", "31 Dec 2026"], ["On the water", "22:00 to 01:00"], ["Seats still available", SEATS]],
   crumbs: [["Home", "/"], ["Experiences", "/experiences"], ["New Year's Eve fireworks boat", `/${slugFor("en")}`]],
   sbar: { aria: "Book New Year's Eve", k: "31 Dec · per person", label: "Book your seat" },
   event: {
@@ -114,7 +114,7 @@ T.en = {
   },
   book: {
     label: "Book", h2: "One boat. One night.<br><em>Your seat.</em>",
-    unit: "per person, everything included: €100 deposit now, €400 on board",
+    unit: "per person, everything included: €50 deposit now, €200 on board",
     facts: [["Date", "Thursday 31 December 2026"], ["On the water", "22:00 to 01:00 (meet at 21:45)"], ["Meeting point", "Marina do Funchal, Pontoon C"], ["Boat", "Shared with other guests"], ["Payment", "20% deposit online, the rest on board"]],
     note: "You book a seat, not the whole boat: other guests will be on board.",
     name: "Your name", email: "Email", phone: "Phone, WhatsApp works", guests: "Guests",
@@ -136,9 +136,9 @@ T.en = {
     items: [
       ["When do the Madeira New Year fireworks start, and how long do they last?", "At midnight, from 31 December to 1 January. The show lasts about eight minutes and fires from many points around Funchal bay at the same time, so the whole city lights up in a circle. The ships in the harbour sound their horns at midnight."],
       ["Why watch the fireworks from a boat?", "The fireworks go up all around the bay, so the best seat is in the middle of it. On land the seafront is full from early evening and the streets close; on the boat you have the whole view, no crowd, and the reflections on the water."],
-      ["What is included in the €500?", "Everything on this page: your seat for three hours on the water, two skippers, a Madeiran dinner on deck, Champagne at midnight, poncha, Madeira wine, Portuguese wine, beer and soft drinks, Insta360 360° video of the night, drone shots before the show, camera photos and blankets. The price is per person."],
+      ["What is included in the €250?", "Everything on this page: your seat for three hours on the water, two skippers, a Madeiran dinner on deck, Champagne at midnight, poncha, Madeira wine, Portuguese wine, beer and soft drinks, Insta360 360° video of the night, drone shots before the show, camera photos and blankets. The price is per person."],
       ["Is the boat private?", "No. On this night the boat is shared. There may be people you do not know on board. You can book 1 to 5 seats, as long as they are free."],
-      ["When do I pay?", "A 20% deposit when you book, €100 per person, by card. The remaining €400 per person is paid on board, on the night."],
+      ["When do I pay?", "A 20% deposit when you book, €50 per person, by card. The remaining €200 per person is paid on board, on the night."],
       ["What if the weather is bad?", "The skippers decide on the day, for your safety. We tell you as early as we can."],
       ["Is it cold on the water at night in December?", "Funchal is mild in winter, around 15 °C at night, but it feels cooler on the water. Bring a warm layer and a jacket. Blankets are on board."],
       ["Can children come?", "Yes, of any age. There are life jackets in every size. Each child takes one seat."],
@@ -146,7 +146,7 @@ T.en = {
       ["Where do we meet, and how do we get back?", "Marina do Funchal, Pontoon C, at 21:45. We are back at 01:00 in the centre of Funchal, a short walk from the main hotels. Taxis are busy on New Year's night: book one ahead, or ask us and we help."],
     ],
   },
-  reserve: { lbl: "Marina do Funchal · Pontoon C", h2: "Start the year <em>on the water</em>", p: "One small shared boat: 31 December 2026, 22:00 to 01:00, €500 per person, everything included.", bookLabel: "Book your seat", wa: "Message the skippers", call: "Or call directly" },
+  reserve: { lbl: "Marina do Funchal · Pontoon C", h2: "Start the year <em>on the water</em>", p: "One small shared boat: 31 December 2026, 22:00 to 01:00, €250 per person, everything included.", bookLabel: "Book your seat", wa: "Message the skippers", call: "Or call directly" },
   ribbon: { k: "31 Dec 2026", t: "New Year's Eve fireworks from the water", cta: "See the night" },
 };
 
