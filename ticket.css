@@ -1,38 +1,41 @@
 /* The boat ticket on chifbay.com: booking-done.html and ticket.html. Drawn by ticket.js. */
-/* The booking, drawn as its ticket: the same navy boarding pass as in Apple Wallet and in the mail, on both themes. */
-.tk{text-align:left;border-radius:18px;background:#06121e;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
-.tkt{padding:26px 28px 24px;display:grid;gap:22px}
-.tkr{display:flex;justify-content:space-between;align-items:flex-end;gap:18px}
-.tkr>*:last-child:not(:first-child){text-align:right}
-.tk small{display:block;font-size:13.5px;line-height:1.35;color:#e0be7a;margin-bottom:3px}
-.tk b{display:block;font-size:17px;line-height:1.35;font-weight:700}
-.tk .tkh b{white-space:nowrap;font-size:clamp(38px,9vw,48px);line-height:1.05;font-weight:900;letter-spacing:-.03em}
-.tk .gold b{color:#e0be7a}
-.tkh{align-items:center}
-.tkh img{flex:0 1 130px;min-width:0;width:110px;height:auto;margin-top:16px}
-.tk small,.tkcode{white-space:nowrap}
-.tkcode{font-size:15px;color:#e0be7a}
-.tkc{height:0;margin:0 22px;border-top:2px dashed rgba(255,255,255,.22);position:relative}
-.tkc::before,.tkc::after{content:"";position:absolute;top:-14px;width:13px;height:26px;background:var(--navy,#050f18)}
-.tkc::before{left:-22px;border-radius:0 13px 13px 0}.tkc::after{right:-22px;border-radius:13px 0 0 13px}
-:root[data-theme="light"] .tkc::before,:root[data-theme="light"] .tkc::after{background:#fafbfd}
-.tks{padding:24px 28px 26px;text-align:center}
+/* The card of Apple Wallet (booking-api/wallet-apple.js), measured on iOS 27: 370 x 503, the picture 402 wide behind it, Apple's
+   letters. --u = one of its points, so it keeps its shape on a small phone. The rest of the page hangs under it. */
+.tk{--u:calc(min(100vw - 40px,400px)/370);width:calc(370*var(--u));margin:0 auto;text-align:left;border-radius:calc(13*var(--u));overflow:hidden;background:#001b36;color:#fff;
+box-shadow:0 18px 44px -18px rgba(0,20,40,.55)}
+.tka{position:relative;height:calc(503*var(--u));font:400 calc(13*var(--u))/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tka::after{content:"";position:absolute;inset:0 0 auto;height:calc(168*var(--u));background:linear-gradient(rgba(0,0,0,.305),transparent)}
+.tka>*{position:absolute;z-index:1}
+.tk .tkart{z-index:0;left:calc(-16*var(--u));top:0;width:calc(402*var(--u));max-width:none;height:calc(503*var(--u));display:block}
+.tk .tklogo{left:calc(14*var(--u));top:calc(12.6*var(--u));width:auto;height:calc(30*var(--u));display:block}
+.tkday{right:calc(14.3*var(--u));top:calc(10*var(--u));text-align:right;font-size:calc(15*var(--u))}
+.tkday b{display:block;font:700 calc(15*var(--u))/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase}
+.tkscan{left:25%;right:25%;top:19%;height:41%}
+.tkf3{left:calc(14*var(--u));right:calc(14.3*var(--u));top:calc(413*var(--u));display:flex;justify-content:space-between}
+.tkf3>*:nth-child(2):not(:last-child){text-align:center}.tkf3>*:last-child{text-align:right}
+.tkf3 small{display:block;font-size:calc(13*var(--u))}
+.tkf3 b{display:block;font-weight:400;font-size:calc(17*var(--u));white-space:nowrap}
+.tkline{left:calc(14*var(--u));right:calc(14.3*var(--u));top:calc(476*var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tkc{margin:0 20px;border-top:1px solid rgba(255,255,255,.18)}
+.tkt{padding:22px 20px 4px;display:grid;gap:16px}
+.tkt small{display:block;font-size:13.5px;line-height:1.35;color:#a9bccd;margin-bottom:2px}
+.tkt b{display:block;font-size:17px;line-height:1.35;font-weight:700}
+.tkt+.tkc{margin-top:18px}
+.tks{padding:24px 20px 26px;text-align:center}
 .tks a{display:inline-block;vertical-align:top}
 .tks a img{display:block;height:58px;width:auto}
-.tks p{margin:14px 0 0;font-size:14.5px;line-height:1.6;color:#a9b6c1}
+.tks p{margin:14px 0 0;font-size:14.5px;line-height:1.6;color:#a9bccd}
 .tks .tkf{color:#fff;font-weight:700;font-size:17px;border:2px solid #fff;border-radius:100px;padding:14px 28px;text-decoration:none}
-.tks.wide{display:flex;align-items:center;gap:26px;text-align:left}
+.tks.wide{display:grid;gap:18px;justify-items:center}
 .tks.wide p{margin:0 0 14px}.tks.wide a img{height:50px}
-.tkq{flex:0 0 152px;height:152px;padding:11px;border-radius:12px;background:#fff;box-sizing:border-box}
+.tkq{width:152px;height:152px;padding:11px;border-radius:12px;background:#fff;box-sizing:border-box}
 .tkq svg{display:block;width:130px;height:130px}
 .tks strong{display:block;font-size:19px;line-height:1.3;color:#fff;margin-bottom:6px}
-@media (max-width:560px){ .tkt{padding:22px 20px 20px} .tks{padding:22px 20px 24px} .tks.wide{flex-direction:column;text-align:center} }
 /* Send the ticket to the others: the last part of the card. */
-.tksh{padding:22px 28px 26px}
+.tksh{padding:22px 20px 26px;text-align:center}
 .tksh strong{display:block;font-size:19px;line-height:1.3;color:#fff;margin-bottom:4px}
-.tksh p{margin:0 0 16px;font-size:14.5px;line-height:1.6;color:#a9b6c1}
+.tksh p{margin:0 0 16px;font-size:14.5px;line-height:1.6;color:#a9bccd}
 .tksh div{display:flex;flex-wrap:wrap;gap:10px}
 .tksh a,.tksh button{flex:1 1 190px;min-height:52px;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:100px;
 font:700 16px/1.2 inherit;font-family:inherit;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;border:2px solid #fff;background:none;color:#fff;box-sizing:border-box}
-.tksh .on{background:#fff;color:#06121e}
-@media (max-width:560px){ .tksh{padding:20px 20px 24px;text-align:center} }
+.tksh .on{background:#fff;color:#001b36}

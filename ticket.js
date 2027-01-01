@@ -1,5 +1,5 @@
 /* The boat ticket on chifbay.com, for the guest who booked (booking-done.html) and for the rest of the group (ticket.html).
-   Look: ticket.css. The same navy boarding pass as in Apple Wallet and in the confirmation mail. In English like these
+   Look: ticket.css. The same card as in Apple Wallet: our boat round a code of foam. In English like these
    pages; the ticket in Wallet and the mail are in the language of the booking.
      cbTicket.html(res, day, sendFirst)   the card
      cbTicket.ready(res, open)            after it is on the page; open = an iPhone opens the ticket at once */
@@ -48,18 +48,26 @@
     });
   }
 
-  /* res: what the booking server says of this booking. day: the date in words. sendFirst: the guest came to send it. */
+  /* res: what the booking server says of this booking. day: the date in words. sendFirst: the guest came to send it.
+     The card is the one of Apple Wallet, size for size (booking-api/wallet-apple.js): the foam code is in the picture, the
+     same for everybody, and a tap on it opens the same page since a phone cannot scan itself. Under it, what Wallet
+     keeps on the back. */
   function html(res, day, sendFirst) {
-    var b = res.booking || {};
-    var cell = function (label, value, cls) { return '<div' + (cls ? ' class="' + cls + '"' : '') + '><small>' + label + '</small><b>' + esc(value) + '</b></div>'; };
+    var b = res.booking || {}, n = Number(b.guests) || 0;
+    var cell = function (label, value) { return '<div><small>' + label + '</small><b>' + esc(value) + '</b></div>'; };
     var eur = function (cents) { return "€" + ((cents || 0) / 100).toFixed(0); };
-    var left = res.free ? res.onBoard : res.balance;
-    return '<div class="tk"><div class="tkt">' +
-      '<div class="tkr"><b>' + esc(day) + '</b>' + (res.code ? '<span class="tkcode">' + esc(res.code) + '</span>' : '') + '</div>' +
-      '<div class="tkr tkh">' + cell("Departure", b.time || "") + (b.back ? '<img src="/assets/mail/v2/way.png" width="360" height="96" alt="">' + cell("Back at port", b.back) : '') + '</div>' +
-      '<div class="tkr">' + cell("Guests", b.guests || "") + cell("Meeting point", "Marina do Funchal, Pontoon\u00a0C") + '</div>' +
-      '<div class="tkr">' + cell("Trip", b.label || b.variant || "") + '</div>' +
-      (res.guest ? '' : '<div class="tkr">' + (res.free ? '' : cell(left ? "Deposit paid" : "Paid", eur(res.amount))) + (left ? cell("To pay on board", eur(left) + ", on the day", "gold") : '') + '</div>') +
+    var left = res.guest ? 0 : res.free ? res.onBoard : res.balance;
+    var at = new Date((b.date || "") + "T00:00:00Z"), part = function (o) { o.timeZone = "UTC"; return isNaN(at) ? "" : at.toLocaleDateString("en-GB", o); };
+    var line = [res.guest ? b.group : "", n ? n + (n === 1 ? " guest" : " guests") : "", left ? eur(left) + " to pay on board" : ""].filter(Boolean).join(" · ");
+    return '<div class="tk"><div class="tka">' +
+      '<img class="tkart" src="/assets/wallet/ticket.jpg?v=1" width="1074" height="1344" alt="The Chifbay boat seen from above, turning round a code made of foam">' +
+      '<img class="tklogo" src="/assets/wallet/logo.png" width="255" height="90" alt="Chifbay">' +
+      '<div class="tkday"><b>' + esc(part({ weekday: "long" })) + '</b>' + esc(part({ day: "numeric", month: "short" })) + '</div>' +
+      '<a class="tkscan" href="/maps" aria-label="Scan me for surprise"></a>' +
+      '<div class="tkf3">' + cell("Departure", b.time || "") + (b.back ? cell("Back at port", b.back) : "") + cell("Where", "Pontoon C") + '</div>' +
+      '<div class="tkline">' + esc(line) + '</div></div>' +
+      '<div class="tkc"></div><div class="tkt">' + cell("Trip", b.label || b.variant || "") + cell("Day", day) + cell("Meeting point", "Marina do Funchal, Pontoon\u00a0C") +
+      (res.guest || res.free ? '' : cell(left ? "Deposit paid" : "Paid", eur(res.amount))) + (res.code ? cell("Booking", res.code) : '') +
       '</div>' + (sendFirst ? send(res.share, true) + foot(res.wallet, res.guest) : foot(res.wallet, res.guest) + send(res.share)) + '</div>';
   }
   // The code on a computer: this same page, opened on the phone.
