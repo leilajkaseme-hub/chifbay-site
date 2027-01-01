@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chifbay on Google Maps</title>
+<meta name="description" content="Private boat trips from Marina do Funchal, Madeira.">
+<meta name="robots" content="noindex,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chifbay on Google Maps">
+<meta property="og:description" content="Private boat trips from Marina do Funchal, Madeira.">
+<meta property="og:url" content="https://chifbay.com/maps">
+<meta property="og:image" content="https://chifbay.com/assets/serp/chifbay-coast.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon-32.png">
+<style>@font-face{font-family:"Satoshi";src:url("/assets/fonts/satoshi-500.woff2") format("woff2");font-weight:100 599;font-display:swap}@font-face{font-family:"Satoshi";src:url("/assets/fonts/satoshi-700.woff2") format("woff2");font-weight:600 799;font-display:swap}@font-face{font-family:"Satoshi";src:url("/assets/fonts/satoshi-900.woff2") format("woff2");font-weight:800 900;font-display:swap}:root{--ground:#fff;--ink:#0b2236;--soft:#5d6a74;--line:rgba(11,34,54,.18);--button:#0b2236;--on:#fff;--mark:#b98d3e;--round:12px;--big:40px;--heavy:900;--face:"Satoshi",system-ui,-apple-system,sans-serif}*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip}
+body{min-height:100vh;min-height:100svh;background:var(--ground);color:var(--ink);font-family:var(--face);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+main{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;max-width:520px;margin:0 auto}
+img{display:block;max-width:100%}
+.photo{width:100%;height:44vh;height:44svh;object-fit:cover}
+.text{flex:1;display:flex;flex-direction:column;padding:28px 20px max(24px,env(safe-area-inset-bottom))}
+.logo{width:132px;height:auto}
+.word{font-weight:900;font-size:24px;letter-spacing:-.03em}
+.word i{font-style:normal;color:var(--mark)}
+h1{margin:24px 0 0;font-size:var(--big);line-height:1.05;letter-spacing:-.03em;font-weight:var(--heavy);overflow-wrap:break-word}
+p{margin:8px 0 0;color:var(--soft)}
+.go{display:grid;gap:12px;margin-top:auto;padding-top:32px}
+.go a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 20px;border-radius:var(--round);font-weight:700;text-decoration:none;color:var(--ink);border:1px solid var(--line)}
+.go a:first-child{background:var(--button);color:var(--on);border-color:var(--button)}
+.go a:active{opacity:.8}
+.apple{display:none!important}
+.ios .apple{display:flex!important}
+a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+.two{display:grid;gap:24px;margin-top:24px}
+.two a{display:block;color:inherit;text-decoration:none}
+.two img{width:100%;height:23vh;height:23svh;object-fit:cover;border-radius:var(--round)}
+.two strong{display:block;margin-top:12px;font-size:20px;line-height:1.25}
+.two span{color:var(--soft)}
+</style>
+</head>
+<body data-auto="https://www.google.com/maps/search/?api=1&amp;query=Chifbay%20Madeira%20%7C%20Private%20Boat%20Tours%20%26%20Sunset%20Trips&amp;query_place_id=ChIJLUOnXLFhYAwRzK7dtdeu8Js">
+<main>
+<img class="photo" src="/assets/serp/chifbay-coast.jpg" alt="The Chifbay boat in front of the cliffs of Madeira">
+<div class="text">
+<img class="logo" src="/assets/logo-dark.png" width="798" height="283" alt="Chifbay">
+<h1>Marina do Funchal</h1>
+<p>Funchal, Madeira</p>
+<div class="go">
+<a data-google href="https://www.google.com/maps/search/?api=1&amp;query=Chifbay%20Madeira%20%7C%20Private%20Boat%20Tours%20%26%20Sunset%20Trips&amp;query_place_id=ChIJLUOnXLFhYAwRzK7dtdeu8Js" data-w="0">Open in Google Maps</a>
+<a class="apple" href="https://maps.apple.com/?ll=32.6460244,-16.9104595&amp;q=Chifbay%20Madeira%20%7C%20Private%20Boat%20Tours%20%26%20Sunset%20Trips" data-w="1">Open in Apple Maps</a>
+</div>
+</div>
+</main>
+<script>/* Opens the Google Maps app on a phone that has it.
+   iPhone: Safari asks "Open in Google Maps?" and the page loses focus. No question = no app: then Apple Maps, which every
+   iPhone has (Google's web page starts with a full screen about cookies). Android without the app, computer: Google's page. */
+(function () {
+  var d = document, body = d.body, ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+
+  var words = {
+    en: ['Open in Google Maps', 'Open in Apple Maps', 'Choose your apartment'],
+    fr: ['Ouvrir dans Google Maps', 'Ouvrir dans Plans', 'Choisissez votre appartement'],
+    pt: ['Abrir no Google Maps', 'Abrir no Mapas da Apple', 'Escolha o seu apartamento'],
+    es: ['Abrir en Google Maps', 'Abrir en Mapas de Apple', 'Elija su apartamento'],
+    de: ['In Google Maps öffnen', 'In Apple Karten öffnen', 'Wählen Sie Ihre Wohnung'],
+    it: ['Apri in Google Maps', 'Apri in Mappe di Apple', 'Scegli il tuo appartamento']
+  };
+  var lang = (navigator.language || 'en').slice(0, 2);
+  if (words[lang]) {
+    d.documentElement.lang = lang;
+    d.querySelectorAll('[data-w]').forEach(function (e) { e.textContent = words[lang][+e.getAttribute('data-w')]; });
+  }
+  if (ios) d.documentElement.classList.add('ios');
+
+  function appLink(web) {
+    var rest = web.replace(/^https:\/\//, '');
+    return 'intent://' + rest + '#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url=' +
+      encodeURIComponent(web) + ';end';
+  }
+  // A tap: iPhone gives the normal link to the app by itself, Android gets the app link.
+  if (android) d.querySelectorAll('a[data-google]').forEach(function (a) { a.href = appLink(a.href); });
+
+  var web = body.getAttribute('data-auto');
+  if (!web) return;
+  if (!ios && !android) { location.replace(web); return; }
+
+  var left = false;
+  addEventListener('blur', function () { left = true; });
+  addEventListener('pagehide', function () { left = true; });
+  d.addEventListener('visibilitychange', function () { if (d.hidden) left = true; });
+  location.href = ios ? web.replace(/^https/, 'comgooglemapsurl') : appLink(web);
+  var apple = ios && d.querySelector('a.apple');
+  setTimeout(function () {
+    if (left || d.hidden) return;
+    if (apple) location.href = apple.href; else location.replace(web);
+  }, 1800);
+})();
+</script>
+</body>
+</html>
