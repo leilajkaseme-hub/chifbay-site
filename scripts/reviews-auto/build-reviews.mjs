@@ -85,7 +85,7 @@ function renderCard(r) {
   const dateStr = formatDate(r.date);
 
   if (compact) {
-    return `      <article class="rq compact rv">
+    return `      <article class="rq compact">
         <div class="rq-stars" aria-label="${r.rating} out of 5 stars">${stars(r.rating)}</div>
         <div class="rq-meta" style="margin:0">
           <span class="who">${escapeHtml(r.author)}</span>${flagCountry ? " · " + escapeHtml(flagCountry) : ""} · ${dateStr}
@@ -111,7 +111,7 @@ function renderCard(r) {
   // La classe src-* porte l'identité visuelle de la plateforme d'origine
   // (liseré orange GetYourGuide, quadricolore Google, vert Tripadvisor).
   // Voir le bloc "avis — identité de la source" dans atlas.css.
-  return `      <article class="rq rv src-${escapeHtml(r.source)}">
+  return `      <article class="rq src-${escapeHtml(r.source)}">
         <div class="rq-stars" aria-label="${r.rating} out of 5 stars">${stars(r.rating)}</div>
         <p class="rq-text">“${escapeHtml(r.text)}”</p>${gloss}${photos}
         <div class="rq-meta">
