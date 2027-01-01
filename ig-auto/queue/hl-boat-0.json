@@ -1,14 +1,15 @@
 {
-  "id": "cal-2027-01-05-story",
+  "id": "hl-boat-0",
   "kind": "story",
   "media": "photo",
-  "due_at": "2027-01-05T12:00:00.000Z",
+  "due_at": "2027-01-04T18:10:00.000Z",
   "url": "https://chifbay-ig-media.pages.dev/cal-2027-01-05-story.jpg",
-  "angle": "guests",
+  "angle": "boat",
   "origin": "stories-lab/set/22-p24.jpg",
-  "note": "Pleine vitesse, vu du ciel",
-  "created": "2026-12-14T12:00:00.000Z",
-  "source": "calendar",
+  "note": "Highlight boat",
+  "created": "2027-01-01T20:20:00.000Z",
+  "source": "highlights",
+  "batch": "highlights",
   "hand_picked": true,
   "instagram_only": true
 }

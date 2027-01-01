@@ -1,14 +1,15 @@
 {
-  "id": "cal-2027-01-25-story",
+  "id": "hl-sunset-5",
   "kind": "story",
   "media": "photo",
-  "due_at": "2027-01-25T12:00:00.000Z",
+  "due_at": "2027-01-04T19:00:00.000Z",
   "url": "https://chifbay-ig-media.pages.dev/cal-2027-01-25-story.jpg",
-  "angle": "guests",
+  "angle": "sunset",
   "origin": "feed-pack/stories/antigravity/a09.jpg",
-  "note": "Retour vers la côte au coucher du soleil",
-  "created": "2026-12-14T12:00:00.000Z",
-  "source": "calendar",
+  "note": "Highlight sunset",
+  "created": "2027-01-01T20:20:00.000Z",
+  "source": "highlights",
+  "batch": "highlights",
   "hand_picked": true,
   "instagram_only": true
 }

@@ -1,0 +1,15 @@
+{
+  "id": "hl-boat-3",
+  "kind": "story",
+  "media": "photo",
+  "due_at": "2027-01-03T14:00:00.000Z",
+  "url": "https://chifbay-ig-media.pages.dev/hl-boat-3.jpg",
+  "angle": "boat",
+  "origin": "stories-lab/set/21-p23.jpg",
+  "note": "Highlight boat",
+  "created": "2027-01-01T20:20:00.000Z",
+  "source": "highlights",
+  "batch": "highlights",
+  "hand_picked": true,
+  "instagram_only": true
+}

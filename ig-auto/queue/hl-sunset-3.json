@@ -1,0 +1,15 @@
+{
+  "id": "hl-sunset-3",
+  "kind": "story",
+  "media": "photo",
+  "due_at": "2027-01-03T19:00:00.000Z",
+  "url": "https://chifbay-ig-media.pages.dev/hl-sunset-3.jpg",
+  "angle": "sunset",
+  "origin": "listing-photos/highlights/new/n-rose.jpg",
+  "note": "Highlight sunset",
+  "created": "2027-01-01T20:20:00.000Z",
+  "source": "highlights",
+  "batch": "highlights",
+  "hand_picked": true,
+  "instagram_only": true
+}

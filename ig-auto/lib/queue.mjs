@@ -91,7 +91,7 @@ export function nextDated(items, posted = new Set(), { now = Date.now(), soonMs 
   const day = (t) => new Intl.DateTimeFormat("en-CA", { timeZone: config.timezone }).format(new Date(t));
   return items
     .filter((i) => i.due_at && !posted.has(i.id) && Date.parse(i.due_at) <= now + soonMs)
-    .filter((i) => kindOf(i) !== "story" || day(i.due_at) === day(now))
+    .filter((i) => kindOf(i) !== "story" || i.batch || day(i.due_at) === day(now))   // a story of a batch may be late, it still has to go out
     .filter((i) => !i.after || posted.has(i.after))
     .sort((a, b) => a.due_at.localeCompare(b.due_at))[0] ?? null;
 }
@@ -177,6 +177,12 @@ export const lastPostKey = (kind = "feed") =>
 
 export function alreadyPostedToday(kind = "feed") {
   return state()[lastPostKey(kind)] === today();
+}
+
+/** How many posts of this kind Instagram accepted today (Madeira time). */
+export function countPostedToday(kind = "feed") {
+  const day = (t) => new Intl.DateTimeFormat("en-CA", { timeZone: config.timezone }).format(new Date(t));
+  return readLedger().filter((e) => e.ok && e.kind === kind && e.at && day(e.at) === day(Date.now())).length;
 }
 
 /**

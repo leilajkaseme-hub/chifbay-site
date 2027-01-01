@@ -1,14 +1,15 @@
 {
-  "id": "cal-2027-01-19-story",
+  "id": "hl-coast-1",
   "kind": "story",
   "media": "video",
-  "due_at": "2027-01-19T12:00:00.000Z",
+  "due_at": "2027-01-03T12:40:00.000Z",
   "url": "https://chifbay-ig-media.pages.dev/cal-2027-01-19-story.mp4",
-  "angle": "guests",
+  "angle": "coast",
   "origin": "stories-lab/set/02-p02.mp4",
-  "note": "Couple allongé, Cabo Girão",
-  "created": "2026-12-14T12:00:00.000Z",
-  "source": "calendar",
+  "note": "Highlight coast",
+  "created": "2027-01-01T20:20:00.000Z",
+  "source": "highlights",
+  "batch": "highlights",
   "hand_picked": true,
   "instagram_only": true
 }

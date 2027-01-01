@@ -1,14 +1,15 @@
 {
-  "id": "cal-2027-01-17-story",
+  "id": "hl-swim-2",
   "kind": "story",
   "media": "photo",
-  "due_at": "2027-01-17T12:00:00.000Z",
+  "due_at": "2027-01-04T12:00:00.000Z",
   "url": "https://chifbay-ig-media.pages.dev/cal-2027-01-17-story.jpg",
-  "angle": "guests",
+  "angle": "swim",
   "origin": "stories-lab/set/18-p18.jpg",
-  "note": "Trois sur un paddle",
-  "created": "2026-12-14T12:00:00.000Z",
-  "source": "calendar",
+  "note": "Highlight swim",
+  "created": "2027-01-01T20:20:00.000Z",
+  "source": "highlights",
+  "batch": "highlights",
   "hand_picked": true,
   "instagram_only": true
 }

@@ -5,6 +5,7 @@
   "queue_low_alert": 2,
   "story_queue_target": 7,
   "story_queue_low_alert": 1,
+  "batch_stories_per_day": 6,
   "post_jitter_minutes": 90,
   "_comment_mix": "AI is OFF by default. 80+ real photos is months of feed, and a generated picture invites a caption that claims a moment which never happened. Raise ai above 0 only if you accept that trade.",
   "image_source_mix": {

@@ -191,6 +191,30 @@ await check("dated story: an old one never goes out, a new-post one waits for it
   rmSync(dir, { recursive: true });
 });
 
+await check("batch stories: one per run, late ones too, never more than the daily limit, never twice", async () => {
+  const story = (id, due, extra) => DATED(id, due, { kind: "story", ...extra });
+  const batch = Array.from({ length: 8 }, (_, i) => story(`b${i}`, at(i < 2 ? -49 : -0.5 + i / 100), { batch: "highlights" }));
+  const dir = sandbox({ hand: true, queue: [...batch, story("cal", at(-0.6)), story("future", at(5), { batch: "highlights" })] });
+  const sent = [];
+  for (let i = 0; i < 8; i++) {
+    const r = await run(dir, "bin/post.mjs", {}, { IG_KIND: "story", IG_TODAY: "" });
+    const n = count(r.calls, /media_publish/);
+    assert.equal(n, i < 6 ? 1 : 0, r.out);
+    if (n) sent.push(r.ledger.at(-1).id);
+  }
+  assert.deepEqual(sent, ["b0", "b1", "cal", "b2", "b3", "b4"]);
+  rmSync(dir, { recursive: true });
+});
+
+await check("no batch: a second story the same day stays impossible", async () => {
+  const story = (id, due) => DATED(id, due, { kind: "story" });
+  const dir = sandbox({ hand: true, queue: [story("one", at(-0.2)), story("two", at(-0.1))] });
+  const a = await run(dir, "bin/post.mjs", {}, { IG_KIND: "story" });
+  const b = await run(dir, "bin/post.mjs", {}, { IG_KIND: "story" });
+  assert.equal(count(a.calls, /media_publish/) + count(b.calls, /media_publish/), 1, b.out);
+  rmSync(dir, { recursive: true });
+});
+
 await check("heartbeat: a calendar item on time is quiet, a late one alerts", async () => {
   const dir = sandbox({ hand: true, queue: [DATED("soon", at(30))] });
   const quiet = await run(dir, "bin/heartbeat.mjs", {});

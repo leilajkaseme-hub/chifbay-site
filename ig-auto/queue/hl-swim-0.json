@@ -1,0 +1,15 @@
+{
+  "id": "hl-swim-0",
+  "kind": "story",
+  "media": "photo",
+  "due_at": "2027-01-02T14:00:00.000Z",
+  "url": "https://chifbay-ig-media.pages.dev/hl-swim-0.jpg",
+  "angle": "swim",
+  "origin": "listing-photos/highlights/new/n-bay.jpg",
+  "note": "Highlight swim",
+  "created": "2027-01-01T20:20:00.000Z",
+  "source": "highlights",
+  "batch": "highlights",
+  "hand_picked": true,
+  "instagram_only": true
+}

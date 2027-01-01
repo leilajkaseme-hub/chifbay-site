@@ -15,7 +15,7 @@
 // day is the most obviously automated thing an account can do; a drifting time
 // inside a sensible window costs nothing and looks like a person.
 import {
-  alreadyPostedToday, appendLedger, config, ensureDirs, kindOf, lastPostKey,
+  alreadyPostedToday, appendLedger, config, countPostedToday, ensureDirs, kindOf, lastPostKey,
   listQueue, markPosted, nextDated, recentPosts, saveState, today, withLock,
 } from "../lib/queue.mjs";
 import { assertImageIsLive, findRecentPost, publish, slideUrls, verifyMedia } from "../lib/publish.mjs";
@@ -103,7 +103,9 @@ async function main() {
 
   // The daily guard, not a nicety: GitHub can re-run a workflow, and a manual
   // trigger on a day that already posted must be a no-op, never a second post.
-  if (alreadyPostedToday(KIND)) {
+  // One exception: stories with a `batch` (the highlights of January 2027, Theo's yes), one per run, up to `batch_stories_per_day`.
+  const again = alreadyPostedToday(KIND);
+  if (again && !(KIND === "story" && countPostedToday(KIND) < (config.batch_stories_per_day ?? 1) && listQueue(KIND).some((i) => i.batch))) {
     console.log(`${KIND} already posted today (${today()}) — nothing to do`);
     console.log("POSTED=false");
     return;
@@ -158,6 +160,11 @@ async function main() {
     const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: config.timezone, hour: "2-digit", hourCycle: "h23" }).format(new Date()));
     const awake = process.env.IG_TEST_FAST === "1" || (hour >= 9 && hour < 23);
     const dated = awake && nextDated(all.filter((i) => !ctl.skipped.has(i.id)), posted, { soonMs: SOON_MS });
+    if (again && !dated) {
+      console.log(`${KIND} already posted today (${today()}), no other one is due now`);
+      console.log("POSTED=false");
+      return;
+    }
     if (dated) {
       item = dated;
     } else if (KIND === "story") {

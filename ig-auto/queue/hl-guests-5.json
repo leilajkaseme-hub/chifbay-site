@@ -1,0 +1,15 @@
+{
+  "id": "hl-guests-5",
+  "kind": "story",
+  "media": "photo",
+  "due_at": "2027-01-06T14:00:00.000Z",
+  "url": "https://chifbay-ig-media.pages.dev/hl-guests-5.jpg",
+  "angle": "guests",
+  "origin": "listing-photos/highlights/new/n-friends.jpg",
+  "note": "Highlight guests",
+  "created": "2027-01-01T20:20:00.000Z",
+  "source": "highlights",
+  "batch": "highlights",
+  "hand_picked": true,
+  "instagram_only": true
+}

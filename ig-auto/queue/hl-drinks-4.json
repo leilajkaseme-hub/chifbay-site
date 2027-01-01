@@ -1,14 +1,15 @@
 {
-  "id": "cal-2027-01-26-story",
+  "id": "hl-drinks-4",
   "kind": "story",
   "media": "photo",
-  "due_at": "2027-01-26T12:00:00.000Z",
+  "due_at": "2027-01-04T20:20:00.000Z",
   "url": "https://chifbay-ig-media.pages.dev/cal-2027-01-26-story.jpg",
-  "angle": "guests",
+  "angle": "food",
   "origin": "feed-pack/stories/antigravity/a10.jpg",
-  "note": "Le skipper sert à table",
-  "created": "2026-12-14T12:00:00.000Z",
-  "source": "calendar",
+  "note": "Highlight drinks",
+  "created": "2027-01-01T20:20:00.000Z",
+  "source": "highlights",
+  "batch": "highlights",
   "hand_picked": true,
   "instagram_only": true
 }
