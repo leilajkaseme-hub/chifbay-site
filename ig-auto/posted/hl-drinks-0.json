@@ -11,5 +11,14 @@
   "source": "highlights",
   "batch": "highlights",
   "hand_picked": true,
-  "instagram_only": true
+  "instagram_only": true,
+  "posted_at": "2027-01-01T22:04:06.593Z",
+  "result": {
+    "transport": "graph",
+    "media_id": "18124333072801823",
+    "confirmed": true,
+    "permalink": "https://www.instagram.com/stories/chifbay/4065295747734239678",
+    "media_type": "IMAGE",
+    "timestamp": "2027-01-01T22:04:04+0000"
+  }
 }
