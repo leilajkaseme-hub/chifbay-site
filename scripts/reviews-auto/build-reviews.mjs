@@ -8,6 +8,7 @@
 //
 // Prints NEW_REVIEW_IDS=<n> and a human summary to stdout so the GitHub
 // Action can decide whether to ntfy the user about brand-new reviews.
+import { photosHtml } from "./lib/photos.mjs";
 import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -97,9 +98,7 @@ function renderCard(r) {
   const gloss = r.translation
     ? `\n        <div class="rq-gloss"><span class="gt">English translation</span>${escapeHtml(r.translation)}</div>`
     : "";
-  const photos = (r.photos && r.photos.length)
-    ? `\n        <div class="rq-photos">${r.photos.map((p) => `<img src="${p}" loading="lazy" alt="Photo from ${escapeHtml(r.author)}'s review">`).join("")}</div>`
-    : "";
+  const photos = photosHtml(SITE_ROOT, r.photos, escapeHtml(r.author));
   // Google gives the reply as plain text, GetYourGuide as {text}
   const replyText = typeof r.reply === "string" ? r.reply : r.reply && r.reply.text;
   const reply = replyText

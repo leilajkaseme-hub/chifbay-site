@@ -6,7 +6,7 @@
 // ../../assets/reviews/gyg/. Safe to re-run: existing photo files are kept,
 // review ids are stable hashes so unchanged reviews don't get re-flagged.
 import { chromium } from "playwright";
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
@@ -78,13 +78,20 @@ async function loadAllReviews(page) {
   }
 }
 
+/* The review list shows 180 px squares (".../<photo>.jpg/53.jpg"): unusable once
+ * opened full screen (Theo, 1 Jan 2027). Number 24 is the whole photo, 2500 px. */
+const BIG = 24, SMALL_BYTES = 40000;
 async function downloadPhoto(url, destPath) {
-  if (existsSync(destPath)) return true;
-  const res = await fetch(url);
-  if (!res.ok) return false;
-  const buf = Buffer.from(await res.arrayBuffer());
-  writeFileSync(destPath, buf);
-  return true;
+  // a file this light is one of the old thumbnails: fetch it again
+  if (existsSync(destPath) && statSync(destPath).size > SMALL_BYTES) return true;
+  for (const candidate of [url.replace(/\/\d+\.(jpe?g|webp)$/, `/${BIG}.jpg`), url]) {
+    const res = await fetch(candidate).catch(() => null);
+    const buf = res && res.ok ? Buffer.from(await res.arrayBuffer()) : null;
+    if (!buf || !buf.length) continue;
+    writeFileSync(destPath, buf);
+    return true;
+  }
+  return existsSync(destPath);
 }
 
 async function main() {
@@ -111,6 +118,11 @@ async function main() {
         .catch(() => {});
       await page.waitForTimeout(1200);
       await loadAllReviews(page);
+      // the photos only load once their card has been on screen
+      for (const card of await page.locator('[data-test-id="activity-review-card"]').all()) {
+        await card.scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {});
+        await page.waitForTimeout(250);
+      }
       const cards = await extractCards(page);
 
       if (cards.length === 0) {
