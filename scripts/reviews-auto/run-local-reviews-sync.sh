@@ -188,7 +188,14 @@ done
 # `/.` merges into the worktree's existing set rather than replacing it.
 if [ -d "$REPO_DIR/assets/reviews" ]; then
   mkdir -p "$WT/assets/reviews"
-  cp -R "$REPO_DIR/assets/reviews/." "$WT/assets/reviews/" || fail "copying review photos failed"
+  # Never replace a photo with a lighter one: on 2027-01-01 this Mac's old
+  # 180 px GetYourGuide squares overwrote the full-size photos of origin/main.
+  ( cd "$REPO_DIR/assets/reviews" && find . -type f ! -name '.*' ) | while IFS= read -r f; do
+    src="$REPO_DIR/assets/reviews/$f" dst="$WT/assets/reviews/$f"
+    if [ ! -f "$dst" ] || [ "$(stat -f%z "$src")" -gt "$(stat -f%z "$dst")" ]; then
+      mkdir -p "$(dirname "$dst")" && cp "$src" "$dst" || exit 1
+    fi
+  done || fail "copying review photos failed"
 fi
 
 PUBLISH_DIR="$WT"
