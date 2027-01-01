@@ -56,14 +56,16 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
    iPhone: the normal https link of Google Maps opens the app by itself (the scheme "comgooglemapsurl" always asks first: do not
    go back to it). 10 ms later the page loads itself again with ?1. That does not stop the app, but it stops Google's web page
    (cookies, App Store). Still on the screen after 1 second: a second try (?2), because Safari can hold back one opening out of
-   two when links are opened several times. Still there 1.5 s later = no Google Maps: then Apple Maps
-   (Paris has no address, so Google's page).
-   Android: if Chrome wants a tap first, the page stays with its button. Page opened inside another app on Android (; wv), or
-   computer: Google's page. */
+   two when links are opened several times. Still there 1.5 s later = no Google Maps: then Google's page in the browser
+   (Theo, 1 Jan 2027: "if the phone doesn't have the app, in the default browser". Apple Maps is only a button).
+   Android: see appLink. Page opened inside another app on Android (; wv, Instagram for example): it asks for the Google Maps
+   app, then shows Google's page. Computer: Google's page. */
 (function () {
   var d = document, body = d.body, ua = navigator.userAgent;
   var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  var android = /Android/.test(ua) && !/; wv\)/.test(ua);
+  var android = /Android/.test(ua), inApp = /; wv\)/.test(ua);
+  // Chrome (Brave looks the same) and Firefox. The other Android browsers put their own name after Chrome's.
+  var plain = /Firefox\//.test(ua) || (/Chrome\//.test(ua) && !/SamsungBrowser|EdgA|OPR|Opera|YaBrowser|UCBrowser|MiuiBrowser|HuaweiBrowser|HeyTap|Vivo/i.test(ua));
 
   var words = {
     en: ['Open in Google Maps', 'Open in Apple Maps', 'Choose your apartment'],
@@ -80,20 +82,37 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
   }
   if (ios) d.documentElement.classList.add('ios');
 
-  function appLink(web, spare) {
-    return web.replace(/^https/, 'intent') + '#Intent;scheme=https;package=com.google.android.apps.maps;' +
-      (spare ? 'S.browser_fallback_url=' + encodeURIComponent(web) + ';' : '') + 'end';
+  /* Android app link, in two forms (rules read in the code of Chrome and Firefox, 1 Jan 2027):
+     sure = names the app and gives a spare page: app, else browser. But with no tap before (address typed by hand), Chrome goes
+     to the spare page even when the app is there.
+     not sure = names nothing: Chrome opens the app, or asks "Continue to Google Maps?" when the address was typed, and loads the
+     page itself when there is no app. Never name the app without a spare page: a phone without it lands in the Play Store. */
+  function appLink(web, sure) {
+    return web.replace(/^https/, 'intent') + '#Intent;scheme=https;action=android.intent.action.VIEW;' +
+      (sure ? 'package=com.google.android.apps.maps;S.browser_fallback_url=' + encodeURIComponent(web) + ';' : '') + 'end';
   }
   // A tap: iPhone gives the normal link to the app by itself, Android gets the app link.
-  if (android) d.querySelectorAll('a[data-google]').forEach(function (a) { a.href = appLink(a.href, true); });
+  if (android && !inApp) d.querySelectorAll('a[data-google]').forEach(function (a) { a.href = appLink(a.href, true); });
 
   var web = body.getAttribute('data-auto');
   if (!web) return;
   if (!ios && !android) { location.replace(web); return; }
 
-  if (android) { location.href = appLink(web); return; }
+  if (android && !inApp) { location.href = appLink(web, !plain); return; }
 
-  var apple = d.querySelector('a.apple'), step = location.search;
+  var left = d.hidden, step = location.search;
+  function gone() { left = true; }
+  addEventListener('pagehide', gone);
+  d.addEventListener('visibilitychange', function () { if (d.hidden) gone(); });
+
+  if (inApp) { // in a hidden frame: an app that refuses the link shows its error there, not on the page
+    var frame = d.createElement('iframe');
+    frame.hidden = true;
+    frame.src = appLink(web, true);
+    body.appendChild(frame);
+    setTimeout(function () { if (!left) location.replace(web); }, 1200);
+    return;
+  }
 
   function tryGoogle(next) {
     location.replace(web);
@@ -102,14 +121,10 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
   if (step !== '?1' && step !== '?2') { tryGoogle('?1'); return; }
 
   history.replaceState(null, '', location.pathname); // a reload starts again from the beginning
-  var left = d.hidden;
-  function gone() { left = true; }
   addEventListener('blur', gone);
-  addEventListener('pagehide', gone);
-  d.addEventListener('visibilitychange', function () { if (d.hidden) gone(); });
   setTimeout(function () {
     if (left) return;
-    if (step === '?1') tryGoogle('?2'); else location.href = apple ? apple.href : web;
+    if (step === '?1') tryGoogle('?2'); else location.href = web;
   }, step === '?1' ? 1000 : 1500);
 })();
 </script>
