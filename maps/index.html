@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Chifbay on Google Maps</title>
-<meta name="description" content="Private boat trips from Marina do Funchal, Madeira.">
+<title>Rate Chifbay on Google</title>
+<meta name="description" content="How was your boat trip? Leave us a rating.">
 <meta name="robots" content="noindex,follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Chifbay on Google Maps">
-<meta property="og:description" content="Private boat trips from Marina do Funchal, Madeira.">
+<meta property="og:title" content="Rate Chifbay on Google">
+<meta property="og:description" content="How was your boat trip? Leave us a rating.">
 <meta property="og:url" content="https://chifbay.com/maps">
 <meta property="og:image" content="https://chifbay.com/assets/serp/chifbay-coast.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -39,16 +39,14 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
 .two span{color:var(--soft)}
 </style>
 </head>
-<body data-auto="https://www.google.com/maps/search/?api=1&amp;query=Chifbay%20Madeira%20%7C%20Private%20Boat%20Tours%20%26%20Sunset%20Trips&amp;query_place_id=ChIJLUOnXLFhYAwRzK7dtdeu8Js">
+<body data-auto="https://www.google.com/maps/place//data=!4m3!3m2!1s0xc6061b15ca7432d:0x9bf0aed7b5ddaecc!12e1" data-web="https://search.google.com/local/writereview?placeid=ChIJLUOnXLFhYAwRzK7dtdeu8Js">
 <main>
 <img class="photo" src="/assets/serp/chifbay-coast.jpg" alt="The Chifbay boat in front of the cliffs of Madeira">
 <div class="text">
 <img class="logo" src="/assets/logo-dark.png" width="798" height="283" alt="Chifbay">
-<h1>Marina do Funchal</h1>
-<p>Funchal, Madeira</p>
+<h1 data-w="3">Rate your trip</h1>
 <div class="go">
-<a data-google href="https://www.google.com/maps/search/?api=1&amp;query=Chifbay%20Madeira%20%7C%20Private%20Boat%20Tours%20%26%20Sunset%20Trips&amp;query_place_id=ChIJLUOnXLFhYAwRzK7dtdeu8Js" data-w="0">Open in Google Maps</a>
-<a class="apple" href="https://maps.apple.com/?ll=32.6460244,-16.9104595&amp;q=Chifbay%20Madeira%20%7C%20Private%20Boat%20Tours%20%26%20Sunset%20Trips" data-w="1">Open in Apple Maps</a>
+<a data-google href="https://www.google.com/maps/place//data=!4m3!3m2!1s0xc6061b15ca7432d:0x9bf0aed7b5ddaecc!12e1" data-w="4">Rate us on Google</a>
 </div>
 </div>
 </main>
@@ -59,7 +57,8 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
    two when links are opened several times. Still there 1.5 s later = no Google Maps: then Google's page in the browser
    (Theo, 1 Jan 2027: "if the phone doesn't have the app, in the default browser". Apple Maps is only a button).
    Android: see appLink. Page opened inside another app on Android (; wv, Instagram for example): it asks for the Google Maps
-   app, then shows Google's page. Computer: Google's page. */
+   app, then shows Google's page. Computer: Google's page.
+   data-auto = the link for the app, data-web (if there is one) = the page for the browser: the review form has two addresses. */
 (function () {
   var d = document, body = d.body, ua = navigator.userAgent;
   var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
@@ -68,12 +67,12 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
   var plain = /Firefox\//.test(ua) || (/Chrome\//.test(ua) && !/SamsungBrowser|EdgA|OPR|Opera|YaBrowser|UCBrowser|MiuiBrowser|HuaweiBrowser|HeyTap|Vivo/i.test(ua));
 
   var words = {
-    en: ['Open in Google Maps', 'Open in Apple Maps', 'Choose your apartment'],
-    fr: ['Ouvrir dans Google Maps', 'Ouvrir dans Plans', 'Choisissez votre appartement'],
-    pt: ['Abrir no Google Maps', 'Abrir no Mapas da Apple', 'Escolha o seu apartamento'],
-    es: ['Abrir en Google Maps', 'Abrir en Mapas de Apple', 'Elija su apartamento'],
-    de: ['In Google Maps öffnen', 'In Apple Karten öffnen', 'Wählen Sie Ihre Wohnung'],
-    it: ['Apri in Google Maps', 'Apri in Mappe di Apple', 'Scegli il tuo appartamento']
+    en: ['Open in Google Maps', 'Open in Apple Maps', 'Choose your apartment', 'Rate your trip', 'Rate us on Google'],
+    fr: ['Ouvrir dans Google Maps', 'Ouvrir dans Plans', 'Choisissez votre appartement', 'Notez votre sortie', 'Donner une note sur Google'],
+    pt: ['Abrir no Google Maps', 'Abrir no Mapas da Apple', 'Escolha o seu apartamento', 'Avalie o seu passeio', 'Avaliar no Google'],
+    es: ['Abrir en Google Maps', 'Abrir en Mapas de Apple', 'Elija su apartamento', 'Valore su paseo', 'Valorar en Google'],
+    de: ['In Google Maps öffnen', 'In Apple Karten öffnen', 'Wählen Sie Ihre Wohnung', 'Bewerten Sie Ihre Tour', 'Auf Google bewerten'],
+    it: ['Apri in Google Maps', 'Apri in Mappe di Apple', 'Scegli il tuo appartamento', 'Valuta la tua gita', 'Valuta su Google']
   };
   var lang = (navigator.language || 'en').slice(0, 2);
   if (words[lang]) {
@@ -86,19 +85,21 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
      sure = names the app and gives a spare page: app, else browser. But with no tap before (address typed by hand), Chrome goes
      to the spare page even when the app is there.
      not sure = names nothing: Chrome opens the app, or asks "Continue to Google Maps?" when the address was typed, and loads the
-     page itself when there is no app. Never name the app without a spare page: a phone without it lands in the Play Store. */
-  function appLink(web, sure) {
-    return web.replace(/^https/, 'intent') + '#Intent;scheme=https;action=android.intent.action.VIEW;' +
-      (sure ? 'package=com.google.android.apps.maps;S.browser_fallback_url=' + encodeURIComponent(web) + ';' : '') + 'end';
+     page itself when there is no app: not for a page with data-web, which has another address for the browser.
+     Never name the app without a spare page: a phone without it lands in the Play Store. */
+  function appLink(link, sure) {
+    return link.replace(/^https/, 'intent') + '#Intent;scheme=https;action=android.intent.action.VIEW;' +
+      (sure ? 'package=com.google.android.apps.maps;S.browser_fallback_url=' + encodeURIComponent(web || link) + ';' : '') + 'end';
   }
+  var app = body.getAttribute('data-auto'), web = body.getAttribute('data-web') || app;
   // A tap: iPhone gives the normal link to the app by itself, Android gets the app link.
   if (android && !inApp) d.querySelectorAll('a[data-google]').forEach(function (a) { a.href = appLink(a.href, true); });
+  else if (!ios && web !== app) d.querySelector('a[data-google]').href = web;
 
-  var web = body.getAttribute('data-auto');
-  if (!web) return;
+  if (!app) return;
   if (!ios && !android) { location.replace(web); return; }
 
-  if (android && !inApp) { location.href = appLink(web, !plain); return; }
+  if (android && !inApp) { location.href = appLink(app, !plain || web !== app); return; }
 
   var left = d.hidden, step = location.search;
   function gone() { left = true; }
@@ -108,16 +109,18 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
   if (inApp) { // in a hidden frame: an app that refuses the link shows its error there, not on the page
     var frame = d.createElement('iframe');
     frame.hidden = true;
-    frame.src = appLink(web, true);
+    frame.src = appLink(app, true);
     body.appendChild(frame);
     setTimeout(function () { if (!left) location.replace(web); }, 1200);
     return;
   }
 
   function tryGoogle(next) {
-    location.replace(web);
+    location.replace(app);
     setTimeout(function () { location.replace(location.pathname + next); }, 10);
   }
+  // Same way for a tap: without the app, a plain link would show the profile and not the review form.
+  if (web !== app) d.querySelector('a[data-google]').addEventListener('click', function (e) { e.preventDefault(); tryGoogle('?1'); });
   if (step !== '?1' && step !== '?2') { tryGoogle('?1'); return; }
 
   history.replaceState(null, '', location.pathname); // a reload starts again from the beginning
