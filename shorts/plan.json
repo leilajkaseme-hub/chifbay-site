@@ -8206,6 +8206,224 @@
     },
     "at": "2026-12-27T18:36:29Z"
    }
+  },
+  {
+   "id": "s057",
+   "format": "highlight",
+   "status": "failed",
+   "created": "2027-01-01",
+   "shots": [
+    {
+     "file_id": "16NlkFI-QUVPwvhDieqCfGbsu6iyk-cE_",
+     "name": "DJI_20261108095847_0025_D.MP4",
+     "start": 28.6,
+     "len": 8.0,
+     "speed": 1.0,
+     "peak": 33.0,
+     "x": 0.8,
+     "x2": 0.4,
+     "what": "Drone reveals a boat with guests resting on calm ocean waters under towering sea cliffs.",
+     "tags": [
+      "aerial",
+      "boat_hero",
+      "cliffs",
+      "calm",
+      "open_sea"
+     ],
+     "score": 8,
+     "hook": 8,
+     "audio": "sea"
+    }
+   ],
+   "music": "aerial",
+   "audio": "sea",
+   "cta": "Message us to pick your day.",
+   "light": "day",
+   "recorded": "2026-12-31",
+   "texts": {
+    "hook": "Calm moments below the cliffs",
+    "labels": [],
+    "thumb": "Drifting under cliffs",
+    "ig": "Our boat resting on calm ocean water below the sea cliffs of Madeira. 📍\n\nMessage us to pick your day.",
+    "hashtags": [
+     "#madeira",
+     "#funchal",
+     "#boattrip",
+     "#madeiraisland",
+     "#visitmadeira"
+    ],
+    "fb": "Drone views of our boat resting on calm waters below the coastal cliffs of Madeira. We take private groups of up to five guests out from Funchal.",
+    "threads": "A quiet moment on our boat under the coastal cliffs of Madeira.",
+    "yt_title": "Calm ocean views from our boat in Madeira #Shorts",
+    "yt_description": "Drone views of our private boat resting on calm sea waters under the coastal cliffs.\n\nWe run private trips along the south coast of Madeira for up to 5 guests, departing from Funchal marina.\n\nBook: https://chifbay.com/?utm_source=youtube&utm_medium=shorts\n\n#madeira #funchal #boattrip",
+    "yt_tags": [
+     "madeira boat trip",
+     "funchal",
+     "things to do in madeira",
+     "madeira private boat",
+     "funchal boat tour",
+     "karnic r8s",
+     "cabo girao",
+     "madeira island",
+     "madeira cliffs",
+     "private boat funchal"
+    ],
+    "tiktok": "Quiet waters under the coastal cliffs of Madeira. 📍 #madeira #funchal #boattrip #madeiraisland",
+    "alt": "Aerial drone footage showing a private white boat resting on calm blue ocean water near high sea cliffs in Madeira.",
+    "model": "gemini-3.6-flash"
+   },
+   "render": {
+    "checks": {
+     "ok": false,
+     "problems": [
+      "no music from Lyria"
+     ]
+    },
+    "at": "2027-01-01T20:59:44Z"
+   }
+  },
+  {
+   "id": "s058",
+   "format": "story",
+   "status": "failed",
+   "created": "2027-01-01",
+   "shots": [
+    {
+     "file_id": "1-EdNszE9NUB_L6gxfgozaEwuRpxrZUqW",
+     "name": "DJI_20261108095747_0024_D.MP4",
+     "start": 24.02,
+     "len": 3.6,
+     "speed": 1.0,
+     "peak": 26.0,
+     "x": 0.5,
+     "x2": 0.1,
+     "what": "Drone tilts up from the boat on the ocean to reveal dramatic coastal cliffs and blue sky.",
+     "tags": [
+      "boat_hero",
+      "aerial",
+      "reveal",
+      "cliffs",
+      "open_sea"
+     ],
+     "score": 8,
+     "hook": 7,
+     "audio": "sea"
+    },
+    {
+     "file_id": "1FchaMDTMpwTq1WXjtRguIJIflkWYfT0U",
+     "name": "DJI_20261108101737_0028_D.MP4",
+     "start": 21.02,
+     "len": 3.6,
+     "speed": 1.0,
+     "peak": 23.0,
+     "x": 0.5,
+     "x2": 0.5,
+     "what": "Drone moves forward over the water and tilts up to reveal dramatic volcanic cliffs and tiny coastal cottages.",
+     "tags": [
+      "aerial",
+      "reveal",
+      "cliffs",
+      "cove"
+     ],
+     "score": 8,
+     "hook": 6,
+     "audio": "sea"
+    },
+    {
+     "file_id": "1D6ncGODw3ahGurM90w9ArzoEUvLxTIMv",
+     "name": "DJI_20261108101557_0027_D.MP4",
+     "start": 28.02,
+     "len": 3.6,
+     "speed": 1.0,
+     "peak": 30.0,
+     "x": 0.5,
+     "x2": 0.5,
+     "what": "Aerial flyover from deep water to clear turquoise sea, revealing coastal rocks and small seaside houses",
+     "tags": [
+      "reveal",
+      "aerial",
+      "turquoise",
+      "cliffs",
+      "cove"
+     ],
+     "score": 8,
+     "hook": 6,
+     "audio": "sea"
+    },
+    {
+     "file_id": "1D6ncGODw3ahGurM90w9ArzoEUvLxTIMv",
+     "name": "DJI_20261108101557_0027_D.MP4",
+     "start": 4.02,
+     "len": 3.6,
+     "speed": 1.0,
+     "peak": 6.0,
+     "x": 0.48,
+     "x2": 0.45,
+     "what": "Aerial view looking down at the boat anchored in open blue water with guests and skipper on board",
+     "tags": [
+      "boat_hero",
+      "aerial",
+      "topdown",
+      "open_sea",
+      "calm"
+     ],
+     "score": 7,
+     "hook": 7,
+     "audio": "sea"
+    }
+   ],
+   "music": "aerial",
+   "audio": "sea",
+   "cta": "Book your day on chifbay.com.",
+   "light": "day",
+   "recorded": "2026-12-31",
+   "texts": {
+    "hook": "Heading west along the cliffs",
+    "labels": [
+     "Heading west along the cliffs",
+     "Past the quiet coastal coves",
+     "Turquoise water near the shore",
+     "Anchor down in clear water"
+    ],
+    "thumb": "South coast cliffs",
+    "ig": "Drone views along the south coast cliffs of Madeira.📍\n\nBook your day on chifbay.com.",
+    "hashtags": [
+     "#madeira",
+     "#funchal",
+     "#boattrip",
+     "#madeiraisland",
+     "#boatlife"
+    ],
+    "fb": "A look at our private boat along the south coast of Madeira, running past coastal cliffs and quiet coves.",
+    "threads": "Cruising past the south coast cliffs and anchoring in open water in Madeira.",
+    "yt_title": "South coast cliffs from our private boat, Madeira #Shorts",
+    "yt_description": "Heading west along the cliffs.\n\nDrone footage of our private boat cruising the south coast of Madeira, past volcanic cliffs and tiny coves before dropping anchor in calm water. Up to five guests on board with two skippers.\n\nBook: https://chifbay.com/?utm_source=youtube&utm_medium=shorts\n\n#madeira #funchal #boattrip",
+    "yt_tags": [
+     "madeira boat trip",
+     "funchal boat tour",
+     "madeira private boat",
+     "funchal marina",
+     "madeira drone",
+     "things to do in madeira",
+     "madeira coast",
+     "cabo girao boat",
+     "madeira ocean",
+     "chifbay madeira",
+     "private charter funchal"
+    ],
+    "tiktok": "Along the south coast cliffs of Madeira on our private boat. #madeira #funchal #boattrip #madeiraisland",
+    "alt": "Aerial drone view of a private boat cruising along the volcanic cliffs and clear water of Madeira before dropping anchor.",
+    "model": "gemini-3.7-flash"
+   },
+   "render": {
+    "checks": {
+     "ok": false,
+     "problems": [
+      "no music from Lyria"
+     ]
+    },
+    "at": "2027-01-01T21:03:58Z"
+   }
   }
  ]
 }
