@@ -56,7 +56,8 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
    Address typed by hand in Chrome: Chrome goes to the spare page (the form in the browser) even when the app is there.
    iPhone: data-app = Google's "write a review" link (maps/place//data=...!12e1), the only one the app accepts (Theo's order,
    1 Jan 2027). Two tries, same trick as open.js: 10 ms after the link the page loads itself again (?1, ?2), which stops Google's
-   web page but not the app. Still on the screen after that = no Google Maps: the form in the browser.
+   web page but not the app. A new address each time (the clock): GitHub lets Safari keep the page 10 minutes, and a page read from
+   memory comes so fast that the app sometimes did not open (seen on the iPhone 12, chifbay.com only). Still on the screen after that = no Google Maps: the form in the browser.
    Inside Instagram, Facebook...: Google refuses the sign-in there, so the page first asks for the app or the phone's real browser. */
 (function () {
   var d = document, ua = navigator.userAgent, button = d.querySelector('a[data-rate]'), form = button.href;
@@ -84,12 +85,12 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
   var iphone = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   if (!android && !iphone) { location.replace(form); return; }
 
-  var left = false, step = location.search;
+  var left = false, step = location.search.slice(0, 2);
   d.addEventListener('visibilitychange', function () { if (d.hidden) left = true; });
   if (iphone && !iphoneInApp) {
     var tryApp = function (next) {
       location.replace(button.getAttribute('data-app'));
-      setTimeout(function () { location.replace(location.pathname + next); }, 10);
+      setTimeout(function () { location.replace(location.pathname + next + '&' + Date.now()); }, 10);
     };
     button.addEventListener('click', function (e) { e.preventDefault(); tryApp('?1'); });
     if (step !== '?1' && step !== '?2') { tryApp('?1'); return; }
