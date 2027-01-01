@@ -20,7 +20,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {sunsetDeparture, sunsetReturn} from '../lib/sunset.mjs';
+import {sunriseDeparture, sunriseFunchal, sunsetDeparture, sunsetReturn} from '../lib/sunset.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CANCEL_HOURS = 24;
@@ -122,6 +122,12 @@ test('the departure rule gives the owner\'s reference times', () => {
   assert.deepEqual(days.map((d) => sunsetDeparture(d, 150)), ['17:45', '16:00', '16:15', '17:30', '19:15']);
 });
 
+test('the sunrise trip leaves 45 minutes before sunrise, like the booking server', () => {
+  const days = ['2027-01-10', '2027-03-27', '2027-03-28', '2027-06-15', '2027-10-31'];
+  assert.deepEqual(days.map((d) => sunriseDeparture(d)), ['07:30', '06:15', '07:15', '06:15', '06:45']);
+  assert.equal(sunriseFunchal('2027-01-10'), '08:11');
+});
+
 test('the browser copies of the rule (tide.js, booking.js) agree with scripts/lib/sunset.mjs', () => {
   for (const f of ['tide.js', 'booking.js']) {
     const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -132,6 +138,7 @@ test('the browser copies of the rule (tide.js, booking.js) agree with scripts/li
       const d = new Date(t).toISOString().slice(0, 10);
       for (const m of [120, 150]) assert.equal(SUN.departure(d, m), sunsetDeparture(d, m), `${f} ${d} ${m}`);
       assert.equal(SUN.back(d), sunsetReturn(d), `${f} ${d} back`);
+      assert.equal(SUN.riseDeparture(d), sunriseDeparture(d), `${f} ${d} sunrise`);
     }
   }
 });

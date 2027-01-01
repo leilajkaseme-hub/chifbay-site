@@ -560,7 +560,7 @@
   var SUN = (function () {
     var LAT = 32.65, LON = -16.9083, R = Math.PI / 180;
     var fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Atlantic/Madeira", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-    function utcMin(y, m, d) {
+    function utcMin(y, m, d, side) {
       var t = 720;
       for (var i = 0; i < 3; i++) {
         var jd = Date.UTC(y, m - 1, d) / 864e5 + 2440587.5 + t / 1440, T = (jd - 2451545) / 36525;
@@ -573,7 +573,7 @@
         var eq = 4 / R * (yv * Math.sin(2 * L0 * R) - 2 * e * Math.sin(M * R) + 4 * e * yv * Math.sin(M * R) * Math.cos(2 * L0 * R) -
           0.5 * yv * yv * Math.sin(4 * L0 * R) - 1.25 * e * e * Math.sin(2 * M * R));
         var ha = Math.acos(Math.cos(90.833 * R) / (Math.cos(LAT * R) * Math.cos(dec * R)) - Math.tan(LAT * R) * Math.tan(dec * R)) / R;
-        t = 720 - 4 * LON - eq + 4 * ha;
+        t = 720 - 4 * LON - eq + (side || 1) * 4 * ha;
       }
       return t;
     }
@@ -582,10 +582,17 @@
       var p = date.split("-").map(Number);
       return fmt.format(new Date(Date.UTC(p[0], p[1] - 1, p[2]) + Math.round(utcMin(p[0], p[1], p[2])) * 6e4));
     }
+    // the sunrise trip leaves 45 minutes before the sunrise, to the nearest quarter hour, both lengths
+    function sunrise(date) {
+      var p = date.split("-").map(Number);
+      return fmt.format(new Date(Date.UTC(p[0], p[1] - 1, p[2]) + Math.round(utcMin(p[0], p[1], p[2], -1)) * 6e4));
+    }
     function back(date) { var x = sunset(date).split(":").map(Number); return Math.round((x[0] * 60 + x[1] + 30) / 15) * 15; }
     function hm(q) { return String(Math.floor(q / 60)).padStart(2, "0") + ":" + String(q % 60).padStart(2, "0"); }
     return {
       sunset: sunset,
+      sunrise: sunrise,
+      riseDeparture: function (date) { var x = sunrise(date).split(":").map(Number); return hm(Math.round((x[0] * 60 + x[1] - 45) / 15) * 15); },
       back: function (date) { return hm(back(date)); },
       departure: function (date, minutes) { return hm(back(date) - (minutes || 120)); },
       today: function () {
@@ -623,6 +630,15 @@
       })
       .catch(function () {});
   })();
+
+  /* The same for the sunrise trip, with tomorrow's departure: it is booked 12
+     hours ahead, so today's is never for sale. */
+  $$("[data-cb-risedep]").forEach(function (el) {
+    var d = new Date(SUN.today() + "T12:00:00Z");
+    d.setUTCDate(d.getUTCDate() + 1);
+    (el.querySelector("b") || el).textContent = SUN.riseDeparture(d.toISOString().slice(0, 10));
+    el.hidden = false;
+  });
 
   /* ======================================================= 4. LIVE PRICES
      Any element with data-cb-price="<trip>/<variant>" (or "<trip>" for the

@@ -764,3 +764,14 @@ footer,.atlas footer{padding-bottom:96px}
 /* pages with no footer (404): the same line, centred */
 .rs-foot{display:flex;justify-content:center;padding:28px 20px 96px}
 .rs-foot .rs-credit{margin:0}
+/* three trips side by side (day, sunset, sunrise): 3 columns with room, else the third one takes the whole row */
+@media(min-width:1101px){
+  .t-cmp-grid:has(>.t-card:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .t-cmp-grid:has(>.t-card:nth-child(3)) .t-card-title{flex-direction:column;align-items:flex-start;gap:6px}
+  .t-cmp-grid:has(>.t-card:nth-child(3)) .t-card-cta{margin-top:0}   /* the three buttons on one line */
+  .t-cmp-grid:has(>.t-card:nth-child(3)) .t-card-title h3{font-size:clamp(1.5rem,2vw,2rem)}
+}
+@media(min-width:761px) and (max-width:1100px){
+  .t-cmp-grid>.t-card:nth-child(3){grid-column:1/-1}
+  .t-cmp-grid>.t-card:nth-child(3) .t-card-media{aspect-ratio:21/9}
+}

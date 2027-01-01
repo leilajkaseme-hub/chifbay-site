@@ -436,3 +436,5 @@ html.has-consent-bar .wa{bottom:calc(22px + var(--consent-h,0px))}
 #bksky tspan{fill:#0f1c2b;font-weight:700}
 @media(min-width:1000px){#bkwhen.sun{display:grid;grid-template-columns:minmax(0,547px) minmax(0,1fr);gap:0 40px;align-items:start}#bkwhen.sun #bksky{margin-top:0}}
 @media(max-width:480px){#bksky text{font-size:17px}.bkskyt b{font-size:1.75rem}}
+/* the page that sells the three trips */
+@media(min-width:1101px){.bkcards:has(>.bkcard:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}}

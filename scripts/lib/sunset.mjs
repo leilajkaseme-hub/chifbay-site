@@ -15,7 +15,7 @@ const LAT = 32.65, LON = -16.9083, RAD = Math.PI / 180;
 export const BACK_AFTER = 30;
 
 // minutes after 00:00 UTC of that date
-function sunsetUtcMinutes(y, m, d) {
+function sunUtcMinutes(y, m, d, side = 1) {
   let t = 720;
   for (let i = 0; i < 3; i++) {
     const jd = Date.UTC(y, m - 1, d) / 86400000 + 2440587.5 + t / 1440;
@@ -36,7 +36,7 @@ function sunsetUtcMinutes(y, m, d) {
       0.5 * yv * yv * Math.sin(4 * L0 * RAD) - 1.25 * e * e * Math.sin(2 * M * RAD));
     const ha = Math.acos(Math.cos(90.833 * RAD) / (Math.cos(LAT * RAD) * Math.cos(decl * RAD)) -
       Math.tan(LAT * RAD) * Math.tan(decl * RAD)) / RAD;
-    t = 720 - 4 * LON - eqTime + 4 * ha;
+    t = 720 - 4 * LON - eqTime + side * 4 * ha;   // side -1 = the other end of the day, the sunrise
   }
   return t;
 }
@@ -49,7 +49,7 @@ const parse = (date) => date.split("-").map(Number);
 // server rounds the same way, and the departure is counted from this minute)
 function sunsetMs(date) {
   const [y, m, d] = parse(date);
-  return Date.UTC(y, m - 1, d) + Math.round(sunsetUtcMinutes(y, m, d)) * 60000;
+  return Date.UTC(y, m - 1, d) + Math.round(sunUtcMinutes(y, m, d)) * 60000;
 }
 
 // "YYYY-MM-DD" -> sunset "HH:MM", Funchal time
@@ -62,6 +62,15 @@ const two = (q) => String(Math.floor(q / 60)).padStart(2, "0") + ":" + String(q 
 const back = (date) => { const [h, min] = sunsetFunchal(date).split(":").map(Number); return Math.round((h * 60 + min + BACK_AFTER) / 15) * 15; };
 export const sunsetReturn = (date) => two(back(date));
 export const sunsetDeparture = (date, minutes = 120) => two(back(date) - minutes);
+
+// The sunrise trip (the owner, 1 Jan 2027) leaves 45 minutes before that day's
+// sunrise, to the nearest quarter hour, for both lengths.
+export const LEAVE_BEFORE = 45;
+export function sunriseFunchal(date) {
+  const [y, m, d] = parse(date);
+  return hm(Date.UTC(y, m - 1, d) + Math.round(sunUtcMinutes(y, m, d, -1)) * 60000);
+}
+export const sunriseDeparture = (date) => { const [h, min] = sunriseFunchal(date).split(":").map(Number); return two(Math.round((h * 60 + min - LEAVE_BEFORE) / 15) * 15); };
 
 // [{month: 1..12, from: "HH:MM", to: "HH:MM"}]: earliest and latest departure of each month, for a trip of `minutes`
 export function departureRanges(year, minutes = 120) {

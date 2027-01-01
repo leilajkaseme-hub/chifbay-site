@@ -339,7 +339,7 @@
  },
  "book.html": {
   "title": "Book Your Private Boat Trip from Funchal | Chifbay",
-  "description": "Book your private Chifbay boat trip from Funchal. Day trips from €500, sunset trips from €400. Live calendar, pay by card.",
+  "description": "Book your private Chifbay boat trip from Funchal. Day trips from €500, sunset and sunrise trips from €400. Live calendar, pay by card.",
   "image": "chifbay-snacks.jpg"
  },
  "book-day.html": {
@@ -351,6 +351,11 @@
   "title": "Book the Sunset Trip from Funchal | Chifbay",
   "description": "Book the private Chifbay sunset trip from Funchal: 2h for €400 or 2h30 for €500. Live calendar, pay by card.",
   "image": "chifbay-golden.jpg"
+ },
+ "book-sunrise.html": {
+  "title": "Book the Sunrise Trip from Funchal | Chifbay",
+  "description": "Book the private Chifbay sunrise trip from Funchal: 2h for €400 or 2h30 for €500. Live calendar, nothing to pay online.",
+  "image": "chifbay-dusk.jpg"
  },
  "cabo-girao-boat-tour.html": {
   "title": "Cabo Girão Boat Tour from Funchal | Chifbay",

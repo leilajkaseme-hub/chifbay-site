@@ -60,12 +60,23 @@ window.CHIFBAY_CONTENT = (function () {
       alt: "The Chifbay boat alone on the sea at sunset",
       route: ["funchal", "camara", "girao", "faja", "brava"],
     },
+    "sunrise/cabo-girao": {
+      photo: "assets/exp-sunrise.jpg",
+      alt: "The Chifbay boat on flat water in soft pink light, the cliffs behind",
+      route: ["funchal", "camara", "girao"],
+    },
+    "sunrise/ribeira-brava": {
+      photo: "assets/g-sunrise.jpg",
+      alt: "The Chifbay boat from above, on a sea with pink reflections",
+      route: ["funchal", "camara", "girao", "faja", "brava"],
+    },
   };
 
   /* Header photo and words for each page. `all` is the page that sells both. */
   var PAGES = {
     "day-trip": { photo: "assets/exp-coves.jpg" },
     "sunset":   { photo: "assets/exp-sunset.jpg" },
+    "sunrise":  { photo: "assets/exp-sunrise.jpg" },
     "all":      { photo: "assets/exp-coastal.jpg" },
   };
 
@@ -132,7 +143,7 @@ window.CHIFBAY_CONTENT = (function () {
     "page.sunset.sub":      "The same west coast taken as the light turns. Drinks and food on deck, the drone over Cabo Girão, and the coast to your group alone.",
     "page.all.kicker":      "Private charter · Funchal, Madeira",
     "page.all.title":       "Book your boat",
-    "page.all.sub":         "Five ways to spend it, one flat price for the whole boat. Pick yours, pick a day, pay a 20% deposit by card: it takes about two minutes.",
+    "page.all.sub":         "Seven ways to spend it, one flat price for the whole boat. Pick yours, pick a day, pay a 20% deposit by card: it takes about two minutes.",
 
     // the map
     "map.title":   "Where you actually go",
@@ -205,6 +216,14 @@ window.CHIFBAY_CONTENT = (function () {
     "ui.skyNote": "The hour follows the sun: you are back 30 minutes after it sets. Funchal time.",
     "ui.sunsetRule": "back at the marina 30 minutes after sunset, all year",
     "ui.sunsetToday": "today {t}, back {b}",
+    "blurb.sunrise/cabo-girao": "Out of Funchal before the sun, first light on the cliffs, food and drinks on deck, the drone at Cabo Girão.",
+    "blurb.sunrise/ribeira-brava": "The longer run, on past Cabo Girão to Ribeira Brava while the coast wakes up.",
+    "hl.sunrise/cabo-girao": ["First light on 580 metres of cliff", "Drinks and food served on deck, engine off", "Insta360 360° video, drone footage (weather allowing) and camera photos", "Back in Funchal with the whole day ahead of you"],
+    "hl.sunrise/ribeira-brava": ["Everything in the To Cabo Girão trip", "On past Fajã dos Padres to Ribeira Brava", "Thirty more minutes in the morning light"],
+    "ui.skyRise": "Sunrise",
+    "ui.riseNote": "The hour follows the sun: you leave about 45 minutes before it rises. Funchal time. Book at least 12 hours ahead.",
+    "ui.sunriseRule": "leaves about 45 minutes before sunrise, all year",
+    "ui.sunriseNext": "tomorrow {t}, back {b}",
   };
 
   var LANGS = {
@@ -251,6 +270,14 @@ window.CHIFBAY_CONTENT = (function () {
       "hl.day-trip/four-hours": ["Toute la côte jusqu'à Ponta do Sol, sans se presser", "Une heure de plus pour la baignade, le paddle et vos criques préférées", "Vidéo 360° Insta360, images de drone (si la météo le permet) et photos à l'appareil"],
       "hl.sunset/cabo-girao": ["La lumière du soir sous 580 mètres de falaise", "Boissons et repas servis sur le pont, moteur coupé", "Vidéo 360° Insta360, images de drone (si la météo le permet) et photos à l'appareil", "Retour plein gaz vers Funchal illuminée"],
       "hl.sunset/ribeira-brava": ["Tout le parcours jusqu'au Cabo Girão", "Plus loin, après la Fajã dos Padres, jusqu'à Ribeira Brava", "Trente minutes de plus dans la plus belle lumière du jour"],
+      "blurb.sunrise/cabo-girao": "Départ de Funchal avant le soleil, première lumière sur les falaises, repas et boissons sur le pont, le drone au Cabo Girão.",
+      "blurb.sunrise/ribeira-brava": "La version longue : après le Cabo Girão, jusqu'à Ribeira Brava pendant que la côte se réveille.",
+      "hl.sunrise/cabo-girao": ["La première lumière sur 580 mètres de falaise", "Boissons et repas servis sur le pont, moteur coupé", "Vidéo 360° Insta360, images de drone (si la météo le permet) et photos à l'appareil", "Retour à Funchal avec toute la journée devant vous"],
+      "hl.sunrise/ribeira-brava": ["Tout le parcours jusqu'au Cabo Girão", "Plus loin, après la Fajã dos Padres, jusqu'à Ribeira Brava", "Trente minutes de plus dans la lumière du matin"],
+      "ui.skyRise": "Lever du soleil",
+      "ui.riseNote": "L'heure suit le soleil : vous partez environ 45 minutes avant son lever. Heure de Funchal. À réserver au moins 12 heures avant.",
+      "ui.sunriseRule": "départ environ 45 minutes avant le lever du soleil, toute l'année",
+      "ui.sunriseNext": "demain {t}, retour {b}",
     },
     de: {
       "stop.funchal": "Ablegen",
@@ -295,6 +322,14 @@ window.CHIFBAY_CONTENT = (function () {
       "hl.day-trip/four-hours": ["Die ganze Küste bis Ponta do Sol, ohne Eile", "Eine ganze Stunde mehr zum Schwimmen, Paddeln und für Ihre Lieblingsbuchten", "Insta360-360°-Video, Drohnenaufnahmen (wenn das Wetter es erlaubt) und Kamerafotos"],
       "hl.sunset/cabo-girao": ["Abendlicht unter 580 Meter hohen Klippen", "Getränke und Essen an Deck, Motor aus", "Insta360-360°-Video, Drohnenaufnahmen (wenn das Wetter es erlaubt) und Kamerafotos", "Mit Vollgas zurück ins beleuchtete Funchal"],
       "hl.sunset/ribeira-brava": ["Alles aus der Fahrt bis Cabo Girão", "Weiter an der Fajã dos Padres vorbei bis Ribeira Brava", "Dreißig Minuten mehr im schönsten Licht des Tages"],
+      "blurb.sunrise/cabo-girao": "Noch vor der Sonne aus Funchal hinaus, erstes Licht auf den Klippen, Essen und Getränke an Deck, die Drohne am Cabo Girão.",
+      "blurb.sunrise/ribeira-brava": "Die längere Fahrt: am Cabo Girão vorbei bis Ribeira Brava, während die Küste aufwacht.",
+      "hl.sunrise/cabo-girao": ["Erstes Licht auf 580 Meter hohen Klippen", "Getränke und Essen an Deck, Motor aus", "Insta360-360°-Video, Drohnenaufnahmen (wenn das Wetter es erlaubt) und Kamerafotos", "Zurück in Funchal, und der ganze Tag liegt noch vor Ihnen"],
+      "hl.sunrise/ribeira-brava": ["Alles aus der Fahrt bis Cabo Girão", "Weiter an der Fajã dos Padres vorbei bis Ribeira Brava", "Dreißig Minuten mehr im Morgenlicht"],
+      "ui.skyRise": "Sonnenaufgang",
+      "ui.riseNote": "Die Uhrzeit folgt der Sonne: Abfahrt ist etwa 45 Minuten vor Sonnenaufgang. Ortszeit Funchal. Bitte mindestens 12 Stunden vorher buchen.",
+      "ui.sunriseRule": "Abfahrt etwa 45 Minuten vor Sonnenaufgang, das ganze Jahr",
+      "ui.sunriseNext": "morgen {t}, zurück {b}",
     },
     pt: {
       "stop.funchal": "Partida",
@@ -339,6 +374,14 @@ window.CHIFBAY_CONTENT = (function () {
       "hl.day-trip/four-hours": ["Toda a costa até à Ponta do Sol, sem pressa", "Mais uma hora inteira para nadar, fazer paddle e parar nas enseadas de que mais gostar", "Vídeo 360° Insta360, imagens de drone (se o tempo permitir) e fotos de câmara"],
       "hl.sunset/cabo-girao": ["A luz do fim do dia sob 580 metros de falésia", "Bebidas e comida servidas no convés, motor desligado", "Vídeo 360° Insta360, imagens de drone (se o tempo permitir) e fotos de câmara", "Regresso a toda a velocidade até um Funchal iluminado"],
       "hl.sunset/ribeira-brava": ["Tudo do passeio até ao Cabo Girão", "Mais além da Fajã dos Padres, até à Ribeira Brava", "Mais trinta minutos na melhor luz do dia"],
+      "blurb.sunrise/cabo-girao": "Saída do Funchal antes do sol, a primeira luz nas falésias, comida e bebidas no convés, o drone no Cabo Girão.",
+      "blurb.sunrise/ribeira-brava": "O passeio mais longo: depois do Cabo Girão, até à Ribeira Brava, enquanto a costa acorda.",
+      "hl.sunrise/cabo-girao": ["A primeira luz em 580 metros de falésia", "Bebidas e comida servidas no convés, motor desligado", "Vídeo 360° Insta360, imagens de drone (se o tempo permitir) e fotos de câmara", "De volta ao Funchal com o dia inteiro pela frente"],
+      "hl.sunrise/ribeira-brava": ["Tudo do passeio até ao Cabo Girão", "Mais além da Fajã dos Padres, até à Ribeira Brava", "Mais trinta minutos na luz da manhã"],
+      "ui.skyRise": "Nascer do sol",
+      "ui.riseNote": "A hora segue o sol: a partida é cerca de 45 minutos antes de ele nascer. Hora do Funchal. Reserve com pelo menos 12 horas de antecedência.",
+      "ui.sunriseRule": "partida cerca de 45 minutos antes do nascer do sol, todo o ano",
+      "ui.sunriseNext": "amanhã {t}, regresso {b}",
     },
     es: {
       "stop.funchal": "Salida",
@@ -383,6 +426,14 @@ window.CHIFBAY_CONTENT = (function () {
       "hl.day-trip/four-hours": ["Toda la costa hasta Ponta do Sol, sin prisas", "Una hora entera más para nadar, hacer paddle y parar en las calas que más te gusten", "Vídeo 360° Insta360, imágenes de dron (si el tiempo lo permite) y fotos con cámara"],
       "hl.sunset/cabo-girao": ["La luz de la tarde bajo 580 metros de acantilado", "Bebidas y comida en cubierta, motor apagado", "Vídeo 360° Insta360, imágenes de dron (si el tiempo lo permite) y fotos con cámara", "Vuelta a todo gas hacia un Funchal iluminado"],
       "hl.sunset/ribeira-brava": ["Todo lo de la salida hasta Cabo Girão", "Más allá de Fajã dos Padres, hasta Ribeira Brava", "Treinta minutos más con la mejor luz del día"],
+      "blurb.sunrise/cabo-girao": "Salimos de Funchal antes que el sol, primera luz en los acantilados, comida y bebidas en cubierta, el dron en Cabo Girão.",
+      "blurb.sunrise/ribeira-brava": "La salida más larga: pasado Cabo Girão, hasta Ribeira Brava, mientras la costa se despierta.",
+      "hl.sunrise/cabo-girao": ["La primera luz sobre 580 metros de acantilado", "Bebidas y comida en cubierta, motor apagado", "Vídeo 360° Insta360, imágenes de dron (si el tiempo lo permite) y fotos con cámara", "De vuelta en Funchal con todo el día por delante"],
+      "hl.sunrise/ribeira-brava": ["Todo lo de la salida hasta Cabo Girão", "Más allá de Fajã dos Padres, hasta Ribeira Brava", "Treinta minutos más con la luz de la mañana"],
+      "ui.skyRise": "Amanecer",
+      "ui.riseNote": "La hora sigue al sol: sales unos 45 minutos antes de que amanezca. Hora de Funchal. Reserva con al menos 12 horas de antelación.",
+      "ui.sunriseRule": "salida unos 45 minutos antes del amanecer, todo el año",
+      "ui.sunriseNext": "mañana {t}, vuelta {b}",
     },
     it: {
       "stop.funchal": "Partenza",
@@ -427,6 +478,14 @@ window.CHIFBAY_CONTENT = (function () {
       "hl.day-trip/four-hours": ["Tutta la costa fino a Ponta do Sol, senza fretta", "Un'ora intera in più per nuotare, fare paddle e fermarsi nelle calette preferite", "Video 360° Insta360, riprese con drone (meteo permettendo) e foto con fotocamera"],
       "hl.sunset/cabo-girao": ["La luce della sera sotto 580 metri di falesia", "Bevande e cibo in coperta, motore spento", "Video 360° Insta360, riprese con drone (meteo permettendo) e foto con fotocamera", "Rientro a tutto gas verso Funchal illuminata"],
       "hl.sunset/ribeira-brava": ["Tutto il percorso fino a Cabo Girão", "Oltre la Fajã dos Padres, fino a Ribeira Brava", "Trenta minuti in più nella luce più bella del giorno"],
+      "blurb.sunrise/cabo-girao": "Fuori da Funchal prima del sole, la prima luce sulle falesie, cibo e bevande in coperta, il drone a Cabo Girão.",
+      "blurb.sunrise/ribeira-brava": "L'uscita più lunga: oltre Cabo Girão, fino a Ribeira Brava, mentre la costa si sveglia.",
+      "hl.sunrise/cabo-girao": ["La prima luce su 580 metri di falesia", "Bevande e cibo in coperta, motore spento", "Video 360° Insta360, riprese con drone (meteo permettendo) e foto con fotocamera", "Di nuovo a Funchal con tutta la giornata davanti"],
+      "hl.sunrise/ribeira-brava": ["Tutto il percorso fino a Cabo Girão", "Oltre la Fajã dos Padres, fino a Ribeira Brava", "Trenta minuti in più nella luce del mattino"],
+      "ui.skyRise": "Alba",
+      "ui.riseNote": "L'orario segue il sole: si parte circa 45 minuti prima dell'alba. Ora di Funchal. Prenotare almeno 12 ore prima.",
+      "ui.sunriseRule": "partenza circa 45 minuti prima dell'alba, tutto l'anno",
+      "ui.sunriseNext": "domani {t}, rientro {b}",
     },
   };
 

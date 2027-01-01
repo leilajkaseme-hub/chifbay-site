@@ -18,8 +18,8 @@ window.CHIFBAY_STRIPE_PK = "pk_live_51U2w9pJxD5EYSiY2dfmzIX2AUaly4adM9TXYnLZPcbX
  *   trips: ["day-trip"]   -> only the day trip is closed, the sunset still runs
  *   trips: ["sunset"]     -> only the sunset is closed
  *
- * Trip ids are the ones the Worker publishes at /v1/catalogue: "day-trip" and
- * "sunset". A rule naming anything else is ignored, silently, so a typo closes
+ * Trip ids are the ones the Worker publishes at /v1/catalogue: "day-trip",
+ * "sunset" and "sunrise". A rule naming anything else is ignored, silently, so a typo closes
  * nothing rather than closing everything.
  *
  * IMPORTANT — this only closes the calendar on this website. The booking API

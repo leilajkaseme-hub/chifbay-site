@@ -3,6 +3,7 @@
  * One engine, three pages. The page says which trips it sells:
  *
  *   <main id="bkbox" data-trip="sunset">    -> only the sunset options
+ *   <main id="bkbox" data-trip="sunrise">   -> only the sunrise options
  *   <main id="bkbox" data-trip="day-trip">  -> only the day-trip options
  *   <main id="bkbox">                       -> everything
  *
@@ -56,6 +57,9 @@
     checkout: null,    // the mounted Stripe embedded checkout
     sun: null,         // /v1/sunset answer, when the server has it
   };
+
+  /* The trips whose hour follows the sun: one departure a day, and the drawing. */
+  function bySun(trip) { return trip === "sunset" || trip === "sunrise"; }
 
   /* ------------------------------------------------------------ small utils */
 
@@ -441,6 +445,10 @@
       var dep = SUN.departure(SUN.today(), o.v.minutes);
       return esc(t("ui.sunsetRule")) + " · " + esc(t("ui.sunsetToday", { t: dep, b: endTime(dep, o.v.minutes) }));
     }
+    if (o.tripId === "sunrise") {
+      var go = SUN.riseDeparture(addDays(SUN.today(), 1));
+      return esc(t("ui.sunriseRule")) + " · " + esc(t("ui.sunriseNext", { t: go, b: endTime(go, o.v.minutes) }));
+    }
     return esc(t("ui.departs")) + " " + esc(o.trip.times.join(" " + t("ui.or") + " ")) + " · " +
       esc(t("ui.backBy")) + " " + esc(endTimes(o.trip.times, o.v.minutes).join(" " + t("ui.or") + " "));
   }
@@ -606,7 +614,7 @@
     state.month = from.slice(0, 8) + "01";
     $("#bkcal").innerHTML = '<p class="bkload">' + esc(t("ui.checking")) + "</p>";
     var requestedTrip = state.trip, requestedVariant = state.variant;
-    if (state.trip === "sunset" && !state.sun) {
+    if (bySun(state.trip) && !state.sun) {
       Promise.all(pieces.map(function (p) {
         return api("/v1/sunset?from=" + p[0] + "&to=" + p[1]).catch(function () { return null; });
       }))
@@ -772,8 +780,8 @@
         renderCalendar();
         renderTimes();
       });
-      // with a mouse, each day shows its own sunset before the click
-      if (state.trip === "sunset" && matchMedia("(hover: hover)").matches) {
+      // with a mouse, each day shows its own sun before the click
+      if (bySun(state.trip) && matchMedia("(hover: hover)").matches) {
         b.addEventListener("pointerenter", function () { renderSky(b.dataset.date); });
         b.addEventListener("pointerleave", function () { if (state.date) renderSky(state.date); });
       }
@@ -790,7 +798,7 @@
   var SUN = (function () {
     var LAT = 32.65, LON = -16.9083, R = Math.PI / 180;
     var fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Atlantic/Madeira", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-    function utcMin(y, m, d) {
+    function utcMin(y, m, d, side) {
       var t = 720;
       for (var i = 0; i < 3; i++) {
         var jd = Date.UTC(y, m - 1, d) / 864e5 + 2440587.5 + t / 1440, T = (jd - 2451545) / 36525;
@@ -803,7 +811,7 @@
         var eq = 4 / R * (yv * Math.sin(2 * L0 * R) - 2 * e * Math.sin(M * R) + 4 * e * yv * Math.sin(M * R) * Math.cos(2 * L0 * R) -
           0.5 * yv * yv * Math.sin(4 * L0 * R) - 1.25 * e * e * Math.sin(2 * M * R));
         var ha = Math.acos(Math.cos(90.833 * R) / (Math.cos(LAT * R) * Math.cos(dec * R)) - Math.tan(LAT * R) * Math.tan(dec * R)) / R;
-        t = 720 - 4 * LON - eq + 4 * ha;
+        t = 720 - 4 * LON - eq + (side || 1) * 4 * ha;
       }
       return t;
     }
@@ -812,10 +820,17 @@
       var p = date.split("-").map(Number);
       return fmt.format(new Date(Date.UTC(p[0], p[1] - 1, p[2]) + Math.round(utcMin(p[0], p[1], p[2])) * 6e4));
     }
+    // the sunrise trip leaves 45 minutes before the sunrise, to the nearest quarter hour, both lengths
+    function sunrise(date) {
+      var p = date.split("-").map(Number);
+      return fmt.format(new Date(Date.UTC(p[0], p[1] - 1, p[2]) + Math.round(utcMin(p[0], p[1], p[2], -1)) * 6e4));
+    }
     function back(date) { var x = sunset(date).split(":").map(Number); return Math.round((x[0] * 60 + x[1] + 30) / 15) * 15; }
     function hm(q) { return String(Math.floor(q / 60)).padStart(2, "0") + ":" + String(q % 60).padStart(2, "0"); }
     return {
       sunset: sunset,
+      sunrise: sunrise,
+      riseDeparture: function (date) { var x = sunrise(date).split(":").map(Number); return hm(Math.round((x[0] * 60 + x[1] - 45) / 15) * 15); },
       back: function (date) { return hm(back(date)); },
       departure: function (date, minutes) { return hm(back(date) - (minutes || 120)); },
       today: function () {
@@ -834,7 +849,8 @@
 
   /* The evening of the chosen day, on one line: cast off, the sun, back at the
      marina. The sun travels from the departure down to the horizon, the boat
-     goes with it. Drawn once, then only moved, so going from one day to the
+     goes with it. The sunrise trip is the same drawing the other way round: the
+     sun comes up from behind the sea, the coast is on the other side. Drawn once, then only moved, so going from one day to the
      next slides instead of blinking. Same drawing language as the coast map. */
   var sky = { p: 0, raf: 0, from: null, to: null };
   var mins = function (hm) { var a = hm.split(":"); return +a[0] * 60 + +a[1]; };
@@ -843,11 +859,13 @@
   function renderSky(date) {
     var host = $("#bksky"), slots = date && state.availability && state.availability[date];
     var v = state.catalogue && state.variant && state.catalogue.trips[state.trip] && state.catalogue.trips[state.trip].variants[state.variant];
-    var on = state.trip === "sunset" && v && slots && slots.length;
-    $("#bkwhen").classList.toggle("sun", state.trip === "sunset");
+    var rise = state.trip === "sunrise", word = t(rise ? "ui.skyRise" : "ui.skySun");
+    var on = bySun(state.trip) && v && slots && slots.length;
+    $("#bkwhen").classList.toggle("sun", bySun(state.trip));
     host.hidden = !on;
     if (!on) { sky.to = null; return; }
-    var srv = SUN.pick(state.sun, date), sun = srv && /^\d\d:\d\d$/.test(srv.sunset) ? srv.sunset : SUN.sunset(date);
+    var srv = SUN.pick(state.sun, date), key = rise ? "sunrise" : "sunset";
+    var sun = srv && /^\d\d:\d\d$/.test(srv[key]) ? srv[key] : SUN[key](date);
     var next = { dep: mins(slots[0]), sun: mins(sun), back: mins(slots[0]) + v.minutes };
     if (!host.firstChild) {
       host.innerHTML = '<p class="bkskyd"></p><p class="bkskyt"><span></span><b></b></p>' +
@@ -857,9 +875,11 @@
         '<path class="way" d="M40 134H440"/><path class="done"/><circle class="stop" cx="40" cy="134" r="5"/><circle class="stop end" cx="440" cy="134" r="5"/>' +
         '<path class="boat" d="M-14 -5h27l-5 8H-9zM-6 -5v-5h8l4 5"/><text x="40" y="160" text-anchor="start"></text><text x="440" y="160" text-anchor="end"></text></svg>';
     }
+    sky.rise = rise;
+    $(".land", host).setAttribute("transform", rise ? "translate(480 0) scale(-1 1)" : "");
     $(".bkskyd", host).textContent = longDate(date);
-    $(".bkskyt span", host).textContent = t("ui.skySun");
-    var said = longDate(date) + ". " + t("ui.skySun") + " " + sun + ". " + t("ui.skyGo") + " " + hhmm(next.dep) + ". " + t("ui.skyBack") + " " + hhmm(next.back) + ".";
+    $(".bkskyt span", host).textContent = word;
+    var said = longDate(date) + ". " + word + " " + sun + ". " + t("ui.skyGo") + " " + hhmm(next.dep) + ". " + t("ui.skyBack") + " " + hhmm(next.back) + ".";
     host.setAttribute("aria-label", said);
     var text = $$("text", host);
     text[0].innerHTML = "<tspan>" + hhmm(next.dep) + "</tspan> " + esc(t("ui.skyGo"));
@@ -891,7 +911,7 @@
   }
   function skyAt(p) { return { x: sky.from.x + (sky.to.x - sky.from.x) * p, sun: sky.from.sun + (sky.to.sun - sky.from.sun) * p }; }
   function drawSky(host) {
-    var s = skyAt(sky.p), x = 40 + 400 * s.x, low = Math.min(1, s.x / sky.to.x), y = 22 + 74 * Math.pow(low, 1.6);
+    var s = skyAt(sky.p), x = 40 + 400 * s.x, low = Math.min(1, s.x / sky.to.x), y = sky.rise ? 120 - 34 * low : 22 + 74 * Math.pow(low, 1.6);
     $(".disc", host).setAttribute("cx", x); $(".disc", host).setAttribute("cy", y);
     $(".dusk", host).style.opacity = Math.pow(low, 2.2);
     $(".glow", host).setAttribute("transform", "translate(" + x + " 0)"); $(".glow", host).style.opacity = Math.pow(low, 3);
@@ -948,10 +968,10 @@
     }
     var times = state.availability[state.date] || [];
     renderSky(state.date);
-    // one sunset, one departure: nothing to choose, the drawing says it all
-    if (state.trip === "sunset" && times.length === 1) {
+    // one sun, one departure: nothing to choose, the drawing says it all
+    if (bySun(state.trip) && times.length === 1) {
       state.time = times[0];
-      box.innerHTML = '<p class="bkhint">' + esc(t("ui.skyNote")) + "</p>";
+      box.innerHTML = '<p class="bkhint">' + esc(t(state.trip === "sunrise" ? "ui.riseNote" : "ui.skyNote")) + "</p>";
       $("#bkto3").disabled = false;
       syncUrl();
       return;
