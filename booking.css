@@ -438,3 +438,55 @@ html.has-consent-bar .wa{bottom:calc(22px + var(--consent-h,0px))}
 @media(max-width:480px){#bksky text{font-size:17px}.bkskyt b{font-size:1.75rem}}
 /* the page that sells the three trips */
 @media(min-width:1101px){.bkcards:has(>.bkcard:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ------------------------------------------- the booking on one screen (data-one)
+   Length, day, then who comes: one box, no steps. Same look as the New Year booking. */
+.ob{scroll-margin-top:72px}
+.ob-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);grid-template-areas:"head box" "facts box";grid-template-rows:auto 1fr;gap:0 clamp(32px,6vw,96px);align-items:start}
+.ob-head{grid-area:head}.ob-box{grid-area:box}.ob-facts{grid-area:facts;margin-top:32px}
+.ob-head h2{margin:0;font-size:clamp(1.9rem,3.6vw,3rem)}
+.ob-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:16px 0 0;color:var(--mist,var(--muted))}
+.ob-price b{font-size:clamp(2rem,3.4vw,2.8rem);font-weight:900;letter-spacing:-.035em;line-height:1;color:var(--paper)}
+.ob-head .bkproof-slot{min-height:26px;margin-top:14px}
+.ob-head .bkproof{color:var(--mist,var(--muted));font-size:.92rem;text-decoration:none;border:0;padding:0;background:none}
+.ob-head .bkproof span{color:var(--m-gold,#b5893c);letter-spacing:.08em;margin-right:6px}
+.ob-facts ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line,var(--hair))}
+.ob-facts li{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line,var(--hair));font-size:.95rem;line-height:1.4}
+.ob-facts li span{color:var(--mist,var(--muted));flex:none}
+.ob-facts li b{font-weight:600;text-align:right}
+.ob-box{border:1px solid var(--line-2,var(--line,var(--hair)));border-radius:var(--radius-lg,14px);padding:28px;box-shadow:var(--m-shadow)}
+.ob-l{margin:0 0 10px;font-size:1rem;font-weight:700;letter-spacing:-.01em;color:var(--paper)}
+.ob-lens{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin:0 0 26px}
+.ob-len,.ob-seat{font-family:inherit;color:var(--paper);background:transparent;border:1px solid var(--line-2,var(--line,var(--hair)));border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ob-len{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 8px;padding:14px 16px;text-align:left}
+.ob-len b,.ob-len em{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;font-style:normal}
+.ob-len em{font-weight:600}
+.ob-len span{grid-column:1/-1;font-size:.86rem;opacity:.72}
+.ob-len.on,.ob-seat.on{background:#0b2236;border-color:#0b2236;color:#fff}
+:root:not([data-theme="light"]) .ob-len.on,:root:not([data-theme="light"]) .ob-seat.on{background:#fff;border-color:#fff;color:#0b2236}
+.ob-len:focus-visible,.ob-seat:focus-visible{outline:2px solid var(--m-gold,#b5893c);outline-offset:2px}
+.ob-seats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:0 0 18px}
+.ob-seat{height:50px;font-size:1.1rem;font-weight:700}
+.ob #bkcal{max-width:none;transition:opacity .2s}
+.ob #bkcal.wait{opacity:.5;pointer-events:none}
+.ob #bkwhen.sun{display:block}
+.ob #bksky,.ob #bkwhen.sun #bksky{max-width:none;margin-top:18px}
+.ob #bktimes .bkhint{margin:12px 0 0;font-size:.9rem;line-height:1.5}
+.ob-who{margin-top:24px;padding-top:24px;border-top:1px solid var(--line,var(--hair))}
+.ob-who .bkfields{display:block;margin:0}
+.ob-who .bkfield{margin:0 0 14px}
+.ob-who .bkfield label{display:block;margin:0 0 7px;font:inherit;font-size:.92rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--paper)}
+.ob-who .bkfield input,.ob-who .bkfield select{background:transparent;height:52px;font-size:1rem;border-radius:10px}
+.ob-sum{margin:20px 0 0;padding:0;list-style:none}
+.ob-sum li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:5px 0;font-size:.98rem}
+.ob-sum li:first-child{display:block;font-weight:700}
+.ob-sum li:first-child::first-letter{text-transform:uppercase}
+.ob-sum b{white-space:nowrap;font-size:1.15rem;font-weight:800;letter-spacing:-.02em}
+.ob-who .btn{width:100%;min-height:58px;justify-content:center;margin-top:16px;padding-left:22px;padding-right:22px}
+.ob-who .btn[disabled]{opacity:.5;cursor:default}
+.ob-small{font-size:.86rem;line-height:1.5;color:var(--mist,var(--muted));margin:12px 0 0}
+.ob #bkstripe{display:none}.ob .paying #bkflow,.ob .paying .ob-in{display:none}.ob .paying #bkstripe{display:block}
+.ob-on .wa{opacity:0;pointer-events:none}
+@media(max-width:900px){.ob-grid{display:flex;flex-direction:column;gap:22px;align-items:stretch}.ob-facts{margin-top:10px}.ob-box{padding:20px 16px}}
+@media(max-width:380px){.ob-len{padding:12px}.ob-len b,.ob-len em{font-size:1.12rem}}
+.bkwrap .ob{margin-bottom:56px;scroll-margin-top:130px}

@@ -503,7 +503,7 @@
     // which trips this map offers: the home page shows all of them, a trip
     // page only its own two lengths (2 Oct audit), starting on the longer one,
     // which is the full route the map first draws
-    var KIND = /\/sunset-cruise(\.html)?$/.test(location.pathname) ? [3, 4]
+    var KIND = /\/sun(set|rise)-cruise(\.html)?$/.test(location.pathname) ? [3, 4]
       : /\/hidden-coves-half-day(\.html)?$/.test(location.pathname) ? [1, 2] : [0, 1, 2, 3, 4];
     if (stops.length >= 6 || KIND.length === 2) {
       var TL = {
@@ -919,7 +919,7 @@
       '<path d="M4 19.500l1.300-3.800A8 8 0 1 1 8.400 18.600z"/>'
     ];
     var L = [b, b + "experiences", "/book", b + "#marina", "https://wa.me/351937200320"];
-    var here = location.pathname.replace(/\.html$/, ""), at = here === b || here + "/" === b ? 0 : /^\/(book|book-)/.test(here) ? 2 : /experiences|half-day|sunset-cruise|girao|faja/.test(here) ? 1 : -1;
+    var here = location.pathname.replace(/\.html$/, ""), at = here === b || here + "/" === b ? 0 : /^\/(book|book-)/.test(here) ? 2 : /experiences|half-day|sunset-cruise|sunrise-cruise|girao|faja/.test(here) ? 1 : -1;
     var n = document.createElement("nav");
     n.className = "cb-tabs"; n.setAttribute("aria-label", "App");
     n.innerHTML = L.map(function (u, i) {

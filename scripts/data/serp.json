@@ -396,5 +396,35 @@
   "title": "Passeio de Barco no Funchal: Barco Privado | Chifbay",
   "description": "Passeio de barco privado Chifbay a partir da Marina do Funchal. De dia com banhos ou ao pôr do sol, desde 400 € por barco.",
   "image": "chifbay-coast.jpg"
+ },
+ "sunrise-cruise.html": {
+  "title": "Sunrise Boat Trip from Funchal, Private | Chifbay",
+  "description": "Private Chifbay sunrise boat trip from Funchal to Cabo Girão. Food, drinks and drone footage included. Up to 5 guests, from €400.",
+  "image": "chifbay-dusk.jpg"
+ },
+ "fr/sunrise-cruise.html": {
+  "title": "Lever du Soleil en Bateau Privé, Funchal | Chifbay",
+  "description": "Lever du soleil en bateau privé Chifbay, de Funchal à Cabo Girão. Repas, boissons et drone inclus. Jusqu'à 5 personnes, dès 400 €.",
+  "image": "chifbay-dusk.jpg"
+ },
+ "de/sunrise-cruise.html": {
+  "title": "Bootstour zum Sonnenaufgang ab Funchal | Chifbay",
+  "description": "Private Chifbay-Bootstour zum Sonnenaufgang, von Funchal zum Cabo Girão. Essen, Getränke und Drohne inklusive. Bis 5 Gäste, ab 400 €.",
+  "image": "chifbay-dusk.jpg"
+ },
+ "pt/sunrise-cruise.html": {
+  "title": "Passeio de Barco ao Nascer do Sol, Funchal | Chifbay",
+  "description": "Passeio de barco privado Chifbay ao nascer do sol, do Funchal ao Cabo Girão. Comida, bebidas e drone incluídos. Até 5 pessoas, desde 400 €.",
+  "image": "chifbay-dusk.jpg"
+ },
+ "es/sunrise-cruise.html": {
+  "title": "Amanecer en Barco Privado desde Funchal | Chifbay",
+  "description": "Salida en barco privado Chifbay al amanecer, de Funchal a Cabo Girão. Comida, bebidas y dron incluidos. Hasta 5 personas, desde 400 €.",
+  "image": "chifbay-dusk.jpg"
+ },
+ "it/sunrise-cruise.html": {
+  "title": "Alba in Barca Privata da Funchal | Chifbay",
+  "description": "Uscita in barca privata Chifbay all'alba, da Funchal a Cabo Girão. Cibo, bevande e drone inclusi. Fino a 5 ospiti, da 400 €.",
+  "image": "chifbay-dusk.jpg"
  }
 }

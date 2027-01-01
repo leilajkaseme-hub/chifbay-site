@@ -9,7 +9,7 @@ const ROOT = new URL("../", import.meta.url), v = (f) => createHash("md5").updat
 const FILES = ["marina.css", "marina.js", "atlas.css", "atlas.js", "tide.css", "tide.js", "booking.css", "booking.js", "booking-content.js", "booking-config.js"];
 const V = Object.fromEntries(FILES.map((f) => [f, v(f.replace(/\.(css|js)$/, ".min.$1"))]));
 const LANGS = ["", "fr/", "de/", "pt/", "es/", "it/"];
-const PAGES = [...LANGS.map((l) => l + "index.html"), ...LANGS.map((l) => l + "experiences.html"), "book.html", "book-day.html", "book-sunset.html", "book-sunrise.html"];
+const PAGES = [...LANGS.map((l) => l + "index.html"), ...LANGS.map((l) => l + "experiences.html"), ...LANGS.map((l) => l + "sunrise-cruise.html"), "book.html", "book-day.html", "book-sunset.html", "book-sunrise.html"];
 for (const p of PAGES) {
   const u = new URL(p, ROOT), a = readFileSync(u, "utf8");
   const b = a.replace(/(["\/])(marina|atlas|tide|booking|booking-content|booking-config)\.min\.(css|js)(\?v=\w+)?"/g, (_, q, n, t) => `${q}${n}.min.${t}?v=${V[`${n}.${t}`]}"`);

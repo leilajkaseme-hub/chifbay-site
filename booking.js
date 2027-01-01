@@ -6,6 +6,9 @@
  *   <main id="bkbox" data-trip="sunrise">   -> only the sunrise options
  *   <main id="bkbox" data-trip="day-trip">  -> only the day-trip options
  *   <main id="bkbox">                       -> everything
+ *   <div id="bkbox" data-one data-trip="sunrise"> -> everything on one screen:
+ *     the length, the day, then name, e-mail and phone. No steps, no next
+ *     page (the owner, 1 Jan 2027: the sunrise booking must be simple).
  *
  * A link may also pre-select one option and drop the visitor straight on the
  * calendar:  /book-sunset.html?v=cabo-girao
@@ -60,6 +63,57 @@
 
   /* The trips whose hour follows the sun: one departure a day, and the drawing. */
   function bySun(trip) { return trip === "sunset" || trip === "sunrise"; }
+
+  /* ------------------------------------------------- everything on one screen */
+  var ONE = false;   // data-one on #bkbox
+
+  /** A price the way the page's language writes it: 400 € in French, €400 in English. */
+  function price(cents) {
+    try {
+      return new Intl.NumberFormat(locale(), { style: "currency", currency: "EUR", minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 }).format(cents / 100);
+    } catch (e) { return eurOnly(cents); }
+  }
+
+  /** The lengths as big buttons: duration, price, how far. */
+  function renderLengths() {
+    var wrap = $("#bktrips");
+    wrap.innerHTML = offers().map(function (o) {
+      var c = C && C.variant(o.tripId, o.varId), end = c && C.stop(c.route[c.route.length - 1]);
+      var on = o.tripId === state.trip && o.varId === state.variant;
+      return '<button type="button" class="ob-len' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-trip="' + esc(o.tripId) + '" data-v="' + esc(o.varId) + '">' +
+        "<b>" + esc(dur(o.v.minutes)) + "</b><em>" + esc(price(o.v.amount)) + "</em><span>" + esc(end ? end.name : o.v.name) + "</span></button>";
+    }).join("");
+    $$(".ob-len", wrap).forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (b.dataset.v !== state.variant || b.dataset.trip !== state.trip) select(b.dataset.trip, b.dataset.v);
+      });
+    });
+  }
+
+  /** The number of guests: one tap. The hidden list keeps the value the form sends. */
+  function renderGuests() {
+    var sel = $("#bkguests"), box = $("#bkseats");
+    box.innerHTML = $$("option", sel).map(function (o) {
+      var on = o.value === sel.value;
+      return '<button type="button" class="ob-seat' + (on ? " on" : "") + '" aria-pressed="' + on + '" aria-label="' + esc(o.textContent) + '" data-n="' + o.value + '">' + o.value + "</button>";
+    }).join("");
+    $$(".ob-seat", box).forEach(function (b) {
+      b.addEventListener("click", function () { sel.value = b.dataset.n; renderGuests(); syncUrl(); });
+    });
+  }
+
+  /** Who comes, and the price: shown once the day is chosen. */
+  function renderWho() {
+    var v = state.catalogue.trips[state.trip].variants[state.variant], ready = !!(state.date && state.time);
+    $("#bkwho").hidden = !ready;
+    if (!ready) return;
+    var now = freeBooking() ? 0 : Math.round(v.amount * depositShare());
+    $("#bkline").textContent = longDate(state.date) + ", " + state.time + " – " + endTime(state.time, v.minutes);
+    $("#bknow").textContent = price(now);
+    $("#bkdue").textContent = price(v.amount - now);
+    var btn = $("#bkpay");
+    if (!btn.disabled) btn.textContent = t(freeBooking() ? "ui.book" : "ui.pay");
+  }
 
   /* ------------------------------------------------------------ small utils */
 
@@ -214,6 +268,7 @@
   }
 
   function step(n) {
+    if (ONE) { $("#bkbox").classList.toggle("paying", n === 4); return; }
     $$(".bkstep").forEach(function (el) {
       el.classList.toggle("on", Number(el.dataset.step) === n);
     });
@@ -473,6 +528,7 @@
   function renderTrips() {
     var wrap = $("#bktrips");
     if (!wrap) return;
+    if (ONE) return renderLengths();
     wrap.innerHTML = "";
 
     // Group the flat offer list back into one entry per trip, order preserved.
@@ -556,8 +612,11 @@
 
   function select(tripId, varId) {
     if (!state.catalogue.trips[tripId] || !state.catalogue.trips[tripId].variants[varId]) return;
+    // on one screen, changing the length keeps the day
+    if (ONE && state.date) state.prefill = { trip: tripId, variant: varId, date: state.date, time: "" };
     state.trip = tripId;
     state.variant = varId;
+    if (ONE) renderLengths();
     state.date = null;
     state.time = null;
     $$(".bkcard").forEach(function (c) {
@@ -611,8 +670,10 @@
       var end = addDays(f, PIECE);
       pieces.push([f, end < to ? end : to]);
     }
-    state.month = from.slice(0, 8) + "01";
-    $("#bkcal").innerHTML = '<p class="bkload">' + esc(t("ui.checking")) + "</p>";
+    if (!ONE || !state.month) state.month = from.slice(0, 8) + "01";
+    // a calendar already on screen stays there while the other length is checked
+    $("#bkcal").classList.add("wait");
+    if (!ONE || !$(".bkgrid", $("#bkcal"))) $("#bkcal").innerHTML = '<p class="bkload">' + esc(t("ui.checking")) + "</p>";
     var requestedTrip = state.trip, requestedVariant = state.variant;
     if (bySun(state.trip) && !state.sun) {
       Promise.all(pieces.map(function (p) {
@@ -661,6 +722,7 @@
         renderCalendar();
       })
       .catch(function (e) {
+        $("#bkcal").classList.remove("wait");
         $("#bkcal").innerHTML = '<p class="bkload">' + esc(t("ui.calFailed")).replace(
           esc(t("ui.whatsapp")),
           '<a href="' + CFG.WA + '">' + esc(t("ui.whatsapp")) + "</a>") + "</p>" +
@@ -709,6 +771,7 @@
 
   function renderCalendar() {
     var wrap = $("#bkcal");
+    wrap.classList.remove("wait");
     var first = parseYmd(state.month);
     var y = first.getUTCFullYear(), m = first.getUTCMonth();
     var monthName = first.toLocaleDateString(locale(), { month: "long", year: "numeric", timeZone: "UTC" });
@@ -926,6 +989,7 @@
      reads ?v=&date=&time=&guests= on load. Prices are never taken from it. */
   function syncUrl() {
     if (!window.history || !history.replaceState || !state.variant) return;
+    if (ONE && !state.date) return;   // the trip page keeps its clean address until a day is chosen
     try {
       var q = new URLSearchParams(location.search);
       q.set("trip", state.trip); q.set("v", state.variant); q.delete("variant");
@@ -941,7 +1005,7 @@
      review file (reviews.json, rebuilt from Google, GetYourGuide and
      Tripadvisor). Nothing shows if the file cannot be read. */
   function showProof() {
-    var host = document.querySelector(".bkhc");
+    var host = document.querySelector(".bkhc") || document.querySelector(".ob-head");
     if (!host || host.querySelector(".bkproof") || !window.fetch) return;
     // The page keeps a line free for it (.bkproof-slot), so the header does
     // not grow and push the page down when the reviews arrive (CLS).
@@ -957,11 +1021,13 @@
     }).catch(function () {});
   }
 
+  function goOn(ok) { if (ONE) renderWho(); else $("#bkto3").disabled = !ok; }
+
   function renderTimes() {
     var box = $("#bktimes");
     if (!state.date) {
-      box.innerHTML = '<p class="bkhint">' + esc(t("ui.pickDay")) + "</p>";
-      $("#bkto3").disabled = true;
+      box.innerHTML = '<p class="bkhint">' + esc(t(ONE ? "ob.pick" : "ui.pickDay")) + "</p>";
+      goOn(false);
       renderSky(null);
       syncUrl();
       return;
@@ -972,7 +1038,7 @@
     if (bySun(state.trip) && times.length === 1) {
       state.time = times[0];
       box.innerHTML = '<p class="bkhint">' + esc(t(state.trip === "sunrise" ? "ui.riseNote" : "ui.skyNote")) + "</p>";
-      $("#bkto3").disabled = false;
+      goOn(true);
       syncUrl();
       return;
     }
@@ -990,7 +1056,7 @@
         renderTimes();
       });
     });
-    $("#bkto3").disabled = !state.time;
+    goOn(!!state.time);
     syncUrl();
   }
 
@@ -1178,9 +1244,12 @@
         btn.disabled = false;
         btn.textContent = t(free ? "ui.book" : "ui.pay");
         step(3);
-        say(err.message, "err");
-        // If the slot went while they were typing, refresh the calendar.
-        if (/taken/i.test(err.message)) loadAvailability();
+        var gone = /taken/i.test(err.message);
+        say(gone ? t("ob.gone") : err.message, "err");
+        // If the slot went while they were typing, refresh the calendar. On one
+        // screen it also offers the closest free days to the one that went.
+        if (gone && ONE) { state.prefill = { trip: state.trip, variant: state.variant, date: state.date, time: "" }; state.date = state.time = null; }
+        if (gone) loadAvailability();
       });
   }
 
@@ -1201,6 +1270,7 @@
      (money() renders EUR-only until then, then this upgrades it in place). */
   function refreshPrices() {
     if (state.catalogue) renderTrips();
+    if (ONE) { if (state.variant) renderWho(); return; }
     if (state.trip && state.variant) renderPicked();
     if (state.trip && state.variant && state.date && state.time) renderSummary();
   }
@@ -1226,6 +1296,7 @@
     if (!root) return;
 
     state.only = root.dataset.trip || null;
+    ONE = root.hasAttribute("data-one");
     fillWords();
 
     // Make a discounted run impossible to mistake for the real thing.
@@ -1298,7 +1369,12 @@
             state.prefill = { trip: hit.tripId, variant: hit.varId, date: dateHint, time: timeHint };
           }
           select(hit.tripId, hit.varId);
+        } else if (ONE) {
+          // the long one first, like on the cards: both prices are in view
+          var best = offers().reduce(function (a, o) { return !a || o.v.minutes > a.v.minutes ? o : a; }, null);
+          if (best) select(best.tripId, best.varId);
         }
+        if (ONE) renderGuests();
       })
       .catch(function () {
         $("#bkloading").classList.add("bkfail");
@@ -1308,7 +1384,11 @@
             '<a href="' + CFG.WA + '">' + esc(t("ui.whatsapp")) + "</a>") + "</p>";
       });
 
-    $("#bkto3").addEventListener("click", function () {
+    // the WhatsApp button must not sit on the form
+    if (ONE && window.IntersectionObserver) {
+      new IntersectionObserver(function (e) { document.documentElement.classList.toggle("ob-on", e[0].isIntersecting); }).observe(root);
+    }
+    if (!ONE) $("#bkto3").addEventListener("click", function () {
       renderSummary();
       step(3);
     });

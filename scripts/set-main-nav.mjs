@@ -34,12 +34,12 @@ const L = {
 // language; pt gets its "passeio de barco no Funchal" page instead of the
 // private boat page, which has no Portuguese copy.
 const TRIPS = {
-  en: [["private-boat-tour-madeira", "Private boat tour"], ["hidden-coves-half-day", "Day trip with swimming"], ["sunset-cruise", "Sunset cruise"]],
-  fr: [["private-boat-tour-madeira", "Bateau privé"], ["hidden-coves-half-day", "Sortie de jour avec baignade"], ["sunset-cruise", "Coucher de soleil"]],
-  de: [["private-boat-tour-madeira", "Private Bootstour"], ["hidden-coves-half-day", "Tagestour mit Baden"], ["sunset-cruise", "Sonnenuntergang"]],
-  pt: [["passeio-de-barco-funchal", "Passeio de barco no Funchal"], ["hidden-coves-half-day", "Passeio com banhos"], ["sunset-cruise", "Pôr do sol"]],
-  es: [["hidden-coves-half-day", "Excursión con baño"], ["sunset-cruise", "Atardecer en barco"]],
-  it: [["hidden-coves-half-day", "Gita con bagno"], ["sunset-cruise", "Tramonto in barca"]],
+  en: [["private-boat-tour-madeira", "Private boat tour"], ["hidden-coves-half-day", "Day trip with swimming"], ["sunset-cruise", "Sunset cruise"], ["sunrise-cruise", "Sunrise trip"]],
+  fr: [["private-boat-tour-madeira", "Bateau privé"], ["hidden-coves-half-day", "Sortie de jour avec baignade"], ["sunset-cruise", "Coucher de soleil"], ["sunrise-cruise", "Lever de soleil"]],
+  de: [["private-boat-tour-madeira", "Private Bootstour"], ["hidden-coves-half-day", "Tagestour mit Baden"], ["sunset-cruise", "Sonnenuntergang"], ["sunrise-cruise", "Sonnenaufgang"]],
+  pt: [["passeio-de-barco-funchal", "Passeio de barco no Funchal"], ["hidden-coves-half-day", "Passeio com banhos"], ["sunset-cruise", "Pôr do sol"], ["sunrise-cruise", "Nascer do sol"]],
+  es: [["hidden-coves-half-day", "Excursión con baño"], ["sunset-cruise", "Atardecer en barco"], ["sunrise-cruise", "Amanecer en barco"]],
+  it: [["hidden-coves-half-day", "Gita con bagno"], ["sunset-cruise", "Tramonto in barca"], ["sunrise-cruise", "Alba in barca"]],
 };
 const tripLinks = (lang, root) => TRIPS[lang]
   .filter(([slug]) => existsSync(join(SITE, lang === "en" ? "" : lang, `${slug}.html`)))
@@ -47,7 +47,7 @@ const tripLinks = (lang, root) => TRIPS[lang]
 // --skip <regex>: leave matching files alone (e.g. pages another change is editing)
 const SKIP_RE = process.argv.includes("--skip") ? new RegExp(process.argv[process.argv.indexOf("--skip") + 1]) : null;
 const SECTION = (file) =>
-  /(^|\/)(experiences|hidden-coves-half-day|sunset-cruise|book|book-day|book-sunset)\.html$/.test(file) ? 0 :
+  /(^|\/)(experiences|hidden-coves-half-day|sunset-cruise|sunrise-cruise|book|book-day|book-sunset|book-sunrise)\.html$/.test(file) ? 0 :
   /(^|\/)about\.html$/.test(file) ? 1 : /(^|\/)practical\.html$/.test(file) ? 2 :
   /(^|\/)reviews\.html$/.test(file) ? 3 : /(^|\/)review\.html$/.test(file) ? 4 :
   /(^|\/)(blog\.html|posts\/)/.test(file) ? 5 : -1;
