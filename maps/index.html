@@ -46,7 +46,7 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
 <img class="logo" src="/assets/logo-dark.png" width="798" height="283" alt="Chifbay">
 <h1 data-w="0">Rate your trip</h1>
 <div class="go">
-<a data-rate href="https://search.google.com/local/writereview?placeid=ChIJLUOnXLFhYAwRzK7dtdeu8Js&amp;source=g.page.m.ia._&amp;laa=nmx-review-solicitation-ia2" data-w="2">Rate us on Google</a>
+<a data-rate href="https://search.google.com/local/writereview?placeid=ChIJLUOnXLFhYAwRzK7dtdeu8Js&amp;source=g.page.m.ia._&amp;laa=nmx-review-solicitation-ia2" data-app="https://www.google.com/maps/place//data=!4m3!3m2!1s0xc6061b15ca7432d:0x9bf0aed7b5ddaecc!12e1" data-w="2">Rate us on Google</a>
 </div>
 </div>
 </main>
@@ -54,9 +54,9 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
    Android: the Google Maps app has its own address for the form, /local/writereview/mobile (read in the app's manifest). It is a
    404 on the web, so the link always names the app and gives the web form as the spare page: app, else browser.
    Address typed by hand in Chrome: Chrome goes to the spare page (the form in the browser) even when the app is there.
-   iPhone: the app takes no link to the form that we have seen work, so the form opens in the browser. Google's own review link
-   (g.page/r/.../review) does the same. Do not use maps/place//data=...!12e1 here before it is seen on a phone with the app:
-   Google's documentation says it works only on the web version.
+   iPhone: data-app = Google's "write a review" link (maps/place//data=...!12e1), the only one the app accepts (Theo's order,
+   1 Jan 2027). Two tries, same trick as open.js: 10 ms after the link the page loads itself again (?1, ?2), which stops Google's
+   web page but not the app. Still on the screen after that = no Google Maps: the form in the browser.
    Inside Instagram, Facebook...: Google refuses the sign-in there, so the page first asks for the app or the phone's real browser. */
 (function () {
   var d = document, ua = navigator.userAgent, button = d.querySelector('a[data-rate]'), form = button.href;
@@ -81,10 +81,28 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
     'package=com.google.android.apps.maps;S.browser_fallback_url=' + encodeURIComponent(form) + ';');
 
   if (android && !inApp) { button.href = app; location.href = app; return; }
-  if (!android && !iphoneInApp) { location.replace(form); return; }
+  var iphone = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (!android && !iphone) { location.replace(form); return; }
 
-  var left = false;
+  var left = false, step = location.search;
   d.addEventListener('visibilitychange', function () { if (d.hidden) left = true; });
+  if (iphone && !iphoneInApp) {
+    var tryApp = function (next) {
+      location.replace(button.getAttribute('data-app'));
+      setTimeout(function () { location.replace(location.pathname + next); }, 10);
+    };
+    button.addEventListener('click', function (e) { e.preventDefault(); tryApp('?1'); });
+    if (step !== '?1' && step !== '?2') { tryApp('?1'); return; }
+    history.replaceState(null, '', location.pathname); // a reload starts again from the beginning
+    addEventListener('blur', function () { left = true; });
+    addEventListener('pagehide', function () { left = true; });
+    setTimeout(function () {
+      if (left || d.hidden) return;
+      if (step === '?1') tryApp('?2'); else location.href = form;
+    }, step === '?1' ? 1000 : 1500);
+    return;
+  }
+
   function ask(link) { // in a hidden frame: an app that refuses the link shows its error there, not on the page
     var frame = d.createElement('iframe');
     frame.hidden = true;
@@ -94,7 +112,7 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
   if (android) {
     ask(app);
     setTimeout(function () { if (!left) ask(intent(form, '')); }, 900);
-  } else location.href = 'x-safari-' + form;
+  } else location.href = 'x-safari-' + location.href; // Safari opens this page again, and there the app can open
   setTimeout(function () { if (!left) location.replace(form); }, android ? 2200 : 1500);
 })();
 </script>
