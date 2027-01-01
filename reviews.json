@@ -2,10 +2,10 @@
   "updatedAt": "2026-12-31T21:16:19.171Z",
   "aggregate": {
     "rating": 5,
-    "count": 73,
+    "count": 74,
     "withComment": 61,
     "bySource": {
-      "google": 40,
+      "google": 41,
       "tripadvisor": 16,
       "getyourguide": 17
     }
