@@ -11,12 +11,14 @@ name: Chifbay Journal — publish today's post (from the queue)
 # Queue empty: no post that day and the run fails, so the phone gets the alert. No Claude here
 # any more (Theo, 30 Nov 2026: no automatic job may spend Claude tokens).
 on:
-  schedule:
-    - cron: "10 5 * * *"
-    - cron: "10 9 * * *"
-    - cron: "10 13 * * *"
-    - cron: "10 17 * * *"
-    - cron: "40 20 * * *"
+  # PAUSED 1 Jan 2027 (Theo): Google hides the site for its own name, too many automatic posts is the likely cause.
+  # To start again, take the # off the next lines.
+  # schedule:
+  #   - cron: "10 5 * * *"
+  #   - cron: "10 9 * * *"
+  #   - cron: "10 13 * * *"
+  #   - cron: "10 17 * * *"
+  #   - cron: "40 20 * * *"
   workflow_dispatch: {}
 
 permissions:
