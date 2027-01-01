@@ -54,11 +54,12 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
 </main>
 <script>/* Opens the Google Maps app on a phone that has it.
    iPhone: Safari asks "Open in Google Maps?" and the page loses focus. No question = no app: then Apple Maps, which every
-   iPhone has (Google's web page starts with a full screen about cookies). Android without the app, computer: Google's page. */
+   iPhone has (Google's web page starts with a full screen about cookies). Android: if Chrome wants a tap first, the page stays
+   with its button. Page opened inside another app on Android (; wv), or computer: Google's page. */
 (function () {
   var d = document, body = d.body, ua = navigator.userAgent;
   var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  var android = /Android/.test(ua);
+  var android = /Android/.test(ua) && !/; wv\)/.test(ua);
 
   var words = {
     en: ['Open in Google Maps', 'Open in Apple Maps', 'Choose your apartment'],
@@ -75,24 +76,25 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
   }
   if (ios) d.documentElement.classList.add('ios');
 
-  function appLink(web) {
-    var rest = web.replace(/^https:\/\//, '');
-    return 'intent://' + rest + '#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url=' +
-      encodeURIComponent(web) + ';end';
+  function appLink(web, spare) {
+    return web.replace(/^https/, 'intent') + '#Intent;scheme=https;package=com.google.android.apps.maps;' +
+      (spare ? 'S.browser_fallback_url=' + encodeURIComponent(web) + ';' : '') + 'end';
   }
   // A tap: iPhone gives the normal link to the app by itself, Android gets the app link.
-  if (android) d.querySelectorAll('a[data-google]').forEach(function (a) { a.href = appLink(a.href); });
+  if (android) d.querySelectorAll('a[data-google]').forEach(function (a) { a.href = appLink(a.href, true); });
 
   var web = body.getAttribute('data-auto');
   if (!web) return;
   if (!ios && !android) { location.replace(web); return; }
 
+  if (android) { location.href = appLink(web); return; }
+
   var left = false;
   addEventListener('blur', function () { left = true; });
   addEventListener('pagehide', function () { left = true; });
   d.addEventListener('visibilitychange', function () { if (d.hidden) left = true; });
-  location.href = ios ? web.replace(/^https/, 'comgooglemapsurl') : appLink(web);
-  var apple = ios && d.querySelector('a.apple');
+  location.href = web.replace(/^https/, 'comgooglemapsurl');
+  var apple = d.querySelector('a.apple');
   setTimeout(function () {
     if (left || d.hidden) return;
     if (apple) location.href = apple.href; else location.replace(web);
