@@ -52,10 +52,14 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
 </div>
 </div>
 </main>
-<script>/* Opens the Google Maps app on a phone that has it.
-   iPhone: Safari asks "Open in Google Maps?" and the page loses focus. No question = no app: then Apple Maps, which every
-   iPhone has (Google's web page starts with a full screen about cookies). Android: if Chrome wants a tap first, the page stays
-   with its button. Page opened inside another app on Android (; wv), or computer: Google's page. */
+<script>/* Opens the Google Maps app on a phone that has it, with no tap.
+   iPhone: the normal https link of Google Maps opens the app by itself (the scheme "comgooglemapsurl" always asks first: do not
+   go back to it). 10 ms later the page loads itself again with ?1. That does not stop the app, but it stops Google's web page
+   (cookies, App Store). Still on the screen after 1 second: a second try (?2), because Safari can hold back one opening out of
+   two when links are opened several times. Still there 1.5 s later = no Google Maps: then Apple Maps
+   (Paris has no address, so Google's page).
+   Android: if Chrome wants a tap first, the page stays with its button. Page opened inside another app on Android (; wv), or
+   computer: Google's page. */
 (function () {
   var d = document, body = d.body, ua = navigator.userAgent;
   var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
@@ -89,16 +93,24 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
 
   if (android) { location.href = appLink(web); return; }
 
-  var left = false;
-  addEventListener('blur', function () { left = true; });
-  addEventListener('pagehide', function () { left = true; });
-  d.addEventListener('visibilitychange', function () { if (d.hidden) left = true; });
-  location.href = web.replace(/^https/, 'comgooglemapsurl');
-  var apple = d.querySelector('a.apple');
+  var apple = d.querySelector('a.apple'), step = location.search;
+
+  function tryGoogle(next) {
+    location.replace(web);
+    setTimeout(function () { location.replace(location.pathname + next); }, 10);
+  }
+  if (step !== '?1' && step !== '?2') { tryGoogle('?1'); return; }
+
+  history.replaceState(null, '', location.pathname); // a reload starts again from the beginning
+  var left = d.hidden;
+  function gone() { left = true; }
+  addEventListener('blur', gone);
+  addEventListener('pagehide', gone);
+  d.addEventListener('visibilitychange', function () { if (d.hidden) gone(); });
   setTimeout(function () {
-    if (left || d.hidden) return;
-    if (apple) location.href = apple.href; else location.replace(web);
-  }, 1800);
+    if (left) return;
+    if (step === '?1') tryGoogle('?2'); else location.href = apple ? apple.href : web;
+  }, step === '?1' ? 1000 : 1500);
 })();
 </script>
 </body>
