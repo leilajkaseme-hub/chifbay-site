@@ -17,7 +17,7 @@
     "boat trips madeira",
     "boat trips in madeira"
    ],
-   "title": "Private Boat Tours & Trips in Madeira from Funchal | Chifbay",
+   "title": "Chifbay | Private Boat Tours & Trips in Madeira from Funchal",
    "description": "Chifbay runs private boat tours from Funchal, Madeira. The whole boat for up to 5 guests, by day or at sunset, from €400.",
    "h1": "Private boat trips in Madeira",
    "audit": "boat trip funchal: 13th in the map; boat tour madeira: absent"
@@ -137,7 +137,7 @@
     "bootstouren madeira",
     "bootsausflug funchal"
    ],
-   "title": "Private Bootstour Madeira ab Funchal | Chifbay",
+   "title": "Chifbay | Private Bootstour Madeira ab Funchal",
    "description": "Chifbay bietet private Bootstouren ab Funchal, Madeira. Das ganze Boot für bis zu 5 Gäste, tagsüber oder zum Sonnenuntergang, ab 400 €.",
    "h1": "Private Bootstouren auf Madeira",
    "audit": "private bootstour madeira: #16"
@@ -172,7 +172,7 @@
     "sortie bateau funchal",
     "balade en bateau madère"
    ],
-   "title": "Excursion en Bateau Privé à Madère, Funchal | Chifbay",
+   "title": "Chifbay | Excursion en Bateau Privé à Madère, Funchal",
    "description": "Chifbay organise des sorties en bateau privé depuis Funchal. Le bateau entier jusqu'à 5 personnes, de jour ou au coucher du soleil, dès 400 €.",
    "h1": "Excursion en bateau privé à Madère",
    "audit": "excursion bateau privé madère: absent"
@@ -257,9 +257,9 @@
     "passeios de barco madeira",
     "barco privado madeira"
    ],
-   "title": "Passeios de Barco Privados na Madeira, Funchal | Chifbay",
+   "title": "Chifbay | Passeios de Barco Privados na Madeira, Funchal",
    "description": "A Chifbay organiza passeios de barco privados no Funchal. O barco inteiro para até 5 pessoas, de dia ou ao pôr do sol, desde 400 €.",
-   "h1Html": "Passeios de barco <em>privados</em><br>na Madeira"
+   "h1Html": "<span class=\"hbadge\" style=\"line-height:1.7\">Chifbay · Funchal</span> <span data-mask style=\"display:block\">Passeios de barco <em>privados</em><br>na Madeira</span>"
   },
   "pt/passeio-de-barco-funchal.html": {
    "queries": [
@@ -306,9 +306,9 @@
     "excursiones en barco madeira",
     "barco privado madeira"
    ],
-   "title": "Excursiones en Barco Privado en Madeira, Funchal | Chifbay",
+   "title": "Chifbay | Excursiones en Barco Privado en Madeira, Funchal",
    "description": "Chifbay organiza excursiones en barco privado desde Funchal. El barco entero para hasta 5 personas, de día o al atardecer, desde 400 €.",
-   "h1Html": "Excursiones en barco <em>privado</em><br>en Madeira"
+   "h1Html": "<span class=\"hbadge\" style=\"line-height:1.7\">Chifbay · Funchal</span> <span data-mask style=\"display:block\">Excursiones en barco <em>privado</em><br>en Madeira</span>"
   },
   "es/sunset-cruise.html": {
    "queries": [
@@ -346,9 +346,9 @@
     "escursione in barca madeira",
     "barca privata madeira"
    ],
-   "title": "Gite in Barca Privata a Madeira da Funchal | Chifbay",
+   "title": "Chifbay | Gite in Barca Privata a Madeira da Funchal",
    "description": "Chifbay organizza gite in barca privata da Funchal. La barca intera fino a 5 persone, di giorno o al tramonto, da 400 €.",
-   "h1Html": "Gite in barca <em>privata</em><br>a Madeira"
+   "h1Html": "<span class=\"hbadge\" style=\"line-height:1.7\">Chifbay · Funchal</span> <span data-mask style=\"display:block\">Gite in barca <em>privata</em><br>a Madeira</span>"
   },
   "it/sunset-cruise.html": {
    "queries": [
