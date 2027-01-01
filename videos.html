@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="robots" content="noindex"/>
+<meta name="theme-color" content="#01213c"/>
+<title>Your videos | Chifbay</title>
+<meta name="description" content="The videos of your boat trip in Madeira with Chifbay."/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Your videos are ready"/>
+<meta property="og:description" content="The videos of your boat trip in Madeira with Chifbay."/>
+<meta property="og:image" content="https://chifbay.com/assets/videos/share.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="/assets/favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"/>
+<link rel="preload" href="/assets/fonts/satoshi-900.woff2" as="font" type="font/woff2" crossorigin/>
+<style>
+/* chifbay.com/videos?t=<code>: the guest rates the trip on Google, then sees the videos. Our boat from the poster « Follow the
+   sun », the title in the sea above it, as on the poster. Texts in 6 languages at the end of the file. */
+@font-face{font-family:"Satoshi";src:url("/assets/fonts/satoshi-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Satoshi";src:url("/assets/fonts/satoshi-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Satoshi";src:url("/assets/fonts/satoshi-900.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("/assets/fonts/instrument-serif-italic.woff2") format("woff2");font-style:italic;font-display:swap}
+:root{--sea:#01213c;--ink:#fff;--soft:#b9cbda;--on-white:#01213c;--sans:"Satoshi",system-ui,-apple-system,"Segoe UI",sans-serif;--it:"Instrument Serif",Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip;background:var(--sea)}
+body{color:var(--ink);font:500 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+main{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:max(22px,env(safe-area-inset-top)) 24px max(26px,env(safe-area-inset-bottom));isolation:isolate}
+.logo img{display:block;width:auto;height:34px}
+h1{margin-top:26px;font-weight:900;font-size:clamp(44px,13.4vw,60px);line-height:.98;letter-spacing:-.045em;text-wrap:balance;max-width:9em;overflow-wrap:break-word}
+h1 em{font:italic 400 1.1em/.9 var(--it);letter-spacing:-.02em}
+.day{margin-top:14px;color:var(--soft)}
+/* the whole boat and its wake, melted into the sea on the four sides */
+.boat{position:absolute;z-index:-1;left:50%;top:clamp(92px,14svh,150px);height:min(144vw,66svh);aspect-ratio:4/5;transform:translateX(-50%);background:url("/assets/videos/boat.webp") center/cover;
+-webkit-mask:linear-gradient(transparent,#000 22%,#000 62%,transparent 86%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 22%,#000 62%,transparent 86%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}
+.do{margin-top:auto;padding-top:min(74vw,42svh);width:100%;max-width:400px;display:grid;gap:16px;justify-items:center}
+.stars{display:flex;gap:10px;color:var(--ink);text-decoration:none}
+.stars svg{display:block;width:44px;height:44px;filter:drop-shadow(0 2px 10px rgb(1 33 60/.55))}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;padding:10px 26px;border:0;border-radius:999px;background:var(--ink);color:var(--on-white);font:700 18px/1.2 var(--sans);letter-spacing:-.015em;text-decoration:none;cursor:pointer}
+.go:active{background:#dbe6ef}
+.note{color:var(--soft);font-size:16px;text-wrap:balance}
+.alt{padding:8px 12px;min-height:44px;border:0;background:none;color:var(--ink);font:500 16px/1.4 var(--sans);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:12px}
+.go:focus-visible{border-radius:999px}
+@media(min-width:860px){
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto 1.2fr;align-items:start;justify-items:start;text-align:left;max-width:1180px;margin:0 auto;padding:36px 40px}
+main>*{grid-column:1}
+.logo{grid-row:1}.logo img{height:40px}
+h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
+.top{display:contents}.day{grid-row:4;font-size:19px;margin-top:20px}
+.do{grid-row:5;margin:34px 0 0;padding:0;justify-items:start}
+.boat{left:auto;right:-30px;top:50%;height:min(100svh,900px);transform:translateY(-50%);--fade:linear-gradient(transparent,#000 22%,#000 72%,transparent 97%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
+.alt{padding-left:0}
+}
+@media(max-height:700px) and (max-width:859px){main{padding-top:16px;padding-bottom:12px}h1{margin-top:14px;font-size:42px}.day{margin-top:8px}.do{padding-top:33svh;gap:12px}.stars svg{width:36px;height:36px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="boat" role="img" aria-label="The Chifbay boat seen from above"></div>
+  <a class="logo" href="https://chifbay.com/"><img src="/assets/logo-white.png" alt="Chifbay" width="255" height="90"></a>
+  <h1 id="h" aria-live="polite"></h1>
+  <p class="day" id="day"></p>
+  <div class="do" id="do"></div>
+</main>
+<noscript><p style="padding:24px;text-align:center">Please turn on JavaScript, or ask us for your videos on WhatsApp: +351 937 200 320.</p></noscript>
+<script src="/booking-config.min.js"></script>
+<script>
+(function () {
+  var W = {
+    en: { ready: "Your videos are <em>ready</em>", day: "Boat trip of ", rate: "Rate the trip on Google", then: "Your videos open when you come back to this page.", done: "I have already rated the trip",
+      enjoy: "Enjoy your <em>videos</em>", open: "Open my videos", drive: "They open in Google Drive.", soon: "Your videos are <em>coming</em>", later: "We are still choosing the best moments. Open this same link again a little later.",
+      bad: "This link is not <em>complete</em>", again: "Open it again from our message, or write to us.", oops: "The videos did not <em>load</em>", retry: "Try again", help: "Write to us on WhatsApp" },
+    fr: { ready: "Vos vidéos sont <em>prêtes</em>", day: "Sortie en bateau du ", rate: "Noter la sortie sur Google", then: "Vos vidéos s’ouvrent quand vous revenez sur cette page.", done: "J’ai déjà noté la sortie",
+      enjoy: "Voici vos <em>vidéos</em>", open: "Ouvrir mes vidéos", drive: "Elles s’ouvrent dans Google Drive.", soon: "Vos vidéos <em>arrivent</em>", later: "Nous choisissons encore les meilleurs moments. Rouvrez ce même lien un peu plus tard.",
+      bad: "Ce lien n’est pas <em>complet</em>", again: "Rouvrez-le depuis notre message, ou écrivez-nous.", oops: "Les vidéos n’ont pas <em>chargé</em>", retry: "Réessayer", help: "Nous écrire sur WhatsApp" },
+    pt: { ready: "Os seus vídeos estão <em>prontos</em>", day: "Passeio de barco de ", rate: "Avaliar o passeio no Google", then: "Os vídeos abrem quando voltar a esta página.", done: "Já avaliei o passeio",
+      enjoy: "Aqui estão os seus <em>vídeos</em>", open: "Abrir os meus vídeos", drive: "Abrem no Google Drive.", soon: "Os seus vídeos estão a <em>chegar</em>", later: "Ainda estamos a escolher os melhores momentos. Volte a abrir esta ligação um pouco mais tarde.",
+      bad: "Esta ligação não está <em>completa</em>", again: "Abra-a de novo a partir da nossa mensagem ou escreva-nos.", oops: "Os vídeos não <em>abriram</em>", retry: "Tentar de novo", help: "Escrever-nos no WhatsApp" },
+    es: { ready: "Sus vídeos están <em>listos</em>", day: "Paseo en barco del ", rate: "Valorar el paseo en Google", then: "Los vídeos se abren al volver a esta página.", done: "Ya he valorado el paseo",
+      enjoy: "Aquí están sus <em>vídeos</em>", open: "Abrir mis vídeos", drive: "Se abren en Google Drive.", soon: "Sus vídeos están en <em>camino</em>", later: "Aún estamos eligiendo los mejores momentos. Vuelva a abrir este mismo enlace un poco más tarde.",
+      bad: "Este enlace no está <em>completo</em>", again: "Ábralo otra vez desde nuestro mensaje o escríbanos.", oops: "Los vídeos no se han <em>abierto</em>", retry: "Intentar de nuevo", help: "Escribirnos por WhatsApp" },
+    de: { ready: "Ihre Videos sind <em>fertig</em>", day: "Bootstour am ", rate: "Tour auf Google bewerten", then: "Ihre Videos öffnen sich, wenn Sie auf diese Seite zurückkommen.", done: "Ich habe die Tour schon bewertet",
+      enjoy: "Hier sind Ihre <em>Videos</em>", open: "Meine Videos öffnen", drive: "Sie öffnen sich in Google Drive.", soon: "Ihre Videos kommen <em>bald</em>", later: "Wir suchen noch die besten Momente aus. Öffnen Sie diesen Link etwas später noch einmal.",
+      bad: "Dieser Link ist nicht <em>vollständig</em>", again: "Öffnen Sie ihn noch einmal aus unserer Nachricht oder schreiben Sie uns.", oops: "Die Videos wurden nicht <em>geladen</em>", retry: "Noch einmal versuchen", help: "Uns auf WhatsApp schreiben" },
+    it: { ready: "I vostri video sono <em>pronti</em>", day: "Gita in barca di ", rate: "Valuta la gita su Google", then: "I video si aprono quando tornate su questa pagina.", done: "Ho già valutato la gita",
+      enjoy: "Ecco i vostri <em>video</em>", open: "Apri i miei video", drive: "Si aprono in Google Drive.", soon: "I vostri video stanno <em>arrivando</em>", later: "Stiamo ancora scegliendo i momenti migliori. Riaprite questo stesso link un po’ più tardi.",
+      bad: "Questo link non è <em>completo</em>", again: "Riapritelo dal nostro messaggio o scriveteci.", oops: "I video non si sono <em>aperti</em>", retry: "Riprova", help: "Scriveteci su WhatsApp" }
+  };
+  var d = document, q = new URLSearchParams(location.search), t = q.get("t") || "";
+  var lang = (q.get("lang") || navigator.language || "en").slice(0, 2).toLowerCase(), w = W[lang] || W.en;
+  d.documentElement.lang = W[lang] ? lang : "en";
+  var api = window.CHIFBAY_API + "/v1/trip-videos?t=" + t, key = "cb-rated-" + t, trip = null, memory = false;
+  var $ = function (id) { return d.getElementById(id); };
+  var star = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9z"/></svg>';
+  var chat = '<a class="alt" href="https://wa.me/351937200320">' + w.help + "</a>";
+
+  function rated(set) { // remembered on this phone: each person of the group is asked once
+    try { if (set) localStorage.setItem(key, "1"); return memory || !!localStorage.getItem(key); } catch (e) { return memory; }
+  }
+  function send(how) { return fetch(api, { method: "POST", body: JSON.stringify({ how: how }), keepalive: true }); }
+  function say(title, inside) { $("h").innerHTML = title; $("do").innerHTML = inside; }
+
+  function toGoogle(e) {
+    e.preventDefault();
+    memory = true; rated(true); send("google").catch(function () {});
+    try { sessionStorage.removeItem("cb-gone"); sessionStorage.setItem("cb-back", "/videos?t=" + t); } catch (x) {}
+    location.href = "/maps";
+  }
+  function openVideos(e) {
+    var b = e.currentTarget; b.disabled = true;
+    send("done").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (r) { b.disabled = false; location.href = r.url; })
+      .catch(function () { broken(); });
+  }
+  function broken() { say(w.oops, '<button class="go" type="button" id="retry">' + w.retry + "</button>" + chat); $("retry").onclick = load; }
+
+  function draw() {
+    $("day").textContent = w.day + new Date(trip.day + "T12:00:00Z").toLocaleDateString(d.documentElement.lang === "en" ? "en-GB" : d.documentElement.lang, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+    var ask = '<a class="stars" href="/maps" data-rate aria-label="' + w.rate + '">' + star + star + star + star + star + '</a><a class="go" href="/maps" data-rate>' + w.rate + "</a>";
+    if (!trip.ready) say(w.soon, (rated() ? "" : ask) + '<p class="note">' + w.later + "</p>");
+    else if (rated()) say(w.enjoy, '<button class="go" type="button" id="open">' + w.open + '</button><p class="note">' + w.drive + '</p><a class="alt" href="/maps" data-rate>' + w.rate + "</a>");
+    else say(w.ready, ask + '<p class="note">' + w.then + '</p><button class="alt" type="button" id="done">' + w.done + "</button>");
+    d.querySelectorAll("[data-rate]").forEach(function (a) { a.onclick = toGoogle; });
+    if ($("open")) $("open").onclick = openVideos;
+    if ($("done")) $("done").onclick = function () { memory = true; rated(true); draw(); $("open").focus(); };
+  }
+  function load() {
+    if (!/^[0-9a-f]{20}$/.test(t)) return say(w.bad, '<p class="note">' + w.again + "</p>" + chat);
+    fetch(api, { cache: "no-store" }).then(function (r) {
+      if (r.status === 404) return say(w.bad, '<p class="note">' + w.again + "</p>" + chat);
+      if (!r.ok) throw 0;
+      return r.json().then(function (x) { trip = x; draw(); });
+    }).catch(broken);
+  }
+  try { sessionStorage.removeItem("cb-back"); sessionStorage.removeItem("cb-gone"); } catch (e) {}
+  addEventListener("pageshow", function (e) { if (e.persisted && trip) draw(); });
+  load();
+})();
+</script>
+</body>
+</html>

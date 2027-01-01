@@ -81,6 +81,22 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
   var app = intent(form.replace('/writereview?', '/writereview/mobile?'),
     'package=com.google.android.apps.maps;S.browser_fallback_url=' + encodeURIComponent(form) + ';');
 
+  // Sent here by chifbay.com/videos: back there by itself when the person leaves the app (also if the phone had closed this page
+  // meanwhile). For anybody else nothing changes.
+  var back = '', moving = false; // moving = this page leaves by itself, not the person
+  var gone = function () { if (back) sessionStorage.setItem('cb-gone', '1'); };
+  try { back = sessionStorage.getItem('cb-back') || ''; } catch (e) {}
+  if (!/^\/videos\?t=[0-9a-f]{20}$/.test(back)) back = '';
+  if (back) {
+    var goBack = function () { sessionStorage.removeItem('cb-back'); sessionStorage.removeItem('cb-gone'); location.replace(back); };
+    if (sessionStorage.getItem('cb-gone')) { goBack(); return; }
+    d.addEventListener('visibilitychange', function () {
+      if (d.hidden) { if (!moving) gone(); } else if (sessionStorage.getItem('cb-gone')) goBack();
+    });
+    addEventListener('pagehide', function () { moving = true; });
+    addEventListener('pageshow', function (e) { moving = false; if (e.persisted && sessionStorage.getItem('cb-gone')) goBack(); });
+  }
+
   if (android && !inApp) { button.href = app; location.href = app; return; }
   var iphone = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   if (!android && !iphone) { location.replace(form); return; }
@@ -89,6 +105,7 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
   d.addEventListener('visibilitychange', function () { if (d.hidden) left = true; });
   if (iphone && !iphoneInApp) {
     var tryApp = function (next) {
+      moving = true;
       location.replace(button.getAttribute('data-app'));
       setTimeout(function () { location.replace(location.pathname + next + '&' + Date.now()); }, 10);
     };
@@ -99,7 +116,7 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
     addEventListener('pagehide', function () { left = true; });
     setTimeout(function () {
       if (left || d.hidden) return;
-      if (step === '?1') tryApp('?2'); else location.href = form;
+      if (step === '?1') tryApp('?2'); else { gone(); location.href = form; }
     }, step === '?1' ? 1000 : 1500);
     return;
   }
