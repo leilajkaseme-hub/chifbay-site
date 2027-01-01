@@ -50,10 +50,14 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
 </div>
 </div>
 </main>
-<script>/* Opens Google's rating form (stars + comment) at once, in the browser. Theo, 1 Jan 2027.
-   Never through the Google Maps app: its "write a review" link (maps/place//data=...!12e1) opens the profile there.
-   This address is where Google's own review link (g.page/r/.../review) goes, on iPhone and on Android.
-   Inside Instagram, Facebook...: Google refuses the sign-in there, so the page first asks for the phone's real browser. */
+<script>/* Opens Google's rating form (stars + comment) at once. Never the profile. Theo, 1 Jan 2027.
+   Android: the Google Maps app has its own address for the form, /local/writereview/mobile (read in the app's manifest). It is a
+   404 on the web, so the link always names the app and gives the web form as the spare page: app, else browser.
+   Address typed by hand in Chrome: Chrome goes to the spare page (the form in the browser) even when the app is there.
+   iPhone: the app takes no link to the form that we have seen work, so the form opens in the browser. Google's own review link
+   (g.page/r/.../review) does the same. Do not use maps/place//data=...!12e1 here before it is seen on a phone with the app:
+   Google's documentation says it works only on the web version.
+   Inside Instagram, Facebook...: Google refuses the sign-in there, so the page first asks for the app or the phone's real browser. */
 (function () {
   var d = document, ua = navigator.userAgent, button = d.querySelector('a[data-rate]'), form = button.href;
   var words = {
@@ -68,18 +72,30 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
     d.querySelectorAll('[data-w]').forEach(function (e) { e.textContent = words[lang][+e.getAttribute('data-w')]; });
   }
 
-  var android = /; wv\)/.test(ua), iphone = /iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua);
-  if (!android && !iphone) { location.replace(form); return; }
+  var android = /Android/.test(ua), inApp = /; wv\)/.test(ua), iphoneInApp = /iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua);
+
+  function intent(link, more) {
+    return link.replace(/^https/, 'intent') + '#Intent;scheme=https;action=android.intent.action.VIEW;' + more + 'end';
+  }
+  var app = intent(form.replace('/writereview?', '/writereview/mobile?'),
+    'package=com.google.android.apps.maps;S.browser_fallback_url=' + encodeURIComponent(form) + ';');
+
+  if (android && !inApp) { button.href = app; location.href = app; return; }
+  if (!android && !iphoneInApp) { location.replace(form); return; }
 
   var left = false;
   d.addEventListener('visibilitychange', function () { if (d.hidden) left = true; });
-  if (android) { // in a hidden frame: an app that refuses the link shows its error there, not on the page
+  function ask(link) { // in a hidden frame: an app that refuses the link shows its error there, not on the page
     var frame = d.createElement('iframe');
     frame.hidden = true;
-    frame.src = form.replace(/^https/, 'intent') + '#Intent;scheme=https;action=android.intent.action.VIEW;end';
+    frame.src = link;
     d.body.appendChild(frame);
+  }
+  if (android) {
+    ask(app);
+    setTimeout(function () { if (!left) ask(intent(form, '')); }, 900);
   } else location.href = 'x-safari-' + form;
-  setTimeout(function () { if (!left) location.replace(form); }, 1500);
+  setTimeout(function () { if (!left) location.replace(form); }, android ? 2200 : 1500);
 })();
 </script>
 </body>
