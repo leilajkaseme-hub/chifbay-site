@@ -54594,6 +54594,595 @@
    "summary": "A screen recording displaying scrolling song lyrics on a dark screen with audio playing.",
    "model": "gemini-3.6-flash",
    "moments": []
+  },
+  "1Syf83UD2R3M2BaSXYWH1r4zg5D7fbutq": {
+   "name": "IMG_1466.MOV",
+   "path": "Dec 31, 26/Dec 31, 26 Night/IMG_1466.MOV",
+   "size": 4706504,
+   "created": "2027-01-01",
+   "md5": "37089fe6a4338af01adb45f4e18f9f14",
+   "version": 1,
+   "scanned_at": "2027-01-01T18:34:31Z",
+   "w": 1080,
+   "h": 1920,
+   "fps": 60.0,
+   "dur": 1.33,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     61,
+     54,
+     53
+    ],
+    "loud": [
+     100,
+     100,
+     100
+    ],
+    "sharp": [
+     90,
+     88,
+     88
+    ]
+   },
+   "boat": true,
+   "camera": "phone",
+   "light": "night",
+   "summary": "Fireworks explode over Funchal bay at night viewed from a boat next to a replica historic galleon.",
+   "model": "gemini-3.7-flash",
+   "moments": []
+  },
+  "165K2WOwmJ5embvYQHVxWvOEG3ET8QWjz": {
+   "name": "IMG_1475.MOV",
+   "path": "Dec 31, 26/Dec 31, 26 Night/IMG_1475.MOV",
+   "size": 7633280,
+   "created": "2027-01-01",
+   "md5": "24de49293317401e13e54754d53cd789",
+   "version": 1,
+   "scanned_at": "2027-01-01T18:37:56Z",
+   "w": 1080,
+   "h": 1920,
+   "fps": 29.97,
+   "dur": 2.57,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     72,
+     100,
+     100,
+     100,
+     69,
+     0
+    ],
+    "loud": [
+     100,
+     100,
+     99,
+     88,
+     100,
+     100
+    ],
+    "sharp": [
+     82,
+     82,
+     78,
+     70,
+     60,
+     58
+    ]
+   },
+   "boat": true,
+   "camera": "phone",
+   "light": "night",
+   "summary": "Guests aboard the boat watch vibrant fireworks exploding over Funchal bay with the Santa Maria ship nearby.",
+   "model": "gemini-3.8-flash",
+   "moments": [
+    {
+     "start": 0.0,
+     "end": 2.57,
+     "peak": 1.8,
+     "score": 7,
+     "hook": 8,
+     "what": "Guests aboard the boat watch bright fireworks bursting over the bay with the pirate ship replica in view",
+     "tags": [
+      "funchal",
+      "guests_happy",
+      "food_drinks",
+      "details"
+     ],
+     "x": 0.6,
+     "x2": 0.5,
+     "people": "close",
+     "issues": [
+      "dark",
+      "shaky"
+     ]
+    }
+   ]
+  },
+  "12mqCPJpS1Q_WKfwiyR2vcqEYZyTU5ndq": {
+   "name": "IMG_1473.MOV",
+   "path": "Dec 31, 26/Dec 31, 26 Night/IMG_1473.MOV",
+   "size": 9792714,
+   "created": "2027-01-01",
+   "md5": "b3cd833744b13e0e8e2a6e0ec0342c63",
+   "version": 1,
+   "scanned_at": "2027-01-01T18:40:00Z",
+   "w": 1080,
+   "h": 1920,
+   "fps": 30.0,
+   "dur": 3.17,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     63,
+     94,
+     69,
+     71,
+     100,
+     73,
+     100
+    ],
+    "loud": [
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     68
+    ],
+    "sharp": [
+     86,
+     82,
+     86,
+     81,
+     81,
+     81,
+     91
+    ]
+   },
+   "boat": true,
+   "camera": "phone",
+   "light": "night",
+   "summary": "Night fireworks display over Funchal bay viewed from the boat table with drinks and the pirate ship silhouetted in the background.",
+   "model": "gemini-3.8-flash",
+   "moments": [
+    {
+     "start": 0.0,
+     "end": 2.5,
+     "peak": 1.0,
+     "score": 7,
+     "hook": 8,
+     "what": "Fireworks burst in the night sky behind a silhouetted historic tall ship, seen from the boat's table setting with drinks",
+     "tags": [
+      "funchal",
+      "food_drinks",
+      "details",
+      "open_sea"
+     ],
+     "x": 0.5,
+     "x2": 0.5,
+     "people": "none",
+     "issues": [
+      "dark"
+     ]
+    }
+   ]
+  },
+  "1fhfq0DgQ83govKEUi1MgxWwBDQpu_P_l": {
+   "name": "IMG_1474.MOV",
+   "path": "Dec 31, 26/Dec 31, 26 Night/IMG_1474.MOV",
+   "size": 10596562,
+   "created": "2027-01-01",
+   "md5": "7319f5a0bca561ec1e4982eb8f748105",
+   "version": 1,
+   "scanned_at": "2027-01-01T18:40:42Z",
+   "w": 1080,
+   "h": 1920,
+   "fps": 30.0,
+   "dur": 3.63,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     91,
+     100,
+     100,
+     90,
+     43,
+     40,
+     48,
+     0
+    ],
+    "loud": [
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100
+    ],
+    "sharp": [
+     72,
+     76,
+     76,
+     68,
+     54,
+     53,
+     58,
+     61
+    ]
+   },
+   "boat": true,
+   "camera": "phone",
+   "light": "night",
+   "summary": "Guests on the boat watch the New Year fireworks display over Funchal bay near a galleon ship.",
+   "model": "gemini-3.8-flash",
+   "moments": [
+    {
+     "start": 0.0,
+     "end": 3.5,
+     "peak": 1.5,
+     "score": 6,
+     "hook": 7,
+     "what": "Camera pans from guests seated at the boat table to vibrant fireworks exploding in the night sky behind a pirate ship.",
+     "tags": [
+      "funchal",
+      "guests_happy",
+      "food_drinks"
+     ],
+     "x": 0.25,
+     "x2": 0.6,
+     "people": "medium",
+     "issues": [
+      "dark",
+      "shaky"
+     ]
+    }
+   ]
+  },
+  "1CB40XEKSLuKQh8s1JfULM77wpsRoIk9e": {
+   "name": "IMG_1467.MOV",
+   "path": "Dec 31, 26/Dec 31, 26 Night/IMG_1467.MOV",
+   "size": 12166758,
+   "created": "2027-01-01",
+   "md5": "a27201f93261953728c7f5f5284fc394",
+   "version": 1,
+   "scanned_at": "2027-01-01T18:41:00Z",
+   "w": 1080,
+   "h": 1920,
+   "fps": 30.0,
+   "dur": 4.13,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     60,
+     93,
+     78,
+     91,
+     100,
+     78,
+     35,
+     33,
+     0
+    ],
+    "loud": [
+     93,
+     88,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100
+    ],
+    "sharp": [
+     51,
+     59,
+     75,
+     75,
+     68,
+     42,
+     29,
+     29,
+     30
+    ]
+   },
+   "boat": true,
+   "camera": "phone",
+   "light": "night",
+   "summary": "Night view from a boat watching fireworks explode above a pirate ship replica in Funchal bay.",
+   "model": "gemini-3.8-flash",
+   "moments": [
+    {
+     "start": 0.0,
+     "end": 2.5,
+     "peak": 1.0,
+     "score": 6,
+     "hook": 7,
+     "what": "Fireworks explode in the night sky over a galleon ship with Funchal lights in the background",
+     "tags": [
+      "funchal",
+      "details"
+     ],
+     "x": 0.5,
+     "x2": 0.45,
+     "people": "none",
+     "issues": [
+      "dark",
+      "shaky"
+     ]
+    }
+   ]
+  },
+  "1LCDt_ZHHIFBVU4A5mCTyvM8vMF4b9csK": {
+   "name": "IMG_1105.MOV",
+   "path": "IMG_1105.MOV",
+   "size": 12657372,
+   "created": "2026-12-31",
+   "md5": "4ef2f8d911b933a60737489aea086478",
+   "version": 1,
+   "scanned_at": "2027-01-01T18:42:06Z",
+   "w": 1920,
+   "h": 1440,
+   "fps": 30.0,
+   "dur": 5.0,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     50,
+     100,
+     81,
+     66,
+     79,
+     59,
+     53,
+     37,
+     38,
+     32
+    ],
+    "loud": [
+     55,
+     48,
+     52,
+     61,
+     39,
+     54,
+     72,
+     99,
+     47,
+     62
+    ],
+    "sharp": [
+     84,
+     87,
+     90,
+     87,
+     84,
+     79,
+     84,
+     88,
+     88,
+     85
+    ]
+   },
+   "boat": true,
+   "camera": "phone",
+   "light": "day",
+   "summary": "Guests sit on the forward sunbeds while cruising across the calm open sea under partly cloudy skies.",
+   "model": "gemini-3.8-flash",
+   "moments": [
+    {
+     "start": 0.0,
+     "end": 4.0,
+     "peak": 2.0,
+     "score": 4,
+     "hook": 3,
+     "what": "Guests relaxing on the front sunbed of the boat while cruising on open water",
+     "tags": [
+      "open_sea",
+      "boat_hero",
+      "calm"
+     ],
+     "x": 0.5,
+     "x2": 0.5,
+     "people": "medium",
+     "issues": [
+      "dark",
+      "nothing_happens"
+     ]
+    }
+   ]
+  },
+  "1OI57NrhtGSIE6DHlTS6uAhIIwFVXPyI6": {
+   "name": "IMG_1469.MOV",
+   "path": "Dec 31, 26/Dec 31, 26 Night/IMG_1469.MOV",
+   "size": 21560595,
+   "created": "2027-01-01",
+   "md5": "9088931982bd88aca34e59ef474b26ba",
+   "version": 1,
+   "scanned_at": "2027-01-01T18:43:23Z",
+   "w": 1080,
+   "h": 1920,
+   "fps": 30.0,
+   "dur": 7.13,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     80,
+     80,
+     69,
+     74,
+     89,
+     59,
+     55,
+     45,
+     68,
+     92,
+     83,
+     66,
+     63,
+     42,
+     0
+    ],
+    "loud": [
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     78,
+     100,
+     100,
+     94,
+     75,
+     100,
+     100,
+     95,
+     93
+    ],
+    "sharp": [
+     70,
+     61,
+     61,
+     61,
+     58,
+     49,
+     46,
+     49,
+     46,
+     48,
+     55,
+     48,
+     45,
+     43,
+     46
+    ]
+   },
+   "boat": true,
+   "camera": "phone",
+   "light": "night",
+   "summary": "Nighttime footage of spectacular fireworks exploding over Funchal bay with boats in the foreground.",
+   "model": "gemini-3.6-flash",
+   "moments": [
+    {
+     "start": 0.0,
+     "end": 5.0,
+     "peak": 2.0,
+     "score": 7,
+     "hook": 8,
+     "what": "Fireworks explode over the Funchal hillside behind a sailboat floating in the bay.",
+     "tags": [
+      "funchal",
+      "open_sea",
+      "boat_hero"
+     ],
+     "x": 0.55,
+     "x2": 0.2,
+     "people": "far",
+     "issues": [
+      "shaky"
+     ]
+    }
+   ]
+  },
+  "1PO6lfR2At9vg8Qb0GYsI5QKc9b0ktYT8": {
+   "name": "IMG_1465.MOV",
+   "path": "Dec 31, 26/Dec 31, 26 Night/IMG_1465.MOV",
+   "size": 22976254,
+   "created": "2027-01-01",
+   "md5": "01afb040b6962a7b180e16b7afce43a1",
+   "version": 1,
+   "scanned_at": "2027-01-01T18:44:13Z",
+   "w": 1080,
+   "h": 1920,
+   "fps": 59.94,
+   "dur": 7.64,
+   "stats": {
+    "step": 0.5,
+    "motion": [
+     58,
+     37,
+     72,
+     53,
+     45,
+     53,
+     35,
+     48,
+     50,
+     72,
+     98,
+     100,
+     76,
+     85,
+     59,
+     0
+    ],
+    "loud": [
+     91,
+     69,
+     88,
+     89,
+     49,
+     47,
+     89,
+     96,
+     76,
+     73,
+     100,
+     52,
+     72,
+     100,
+     100,
+     100
+    ],
+    "sharp": [
+     78,
+     71,
+     75,
+     79,
+     78,
+     74,
+     71,
+     78,
+     76,
+     74,
+     67,
+     58,
+     29,
+     44,
+     40,
+     43
+    ]
+   },
+   "boat": true,
+   "camera": "phone",
+   "light": "night",
+   "summary": "Passengers on a boat watch spectacular fireworks bursting over Funchal bay at night.",
+   "model": "gemini-3.5-flash",
+   "moments": [
+    {
+     "start": 0.0,
+     "end": 5.5,
+     "peak": 2.0,
+     "score": 8,
+     "hook": 8,
+     "what": "Bursting fireworks illuminate the night sky and reflect on the sea in Funchal bay as seen from the boat deck.",
+     "tags": [
+      "funchal",
+      "open_sea",
+      "boat_hero"
+     ],
+     "x": 0.5,
+     "x2": 0.5,
+     "people": "far",
+     "issues": []
+    }
+   ]
   }
  }
 }
