@@ -1,16 +1,31 @@
 {
-  "updatedAt": "2026-12-31T21:16:19.171Z",
+  "updatedAt": "2027-01-01T21:16:26.732Z",
   "aggregate": {
     "rating": 5,
-    "count": 74,
-    "withComment": 61,
+    "count": 75,
+    "withComment": 62,
     "bySource": {
-      "google": 41,
+      "google": 42,
       "tripadvisor": 16,
       "getyourguide": 17
     }
   },
   "reviews": [
+    {
+      "id": "google-e205993a257e40a2",
+      "source": "google",
+      "rating": 5,
+      "author": "Janell M",
+      "country": "",
+      "countryFlag": "",
+      "date": "2027-01-01",
+      "text": "Amazing boat trip! The boat was lovely, and the crew were incredibly friendly, welcoming, and attentive throughout the entire experience. There was a great selection of drinks and snacks on board, and the views along the way were absolutely breathtaking. Learning more about the local area made the experience even more enjoyable. To make it even more special, I happened to be celebrating my birthday, and the crew surprised me with a beautiful cake on board. Such a thoughtful touch that made the day even more memorable! The drone footage and 360° videos were also a fantastic addition and such a great way to capture the experience. I genuinely couldn't have asked for a better experience. Highly recommend and encourage everyone visiting Madeira to give it a try. You won't regret it! ☀️🌊🎂",
+      "translation": null,
+      "photos": [],
+      "reply": {
+        "text": "Thank you so much Janell, for your wonderful review. It was a real pleasure welcoming you all on board and making your birthday a little extra special🥳\nWe’re delighted to have been part of these beautiful memories in Madeira.\nWarm wishes from the entire Chifbay team ⚓"
+      }
+    },
     {
       "id": "google-3797473a6fd19d7f",
       "source": "google",
