@@ -18,7 +18,8 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"/>
 <link rel="preload" href="/assets/fonts/satoshi-900.woff2" as="font" type="font/woff2" crossorigin/>
 <style>
-/* chifbay.com/v?<code>: the guest opens the rating on Google, comes back, rates Re:solve, comes back, and the videos are here
+/* chifbay.com/v?<code>: the guest opens the rating on Google, comes back, rates Re:solve, comes back, and the videos are here.
+   The two reviews are two cards side by side from the start, each with a green check once Google shows the review (Theo, 2 Jan 2027)
    (Drive's own player in our page, never the folder). Our boat from the poster « Follow the
    sun », the title in the sea above it, as on the poster. Texts in 6 languages at the end of the file. */
 @font-face{font-family:"Satoshi";src:url("/assets/fonts/satoshi-500.woff2") format("woff2");font-weight:500;font-display:swap}
@@ -38,8 +39,6 @@ h1 em{font:italic 400 1.1em/.9 var(--it);letter-spacing:-.02em}
 .boat{position:absolute;z-index:-1;left:50%;top:clamp(92px,14svh,150px);height:min(144vw,66svh);aspect-ratio:4/5;transform:translateX(-50%);background:url("/assets/videos/boat.webp") center/cover;
 -webkit-mask:linear-gradient(transparent,#000 22%,#000 62%,transparent 86%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 22%,#000 62%,transparent 86%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}
 .do{margin-top:auto;padding-top:min(74vw,42svh);width:100%;max-width:400px;display:grid;gap:16px;justify-items:center}
-.stars{display:flex;gap:10px;color:var(--ink);text-decoration:none}
-.stars svg{display:block;width:44px;height:44px;filter:drop-shadow(0 2px 10px rgb(1 33 60/.55))}
 .go{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;padding:10px 26px;border:0;border-radius:999px;background:var(--ink);color:var(--on-white);font:700 18px/1.2 var(--sans);letter-spacing:-.015em;text-decoration:none;cursor:pointer}
 .go:active{background:#dbe6ef}
 .note{color:var(--soft);font-size:16px;text-wrap:balance}
@@ -48,6 +47,26 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 .go:focus-visible{border-radius:999px}
 .ask h1{font-size:clamp(28px,8.8vw,48px);line-height:1.02;max-width:none}
 .ask .day{color:var(--ink)}
+/* the two reviews */
+.ask .do{max-width:440px;padding-top:min(56vw,32svh)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+.card{display:flex;flex-direction:column;align-items:center;min-height:212px;padding:16px 10px 10px;border-radius:22px;text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}
+.c0{--tick:#fff;background:#fff;color:var(--sea);--btn:var(--sea);--on:#fff;--dim:#48627a}
+.c1{--tick:#000;background:#000;color:#fff;--btn:#fff;--on:#000;--dim:#b4bac1}
+.card small{font:700 14px/1.2 var(--sans);color:var(--dim)}
+.card img{display:block;width:118px;height:42px;max-width:100%;object-fit:contain;margin:auto 0 0}
+.card p{margin:8px 0 auto;min-height:2.5em;font-size:14.5px;line-height:1.25;color:var(--dim);text-wrap:balance}
+.card b{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:6px 8px;margin-top:12px;border-radius:14px;font:700 16px/1.15 var(--sans);letter-spacing:-.01em;background:var(--btn);color:var(--on)}
+.card .wait,.card .ok{background:none;color:inherit}
+.card .ok{color:#14844a}.c1 .ok{color:#4fd48c}
+.card b svg{flex:none;width:24px;height:24px}
+.ok svg{animation:pop .35s cubic-bezier(.2,.8,.3,1)}
+.wait i{flex:none;width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:turn .8s linear infinite}
+.card:active b:not(.ok){opacity:.8}
+.card:focus-visible{border-radius:22px}
+@keyframes turn{to{transform:rotate(1turn)}}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.ok svg{animation:none}.wait i{animation-duration:3s}}
 /* the videos */
 main.has{justify-content:flex-start}
 .has .boat{display:none}
@@ -73,6 +92,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .foot{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:10px;align-items:center;width:100%;max-width:520px;margin:0 auto;padding:12px 12px max(18px,env(safe-area-inset-bottom))}
 @media(min-width:860px){
 .ask h1{font-size:clamp(50px,4.9vw,70px);max-width:none;white-space:nowrap}
+.ask{grid-template-rows:auto 1fr auto auto auto 1fr}.ask .do{padding-top:0}
 main.has{display:flex;align-items:flex-start}
 main.has h1{margin-top:44px;max-width:none}
 .has .do{max-width:none;margin-top:34px;justify-items:start}
@@ -87,7 +107,8 @@ h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
 .boat{left:auto;right:-30px;top:50%;height:min(100svh,900px);transform:translateY(-50%);--fade:linear-gradient(transparent,#000 22%,#000 72%,transparent 97%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
 .alt{padding-left:0}
 }
-@media(max-height:700px) and (max-width:859px){main{padding-top:16px;padding-bottom:12px}h1{margin-top:14px;font-size:42px}.day{margin-top:8px}.do{padding-top:33svh;gap:12px}.stars svg{width:36px;height:36px}.ask h1{font-size:min(8.8vw,33px)}.ask .do{padding-top:30svh}}
+@media(max-width:345px){.ask .day{font-size:15px;line-height:1.35}.ask h1{font-size:26px}}
+@media(max-height:700px) and (max-width:859px){main{padding-top:16px;padding-bottom:12px}h1{margin-top:14px;font-size:42px}.day{margin-top:8px}.do{padding-top:33svh;gap:12px}.ask h1{font-size:min(8.8vw,33px)}.ask .do{padding-top:20svh}}
 </style>
 </head>
 <body>
@@ -104,41 +125,41 @@ h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
 <script>
 (function () {
   var W = {
-    en: { look: "Looking for your <em>reviews</em>", lookText: "One moment, we are checking on Google.", miss: "We cannot see your {n}<br>review <em>yet</em>", missText: "Just posted it? Google can need a few minutes. Not posted yet? You can do it now.", check: "I posted it, check again",
-      last: "Last one,<br>then your <em>videos</em>", lastText: "Re:solve took care of your booking and messages. How was it?", lastRate: "Review Re:solve on Google", one: "1 of 2. ", two: "2 of 2. ",
-      ask: "Two quick reviews,<br>then your <em>videos</em>", hope: "We are a small family business, and your reviews really help us keep going.", day: "Boat trip of ", rate: "Leave a Google review", then: "Then come back to this page.",
-      enjoy: "Enjoy your <em>videos</em>", tap: "Tap a video to watch it or to save it on your phone.", save: "Save on my phone", close: "Close", prev: "Previous", next: "Next", video: "Video", photo: "Photo", soon: "Your videos are <em>coming</em>", later: "We are still choosing the best moments. Open this same link again a little later.",
+    en: { step: "Step {n} of 2", c0: "Your boat trip", c1: "Your booking and messages", leave: "Leave a review", wait: "Checking", ok: "Received", late: "Not seen yet, open again", lateText: "Google can need a few minutes to show a review. This page keeps checking by itself.", two: "Two different reviews: one for the boat, one for the team behind your booking.", thanks: "We have both of your reviews.", enjoy: "Thank you! Here<br>are your <em>videos</em>",
+      last: "Last one,<br>then your <em>videos</em>", 
+      ask: "Two quick reviews,<br>then your <em>videos</em>", hope: "We are a small family business, and your reviews really help us keep going.", day: "Boat trip of ", 
+      tap: "Tap a video to watch it or to save it on your phone.", save: "Save on my phone", close: "Close", prev: "Previous", next: "Next", video: "Video", photo: "Photo", soon: "Your videos are <em>coming</em>", later: "We are still choosing the best moments. Open this same link again a little later.",
       bad: "This link is not <em>complete</em>", again: "Open it again from our message, or write to us.", oops: "The videos did not <em>load</em>", retry: "Try again", help: "Write to us on WhatsApp" },
-    fr: { look: "Nous cherchons vos <em>avis</em>", lookText: "Un instant, nous vérifions sur Google.", miss: "Votre avis {n}<br>n’est pas encore <em>visible</em>", missText: "Vous venez de le publier ? Google a parfois besoin de quelques minutes. Sinon, vous pouvez le laisser maintenant.", check: "C’est publié, vérifier encore",
-      last: "Encore un avis,<br>puis vos <em>vidéos</em>", lastText: "Re:solve s’est occupé de votre réservation et de vos messages. C’était comment ?", lastRate: "Laisser un avis à Re:solve", one: "1 sur 2. ", two: "2 sur 2. ",
-      ask: "Deux petits avis,<br>puis vos <em>vidéos</em>", hope: "Nous sommes une petite entreprise familiale. Vos avis nous aident vraiment à continuer.", day: "Sortie en bateau du ", rate: "Laisser un avis Google", then: "Puis revenez sur cette page.",
-      enjoy: "Voici vos <em>vidéos</em>", tap: "Touchez une vidéo pour la regarder ou la garder sur votre téléphone.", save: "Garder sur mon téléphone", close: "Fermer", prev: "Précédente", next: "Suivante", video: "Vidéo", photo: "Photo", soon: "Vos vidéos <em>arrivent</em>", later: "Nous choisissons encore les meilleurs moments. Rouvrez ce même lien un peu plus tard.",
+    fr: { step: "Étape {n} sur 2", c0: "Votre sortie en bateau", c1: "Votre réservation et vos messages", leave: "Laisser un avis", wait: "Vérification", ok: "Avis reçu", late: "Pas encore vu, rouvrir", lateText: "Google met parfois quelques minutes à afficher un avis. Cette page vérifie toute seule.", two: "Deux avis différents : un pour le bateau, un pour l’équipe de votre réservation.", thanks: "Nous avons bien reçu vos deux avis.", enjoy: "Merci ! Voici<br>vos <em>vidéos</em>",
+      last: "Encore un avis,<br>puis vos <em>vidéos</em>", 
+      ask: "Deux petits avis,<br>puis vos <em>vidéos</em>", hope: "Nous sommes une petite entreprise familiale. Vos avis nous aident vraiment à continuer.", day: "Sortie en bateau du ", 
+      tap: "Touchez une vidéo pour la regarder ou la garder sur votre téléphone.", save: "Garder sur mon téléphone", close: "Fermer", prev: "Précédente", next: "Suivante", video: "Vidéo", photo: "Photo", soon: "Vos vidéos <em>arrivent</em>", later: "Nous choisissons encore les meilleurs moments. Rouvrez ce même lien un peu plus tard.",
       bad: "Ce lien n’est pas <em>complet</em>", again: "Rouvrez-le depuis notre message, ou écrivez-nous.", oops: "Les vidéos n’ont pas <em>chargé</em>", retry: "Réessayer", help: "Nous écrire sur WhatsApp" },
-    pt: { look: "À procura das suas <em>avaliações</em>", lookText: "Um momento, estamos a verificar no Google.", miss: "A sua avaliação {n}<br>ainda não está <em>visível</em>", missText: "Acabou de a publicar? O Google pode precisar de alguns minutos. Se ainda não publicou, pode fazê-lo agora.", check: "Já publiquei, verificar de novo",
-      last: "Só mais uma,<br>depois os <em>vídeos</em>", lastText: "A Re:solve tratou da sua reserva e das suas mensagens. Como correu?", lastRate: "Avaliar a Re:solve no Google", one: "1 de 2. ", two: "2 de 2. ",
-      ask: "Duas avaliações,<br>depois os <em>vídeos</em>", hope: "Somos uma pequena empresa familiar. As suas avaliações ajudam-nos mesmo a continuar.", day: "Passeio de barco de ", rate: "Deixar avaliação no Google", then: "Depois volte a esta página.",
-      enjoy: "Aqui estão os seus <em>vídeos</em>", tap: "Toque num vídeo para o ver ou guardar no telemóvel.", save: "Guardar no telemóvel", close: "Fechar", prev: "Anterior", next: "Seguinte", video: "Vídeo", photo: "Fotografia", soon: "Os seus vídeos estão a <em>chegar</em>", later: "Ainda estamos a escolher os melhores momentos. Volte a abrir esta ligação um pouco mais tarde.",
+    pt: { step: "Passo {n} de 2", c0: "O seu passeio de barco", c1: "A sua reserva e as mensagens", leave: "Deixar avaliação", wait: "A verificar", ok: "Recebida", late: "Ainda não visível, abrir de novo", lateText: "O Google pode demorar alguns minutos a mostrar uma avaliação. Esta página verifica sozinha.", two: "Duas avaliações diferentes: uma para o barco, outra para a equipa da sua reserva.", thanks: "Recebemos as suas duas avaliações.", enjoy: "Obrigado! Aqui estão<br>os seus <em>vídeos</em>",
+      last: "Só mais uma,<br>depois os <em>vídeos</em>", 
+      ask: "Duas avaliações,<br>depois os <em>vídeos</em>", hope: "Somos uma pequena empresa familiar. As suas avaliações ajudam-nos mesmo a continuar.", day: "Passeio de barco de ", 
+      tap: "Toque num vídeo para o ver ou guardar no telemóvel.", save: "Guardar no telemóvel", close: "Fechar", prev: "Anterior", next: "Seguinte", video: "Vídeo", photo: "Fotografia", soon: "Os seus vídeos estão a <em>chegar</em>", later: "Ainda estamos a escolher os melhores momentos. Volte a abrir esta ligação um pouco mais tarde.",
       bad: "Esta ligação não está <em>completa</em>", again: "Abra-a de novo a partir da nossa mensagem ou escreva-nos.", oops: "Os vídeos não <em>abriram</em>", retry: "Tentar de novo", help: "Escrever-nos no WhatsApp" },
-    es: { look: "Buscamos sus <em>reseñas</em>", lookText: "Un momento, lo comprobamos en Google.", miss: "Su reseña de {n}<br>aún no está <em>visible</em>", missText: "¿Acaba de publicarla? Google puede necesitar unos minutos. Si no, puede dejarla ahora.", check: "Ya la publiqué, comprobar otra vez",
-      last: "Una más<br>y sus <em>vídeos</em>", lastText: "Re:solve se ocupó de su reserva y de sus mensajes. ¿Qué tal fue?", lastRate: "Valorar a Re:solve en Google", one: "1 de 2. ", two: "2 de 2. ",
-      ask: "Dos reseñas rápidas<br>y sus <em>vídeos</em>", hope: "Somos una pequeña empresa familiar. Sus reseñas nos ayudan mucho a seguir adelante.", day: "Paseo en barco del ", rate: "Dejar una reseña en Google", then: "Después vuelva a esta página.",
-      enjoy: "Aquí están sus <em>vídeos</em>", tap: "Toque un vídeo para verlo o guardarlo en su teléfono.", save: "Guardar en mi teléfono", close: "Cerrar", prev: "Anterior", next: "Siguiente", video: "Vídeo", photo: "Foto", soon: "Sus vídeos están en <em>camino</em>", later: "Aún estamos eligiendo los mejores momentos. Vuelva a abrir este mismo enlace un poco más tarde.",
+    es: { step: "Paso {n} de 2", c0: "Su paseo en barco", c1: "Su reserva y sus mensajes", leave: "Dejar una reseña", wait: "Comprobando", ok: "Recibida", late: "Aún no visible, abrir otra vez", lateText: "Google puede tardar unos minutos en mostrar una reseña. Esta página lo comprueba sola.", two: "Dos reseñas distintas: una para el barco y otra para el equipo de su reserva.", thanks: "Hemos recibido sus dos reseñas.", enjoy: "¡Gracias! Aquí están<br>sus <em>vídeos</em>",
+      last: "Una más<br>y sus <em>vídeos</em>", 
+      ask: "Dos reseñas rápidas<br>y sus <em>vídeos</em>", hope: "Somos una pequeña empresa familiar. Sus reseñas nos ayudan mucho a seguir adelante.", day: "Paseo en barco del ", 
+      tap: "Toque un vídeo para verlo o guardarlo en su teléfono.", save: "Guardar en mi teléfono", close: "Cerrar", prev: "Anterior", next: "Siguiente", video: "Vídeo", photo: "Foto", soon: "Sus vídeos están en <em>camino</em>", later: "Aún estamos eligiendo los mejores momentos. Vuelva a abrir este mismo enlace un poco más tarde.",
       bad: "Este enlace no está <em>completo</em>", again: "Ábralo otra vez desde nuestro mensaje o escríbanos.", oops: "Los vídeos no se han <em>abierto</em>", retry: "Intentar de nuevo", help: "Escribirnos por WhatsApp" },
-    de: { look: "Wir suchen Ihre <em>Bewertungen</em>", lookText: "Einen Moment, wir sehen auf Google nach.", miss: "Ihre {n}-Bewertung<br>ist noch nicht <em>sichtbar</em>", missText: "Gerade veröffentlicht? Google braucht manchmal ein paar Minuten. Falls nicht, können Sie es jetzt tun.", check: "Ist veröffentlicht, noch einmal prüfen",
-      last: "Noch eine Bewertung,<br>dann Ihre <em>Videos</em>", lastText: "Re:solve hat sich um Buchung und Nachrichten gekümmert. Wie war es?", lastRate: "Re:solve auf Google bewerten", one: "1 von 2. ", two: "2 von 2. ",
-      ask: "Zwei Bewertungen,<br>dann Ihre <em>Videos</em>", hope: "Wir sind ein kleiner Familienbetrieb. Ihre Bewertungen helfen uns wirklich sehr.", day: "Bootstour am ", rate: "Auf Google bewerten", then: "Kommen Sie danach auf diese Seite zurück.",
-      enjoy: "Hier sind Ihre <em>Videos</em>", tap: "Tippen Sie auf ein Video, um es anzusehen oder auf dem Handy zu speichern.", save: "Auf dem Handy speichern", close: "Schließen", prev: "Zurück", next: "Weiter", video: "Video", photo: "Foto", soon: "Ihre Videos kommen <em>bald</em>", later: "Wir suchen noch die besten Momente aus. Öffnen Sie diesen Link etwas später noch einmal.",
+    de: { step: "Schritt {n} von 2", c0: "Ihre Bootstour", c1: "Buchung und Nachrichten", leave: "Bewertung abgeben", wait: "Prüfung", ok: "Erhalten", late: "Noch nicht sichtbar, noch mal öffnen", lateText: "Google braucht manchmal ein paar Minuten, um eine Bewertung zu zeigen. Diese Seite prüft von allein weiter.", two: "Zwei verschiedene Bewertungen: eine für das Boot, eine für das Team Ihrer Buchung.", thanks: "Ihre beiden Bewertungen sind da.", enjoy: "Danke! Hier sind<br>Ihre <em>Videos</em>",
+      last: "Noch eine Bewertung,<br>dann Ihre <em>Videos</em>", 
+      ask: "Zwei Bewertungen,<br>dann Ihre <em>Videos</em>", hope: "Wir sind ein kleiner Familienbetrieb. Ihre Bewertungen helfen uns wirklich sehr.", day: "Bootstour am ", 
+      tap: "Tippen Sie auf ein Video, um es anzusehen oder auf dem Handy zu speichern.", save: "Auf dem Handy speichern", close: "Schließen", prev: "Zurück", next: "Weiter", video: "Video", photo: "Foto", soon: "Ihre Videos kommen <em>bald</em>", later: "Wir suchen noch die besten Momente aus. Öffnen Sie diesen Link etwas später noch einmal.",
       bad: "Dieser Link ist nicht <em>vollständig</em>", again: "Öffnen Sie ihn noch einmal aus unserer Nachricht oder schreiben Sie uns.", oops: "Die Videos wurden nicht <em>geladen</em>", retry: "Noch einmal versuchen", help: "Uns auf WhatsApp schreiben" },
-    it: { look: "Cerchiamo le vostre <em>recensioni</em>", lookText: "Un momento, controlliamo su Google.", miss: "La recensione {n}<br>non è ancora <em>visibile</em>", missText: "L’avete appena pubblicata? A Google possono servire alcuni minuti. Altrimenti potete lasciarla ora.", check: "È pubblicata, controlla di nuovo",
-      last: "Ancora una,<br>poi i <em>video</em>", lastText: "Re:solve si è occupata di prenotazione e messaggi. Com’è andata?", lastRate: "Recensire Re:solve su Google", one: "1 di 2. ", two: "2 di 2. ",
-      ask: "Due recensioni,<br>poi i vostri <em>video</em>", hope: "Siamo una piccola impresa familiare. Le vostre recensioni ci aiutano davvero.", day: "Gita in barca di ", rate: "Recensiteci su Google", then: "Poi tornate su questa pagina.",
-      enjoy: "Ecco i vostri <em>video</em>", tap: "Toccate un video per guardarlo o salvarlo sul telefono.", save: "Salva sul telefono", close: "Chiudi", prev: "Precedente", next: "Successivo", video: "Video", photo: "Foto", soon: "I vostri video stanno <em>arrivando</em>", later: "Stiamo ancora scegliendo i momenti migliori. Riaprite questo stesso link un po’ più tardi.",
+    it: { step: "Passo {n} di 2", c0: "La vostra gita in barca", c1: "Prenotazione e messaggi", leave: "Lasciare una recensione", wait: "Verifica", ok: "Ricevuta", late: "Non ancora visibile, riaprire", lateText: "A Google possono servire alcuni minuti per mostrare una recensione. Questa pagina controlla da sola.", two: "Due recensioni diverse: una per la barca, una per il team della prenotazione.", thanks: "Abbiamo ricevuto le vostre due recensioni.", enjoy: "Grazie! Ecco<br>i vostri <em>video</em>",
+      last: "Ancora una,<br>poi i <em>video</em>", 
+      ask: "Due recensioni,<br>poi i vostri <em>video</em>", hope: "Siamo una piccola impresa familiare. Le vostre recensioni ci aiutano davvero.", day: "Gita in barca di ", 
+      tap: "Toccate un video per guardarlo o salvarlo sul telefono.", save: "Salva sul telefono", close: "Chiudi", prev: "Precedente", next: "Successivo", video: "Video", photo: "Foto", soon: "I vostri video stanno <em>arrivando</em>", later: "Stiamo ancora scegliendo i momenti migliori. Riaprite questo stesso link un po’ più tardi.",
       bad: "Questo link non è <em>completo</em>", again: "Riapritelo dal nostro messaggio o scriveteci.", oops: "I video non si sono <em>aperti</em>", retry: "Riprova", help: "Scriveteci su WhatsApp" }
   };
   var d = document, q = new URLSearchParams(location.search), t = q.get("t") || (location.search.match(/^\?([2-9a-hjkmnp-z]{6})(?![^&=])/) || [])[1] || "";
   var lang = (q.get("lang") || navigator.language || "en").slice(0, 2).toLowerCase(), w = W[lang] || W.en;
   d.documentElement.lang = W[lang] ? lang : "en";
-  var api = window.CHIFBAY_API + "/v1/trip-videos?t=" + t, key = "cb-went-" + t, trip = null, miss = null, round = 0;
+  var api = window.CHIFBAY_API + "/v1/trip-videos?t=" + t, key = "cb-went-" + t, trip = null, round = 0, since = 0, told = Promise.resolve(), shown = "";
   var kept = {}, store = { get: function (k) { if (k in kept) return kept[k]; try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } },
     set: function (k, v) { kept[k] = v; try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} } };
   function phone() { // a number made here, so that one review opens one phone
@@ -147,23 +168,24 @@ h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
     return id;
   }
   var $ = function (id) { return d.getElementById(id); };
-  var star = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9z"/></svg>';
   var chat = '<a class="alt" href="https://wa.me/351937200320">' + w.help + "</a>";
 
   // The way to the videos: a rating for Chifbay, back here, a rating for Re:solve (Theo looks after the booking and the messages
   // himself), back here, the videos. Remembered on this phone: each person of the group is asked once.
   // « done » = the person went to Google and came back. The server then looks on Google for the two reviews (trip-reviews.js).
-  var steps = [{ key: key, name: "Chifbay", to: "/maps", app: "0xc6061b15ca7432d:0x9bf0aed7b5ddaecc", form: "ChIJLUOnXLFhYAwRzK7dtdeu8Js", title: w.ask, text: w.hope, rate: w.rate, count: w.one },
-    { key: key + "-2", name: "Re:solve", to: "/maps/resolve/", app: "0x4643b6840003d93d:0xe3cb058618fcd120", form: "ChIJPdkDAIS2Q0YRINH8GIYFy-M", title: w.last, text: w.lastText, rate: w.lastRate, count: w.two }];
+  var steps = [{ key: key, name: "Chifbay", to: "/maps", app: "0xc6061b15ca7432d:0x9bf0aed7b5ddaecc", form: "ChIJLUOnXLFhYAwRzK7dtdeu8Js", logo: "/assets/videos/chifbay.webp" },
+    { key: key + "-2", name: "Re:solve", to: "/maps/resolve/", app: "0x4643b6840003d93d:0xe3cb058618fcd120", form: "ChIJPdkDAIS2Q0YRINH8GIYFy-M", logo: "/assets/videos/resolve.svg" }];
   function done(step, set) { if (set) store.set(step.key, "1"); return !!store.get(step.key); }
-  function next() { return miss || steps.filter(function (x) { return !done(x); })[0]; }
+  function seen(step, set) { if (set !== undefined) store.set(step.key + "-ok", set ? "1" : ""); return !!store.get(step.key + "-ok"); }
   function send(how, more) { return fetch(api, { method: "POST", body: JSON.stringify(Object.assign({ how: how, phone: phone() }, more)), keepalive: true }); }
   function went(step) { store.set(step.key + "-at", String(Date.now())); send("google", { step: steps.indexOf(step) }).catch(function () {}); }
   function returned() { // tells when the person was last back from Google: their review was posted before that
-    var step = steps.filter(function (x) { return done(x); }).pop(), at = step && +store.get(step.key + "-at");
-    if (at && !store.get(key + "-seen")) send("back", { step: steps.indexOf(step), ago: Date.now() - at }).catch(function () {});
+    var at = 0, step = null;
+    steps.forEach(function (x) { var when = +store.get(x.key + "-at"); if (done(x) && !seen(x) && when > at) { at = when; step = x; } });
+    since = Date.now();
+    if (step) told = send("back", { step: steps.indexOf(step), ago: Date.now() - at }).catch(function () {});
   }
-  function say(title, inside) { $("h").innerHTML = title; $("do").innerHTML = inside; }
+  function say(title, inside) { shown = title + inside; $("h").innerHTML = title; $("do").innerHTML = inside; }
 
   function leave(to) { // the rating page brings the person back here
     try { sessionStorage.removeItem("cb-gone"); sessionStorage.setItem("cb-back", "/v?" + (t.length > 6 ? "t=" : "") + t); } catch (x) {}
@@ -188,7 +210,7 @@ h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
     var i = was.slice(-1), step = steps[i];
     if (!was || !step) return;
     if (was.length > 1) { done(step, true); return; } // « gone »: the phone had closed this page meanwhile
-    function back() { if (!step) return; keep(""); done(step, true); step = null; miss = null; returned(); if (trip) draw(); }
+    function back() { if (!step) return; keep(""); done(step, true); step = null; returned(); if (trip) draw(); }
     d.addEventListener("visibilitychange", function () { if (d.hidden) { if (!moving) { left = true; keep("gone" + i); } } else if (left) back(); });
     addEventListener("pagehide", function () { moving = true; });
     addEventListener("blur", function () { left = true; });
@@ -199,7 +221,7 @@ h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
     }, 2200);
   }
   function toGoogle(e) {
-    var step = next();
+    var step = steps[this.getAttribute("data-rate")];
     if (iphone) {
       went(step);
       keep(String(steps.indexOf(step)));
@@ -207,7 +229,7 @@ h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
       return;
     }
     if (!android) e.preventDefault();
-    went(step); done(step, true); miss = null;
+    went(step); done(step, true);
     if (android) { // the next step shows when the person is back
       d.addEventListener("visibilitychange", function see() { if (!d.hidden) { d.removeEventListener("visibilitychange", see); returned(); draw(); } });
       return;
@@ -219,26 +241,30 @@ h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
   var thumb = function (f, size) { return "https://drive.google.com/thumbnail?id=" + encodeURIComponent(f.id) + "&sz=w" + size; };
   var clock = function (n) { return Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0"); };
 
-  // The films and photos of the trip, asked only after the rating.
-  function gallery() {
-    var me = ++round, seen = store.get(key + "-seen");
-    if (trip.free || seen) { d.querySelector("main").className = "has"; say(w.enjoy, ""); }
-    else { d.querySelector("main").className = "ask"; $("day").textContent = w.lookText; say(w.look, ""); }
-    ask(me, 0);
-  }
-  // Google shows a new review after a moment: asked again every 2.5 s for 45 s, then the person can check again or post it.
-  function ask(me, n) {
-    send("list", { before: !!(store.get("cb-rated-" + t) && store.get("cb-rated-" + t + "-2")) }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (r) {
+  // Google shows a new review after a moment: asked every 2.5 s for 45 s, then every 10 s while the page is open (15 minutes).
+  function check(me) {
+    told.then(function () { return send("list", { before: !!(store.get("cb-rated-" + t) && store.get("cb-rated-" + t + "-2")) }); }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (r) {
       if (me !== round) return;
-      if (r.missing) {
-        store.set(key + "-seen", "");
-        r.never.forEach(function (i) { store.set(steps[i].key, ""); }); // this button was never touched on this phone
-        if (r.never.length) return draw();
-        if (n < 18) { setTimeout(function () { if (me === round) ask(me, n + 1); }, 2500); return; }
-        miss = steps[r.missing[0]];
-        return draw();
+      var was = steps.filter(function (x) { return seen(x); }).length;
+      steps.forEach(function (x, i) { seen(x, !r.missing || r.missing.indexOf(i) < 0); });
+      if (!r.missing) { // both are there: the two green checks for a moment, then the videos
+        if (was === 2 || trip.free) return gallery(r.files);
+        draw(true);
+        me = round;
+        return setTimeout(function () { if (me === round) gallery(r.files); }, 1500);
       }
-      store.set(key + "-seen", "1"); d.querySelector("main").className = "has"; day();
+      r.never.forEach(function (i) { store.set(steps[i].key, ""); }); // this button was never touched on this phone
+      draw(true);
+      me = round;
+      var age = Date.now() - since;
+      if (age < 9e5 && steps.some(function (x) { return done(x) && !seen(x); })) setTimeout(function () { if (me === round) check(me); }, age < 45000 ? 2500 : 10000);
+    }).catch(function () { if (me === round) broken(); });
+  }
+  // The films and photos of the trip.
+  function gallery(files) {
+      if (!files.length) { trip.ready = false; return draw(true); }
+      var r = { files: files };
+      d.querySelector("main").className = "has"; day();
       var count = { video: 0, photo: 0 }, html = { video: "", photo: "" };
       r.files.forEach(function (f) { count[f.kind]++; });
       r.files.forEach(function (f, i) {
@@ -251,7 +277,6 @@ h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
         b.onclick = function () { view(r.files, +b.getAttribute("data-i")); };
         b.firstChild.onerror = function () { this.remove(); }; // a film sent a minute ago has no picture yet
       });
-    }).catch(broken);
   }
   function view(files, i) {
     var box = $("box"), f = files[i], film = f.kind === "video";
@@ -269,18 +294,23 @@ h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
   function day() {
     $("day").textContent = w.day + new Date(trip.day + "T12:00:00Z").toLocaleDateString(d.documentElement.lang === "en" ? "en-GB" : d.documentElement.lang, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
   }
-  function draw() {
-    round++; day();
-    var step = trip.free ? null : next(), ask = step ? '<a class="stars" href="' + link(step) + '" data-rate aria-label="' + step.rate + '">' + star + star + star + star + star + '</a><a class="go" href="' + link(step) + '" data-rate>' + step.rate + "</a>" : "";
-    if (!trip.ready) say(w.soon, ask + '<p class="note">' + w.later + "</p>");
-    else if (!step) gallery();
-    else {
-      d.querySelector("main").className = "ask";
-      $("day").textContent = miss ? w.missText : step.text;
-      say(miss ? w.miss.replace("{n}", step.name) : step.title, ask + (miss ? '<button class="alt" type="button" id="check">' + w.check + "</button>" + chat : '<p class="note">' + step.count + w.then + "</p>"));
-      if (miss) $("check").onclick = function () { miss = null; returned(); draw(); };
-    }
+  var tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M6.8 12.4l3.5 3.5 7-7.4" fill="none" stroke="var(--tick)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function card(step, i) {
+    var ok = seen(step), wait = !ok && done(step), late = wait && Date.now() - since > 45000, tag = ok ? "div" : "a";
+    return "<" + tag + ' class="card c' + i + '"' + (ok ? "" : ' href="' + link(step) + '" data-rate="' + i + '"') + "><small>" + w.step.replace("{n}", i + 1) + '</small><img src="' + step.logo + '" alt="' + step.name + '"><p>' + w["c" + i] + "</p>" +
+      (ok ? '<b class="ok">' + tick + w.ok + "</b>" : late ? "<b>" + w.late + "</b>" : wait ? '<b class="wait"><i></i>' + w.wait + "</b>" : "<b>" + w.leave + "</b>") + "</" + tag + ">";
+  }
+  function draw(fresh) { // fresh = the server has just answered
+    var me = ++round, n = steps.filter(function (x) { return seen(x); }).length, all = trip.free || n === 2, late = Date.now() - since > 45000 && steps.some(function (x) { return done(x) && !seen(x); });
+    day();
+    if (all && !trip.ready) { d.querySelector("main").className = ""; return say(w.soon, '<p class="note">' + w.later + "</p>"); }
+    if (all && !fresh) { d.querySelector("main").className = "has"; say(w.enjoy, ""); return check(me); }
+    d.querySelector("main").className = "ask";
+    $("day").textContent = n === 2 ? w.thanks : late ? w.lateText : !trip.ready ? w.later : n ? w.two : w.hope;
+    var title = n === 2 ? w.enjoy : !trip.ready ? w.soon : n ? w.last : w.ask, inside = '<div class="cards">' + steps.map(card).join("") + "</div>" + (late ? chat : "");
+    if (shown !== title + inside) say(title, inside); // nothing new: the page stays still
     d.querySelectorAll("[data-rate]").forEach(function (a) { a.onclick = toGoogle; });
+    if (!fresh && steps.some(function (x) { return done(x); })) check(me);
   }
   function load() {
     if (!t) return say(w.bad, '<p class="note">' + w.again + "</p>" + chat);
