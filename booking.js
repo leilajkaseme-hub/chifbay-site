@@ -1086,6 +1086,22 @@
     }
   }
 
+  /* "How did you find us?": one optional list under the last field, because many
+     apps hide where a visitor comes from. Built here, so the four booking pages
+     share it. The keys are the ones booking-origin.js knows. */
+  var FOUND = ["google", "maps", "ai", "instagram", "social", "friend", "hotel", "marina", "other"];
+  function renderFound() {
+    var fields = $("#bkform .bkfields");
+    if (!fields || $("#bkfound")) return;
+    var box = document.createElement("div");
+    box.className = "bkfield wide";
+    box.innerHTML = '<label for="bkfound">' + esc(t("found.ask")) + '</label><select id="bkfound" name="found"><option value="">' +
+      esc(t("found.pick")) + "</option>" + FOUND.map(function (k) {
+        return '<option value="' + k + '">' + esc(t("found." + k)) + "</option>";
+      }).join("") + "</select>";
+    fields.appendChild(box);
+  }
+
   /** "+351 912345678" — what actually gets sent as the phone number. */
   function fullPhone() {
     var cc = $("#bkcc"), num = $("#bkphone");
@@ -1200,6 +1216,8 @@
         // the language the page is shown in, so the booking and review emails
         // reach the guest in it (the server falls back to English)
         lang: locale(),
+        // the guest's own answer to "How did you find us?", empty if they skipped it
+        found: $("#bkfound") ? $("#bkfound").value : "",
         // Where this guest came from, so a booking can be tied to the partner
         // who sent it. Wrapped because attribution must never be able to stop
         // a payment: if track.js is blocked this is simply absent.
@@ -1334,6 +1352,7 @@
         g.value = String(Math.min(2, cat.maxGuests));
 
         renderCountryCodes();
+        renderFound();
 
         // The picker can render with just EUR immediately; refreshPrices()
         // upgrades every price on screen in place once the real rates land,
