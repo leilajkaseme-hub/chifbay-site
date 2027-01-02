@@ -81,12 +81,12 @@ a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
   var app = intent(form.replace('/writereview?', '/writereview/mobile?'),
     'package=com.google.android.apps.maps;S.browser_fallback_url=' + encodeURIComponent(form) + ';');
 
-  // Sent here by chifbay.com/videos: back there by itself when the person leaves the app (also if the phone had closed this page
+  // Sent here by chifbay.com/v: back there by itself when the person leaves the app (also if the phone had closed this page
   // meanwhile). For anybody else nothing changes.
   var back = '', moving = false; // moving = this page leaves by itself, not the person
   var gone = function () { if (back) sessionStorage.setItem('cb-gone', '1'); };
   try { back = sessionStorage.getItem('cb-back') || ''; } catch (e) {}
-  if (!/^\/videos\?t=[0-9a-f]{20}$/.test(back)) back = '';
+  if (!/^\/v\?([2-9a-hjkmnp-z]{6}|t=[0-9a-f]{20})$/.test(back)) back = '';
   if (back) {
     var goBack = function () { sessionStorage.removeItem('cb-back'); sessionStorage.removeItem('cb-gone'); location.replace(back); };
     if (sessionStorage.getItem('cb-gone')) { goBack(); return; }
