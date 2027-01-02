@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rate Re:solve on Google</title>
+<meta name="description" content="How was your booking? Leave a rating for Re:solve.">
+<meta name="robots" content="noindex,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rate Re:solve on Google">
+<meta property="og:description" content="How was your booking? Leave a rating for Re:solve.">
+<meta property="og:url" content="https://chifbay.com/maps/resolve">
+<meta property="og:image" content="https://chifbay.com/assets/serp/chifbay-coast.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon-32.png">
+<style>@font-face{font-family:"Satoshi";src:url("/assets/fonts/satoshi-500.woff2") format("woff2");font-weight:100 599;font-display:swap}@font-face{font-family:"Satoshi";src:url("/assets/fonts/satoshi-700.woff2") format("woff2");font-weight:600 799;font-display:swap}@font-face{font-family:"Satoshi";src:url("/assets/fonts/satoshi-900.woff2") format("woff2");font-weight:800 900;font-display:swap}:root{--ground:#000;--ink:#fff;--soft:#a0a0a0;--line:rgba(255,255,255,.28);--button:#fff;--on:#000;--mark:#3b3bff;--round:999px;--big:clamp(52px,17vw,76px);--heavy:900;--face:"Satoshi",system-ui,-apple-system,sans-serif}*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip}
+body{min-height:100vh;min-height:100svh;background:var(--ground);color:var(--ink);font-family:var(--face);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+main{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;max-width:520px;margin:0 auto}
+img{display:block;max-width:100%}
+.photo{width:100%;height:44vh;height:44svh;object-fit:cover}
+.text{flex:1;display:flex;flex-direction:column;padding:28px 20px max(24px,env(safe-area-inset-bottom))}
+.logo{width:132px;height:auto}
+.word{font-weight:900;font-size:24px;letter-spacing:-.03em}
+.word i{font-style:normal;color:var(--mark)}
+h1{margin:24px 0 0;font-size:var(--big);line-height:1.05;letter-spacing:-.03em;font-weight:var(--heavy);overflow-wrap:break-word}
+p{margin:8px 0 0;color:var(--soft)}
+.go{display:grid;gap:12px;margin-top:auto;padding-top:32px}
+.go a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 20px;border-radius:var(--round);font-weight:700;text-decoration:none;color:var(--ink);border:1px solid var(--line)}
+.go a:first-child{background:var(--button);color:var(--on);border-color:var(--button)}
+.go a:active{opacity:.8}
+.apple{display:none!important}
+.ios .apple{display:flex!important}
+a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+.two{display:grid;gap:24px;margin-top:24px}
+.two a{display:block;color:inherit;text-decoration:none}
+.two img{width:100%;height:23vh;height:23svh;object-fit:cover;border-radius:var(--round)}
+.two strong{display:block;margin-top:12px;font-size:20px;line-height:1.25}
+.two span{color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<div class="text">
+<div class="word" role="img" aria-label="Re:solve">Re<i>:</i>solve</div>
+<h1 data-w="1">Leave a review</h1>
+<div class="go">
+<a data-rate href="https://search.google.com/local/writereview?placeid=ChIJPdkDAIS2Q0YRINH8GIYFy-M&amp;source=g.page.m.ia._&amp;laa=nmx-review-solicitation-ia2" data-app="https://www.google.com/maps/place//data=!4m3!3m2!1s0x4643b6840003d93d:0xe3cb058618fcd120!12e1" data-w="2">Rate us on Google</a>
+</div>
+</div>
+</main>
+<script>/* Opens Google's rating form (stars + comment) at once. Never the profile. Theo, 1 Jan 2027.
+   Android: the Google Maps app has its own address for the form, /local/writereview/mobile (read in the app's manifest). It is a
+   404 on the web, so the link always names the app and gives the web form as the spare page: app, else browser.
+   Address typed by hand in Chrome: Chrome goes to the spare page (the form in the browser) even when the app is there.
+   iPhone: data-app = Google's "write a review" link (maps/place//data=...!12e1), the only one the app accepts (Theo's order,
+   1 Jan 2027). Two tries, same trick as open.js: 10 ms after the link the page loads itself again (?1, ?2), which stops Google's
+   web page but not the app. A new address each time (the clock): GitHub lets Safari keep the page 10 minutes, and a page read from
+   memory comes so fast that the app sometimes did not open (seen on the iPhone 12, chifbay.com only). Still on the screen after that = no Google Maps: the form in the browser.
+   Inside Instagram, Facebook...: Google refuses the sign-in there, so the page first asks for the app or the phone's real browser. */
+(function () {
+  var d = document, ua = navigator.userAgent, button = d.querySelector('a[data-rate]'), form = button.href;
+  var words = {
+    fr: ['Notez votre sortie', 'Laissez un avis', 'Donner une note sur Google'],
+    pt: ['Avalie o seu passeio', 'Deixe a sua avaliação', 'Avaliar no Google'],
+    es: ['Valore su paseo', 'Deje su reseña', 'Valorar en Google'],
+    de: ['Bewerten Sie Ihre Tour', 'Bewertung abgeben', 'Auf Google bewerten'],
+    it: ['Valuta la tua gita', 'Lascia una recensione', 'Valuta su Google']
+  }, lang = (navigator.language || 'en').slice(0, 2);
+  if (words[lang]) {
+    d.documentElement.lang = lang;
+    d.querySelectorAll('[data-w]').forEach(function (e) { e.textContent = words[lang][+e.getAttribute('data-w')]; });
+  }
+
+  var android = /Android/.test(ua), inApp = /; wv\)/.test(ua), iphoneInApp = /iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua);
+
+  function intent(link, more) {
+    return link.replace(/^https/, 'intent') + '#Intent;scheme=https;action=android.intent.action.VIEW;' + more + 'end';
+  }
+  var app = intent(form.replace('/writereview?', '/writereview/mobile?'),
+    'package=com.google.android.apps.maps;S.browser_fallback_url=' + encodeURIComponent(form) + ';');
+
+  // Sent here by chifbay.com/v: back there by itself when the person leaves the app (also if the phone had closed this page
+  // meanwhile). For anybody else nothing changes.
+  var back = '', moving = false; // moving = this page leaves by itself, not the person
+  var gone = function () { if (back) sessionStorage.setItem('cb-gone', '1'); };
+  try { back = sessionStorage.getItem('cb-back') || ''; } catch (e) {}
+  if (!/^\/v\?([2-9a-hjkmnp-z]{6}|t=[0-9a-f]{20})$/.test(back)) back = '';
+  if (back) {
+    var goBack = function () { sessionStorage.removeItem('cb-back'); sessionStorage.removeItem('cb-gone'); location.replace(back); };
+    if (sessionStorage.getItem('cb-gone')) { goBack(); return; }
+    d.addEventListener('visibilitychange', function () {
+      if (d.hidden) { if (!moving) gone(); } else if (sessionStorage.getItem('cb-gone')) goBack();
+    });
+    addEventListener('pagehide', function () { moving = true; });
+    addEventListener('pageshow', function (e) { moving = false; if (e.persisted && sessionStorage.getItem('cb-gone')) goBack(); });
+  }
+
+  if (android && !inApp) { button.href = app; location.href = app; return; }
+  var iphone = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (!android && !iphone) { location.replace(form); return; }
+
+  var left = false, step = location.search.slice(0, 2);
+  d.addEventListener('visibilitychange', function () { if (d.hidden) left = true; });
+  if (iphone && !iphoneInApp) {
+    var tryApp = function (next) {
+      moving = true;
+      location.replace(button.getAttribute('data-app'));
+      setTimeout(function () { location.replace(location.pathname + next + '&' + Date.now()); }, 10);
+    };
+    button.addEventListener('click', function (e) { e.preventDefault(); tryApp('?1'); });
+    if (step !== '?1' && step !== '?2') { tryApp('?1'); return; }
+    history.replaceState(null, '', location.pathname); // a reload starts again from the beginning
+    addEventListener('blur', function () { left = true; });
+    addEventListener('pagehide', function () { left = true; });
+    setTimeout(function () {
+      if (left || d.hidden) return;
+      if (step === '?1') tryApp('?2'); else { gone(); location.href = form; }
+    }, step === '?1' ? 1000 : 1500);
+    return;
+  }
+
+  function ask(link) { // in a hidden frame: an app that refuses the link shows its error there, not on the page
+    var frame = d.createElement('iframe');
+    frame.hidden = true;
+    frame.src = link;
+    d.body.appendChild(frame);
+  }
+  if (android) {
+    ask(app);
+    setTimeout(function () { if (!left) ask(intent(form, '')); }, 900);
+  } else location.href = 'x-safari-' + location.href; // Safari opens this page again, and there the app can open
+  setTimeout(function () { if (!left) location.replace(form); }, android ? 2200 : 1500);
+})();
+</script>
+</body>
+</html>

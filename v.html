@@ -25,7 +25,7 @@
 @font-face{font-family:"Satoshi";src:url("/assets/fonts/satoshi-700.woff2") format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Satoshi";src:url("/assets/fonts/satoshi-900.woff2") format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url("/assets/fonts/instrument-serif-italic.woff2") format("woff2");font-style:italic;font-display:swap}
-:root{--sea:#01213c;--deep:#0a3152;--ink:#fff;--soft:#b9cbda;--on-white:#01213c;--sans:"Satoshi",system-ui,-apple-system,"Segoe UI",sans-serif;--it:"Instrument Serif",Georgia,serif}
+:root{--colon:#6464ff;--sea:#01213c;--deep:#0a3152;--ink:#fff;--soft:#b9cbda;--on-white:#01213c;--sans:"Satoshi",system-ui,-apple-system,"Segoe UI",sans-serif;--it:"Instrument Serif",Georgia,serif}
 *{box-sizing:border-box;margin:0}
 html,body{overflow-x:clip;background:var(--sea)}
 body{color:var(--ink);font:500 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
@@ -48,6 +48,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 .go:focus-visible{border-radius:999px}
 .ask h1{font-size:clamp(28px,8.8vw,48px);line-height:1.02;max-width:none}
 .ask .day{color:var(--ink)}
+/* the second review, for Re:solve: never in the way of the videos */
+.re{width:100%;max-width:560px;padding:18px 18px 20px;border-radius:20px;background:#000;display:grid;gap:4px;justify-items:center;text-align:center}
+.re strong{font-weight:900;font-size:22px;line-height:1.15;letter-spacing:-.025em}
+.re b{color:var(--ink)}.re i{font-style:normal;color:var(--colon)}
+.re p{color:#b4b4b4;font-size:16px;line-height:1.4;text-wrap:balance}
+.re .stars{margin-top:12px}.re .stars svg{width:38px;height:38px;filter:none}
 /* the videos */
 main.has{justify-content:flex-start}
 .has .boat{display:none}
@@ -104,22 +110,28 @@ h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
 <script>
 (function () {
   var W = {
-    en: { ask: "Leave a review,<br>then watch your <em>videos</em>", hope: "Hope you enjoyed it, please let us know!", day: "Boat trip of ", rate: "Leave a Google review", then: "Then come back to this page.",
+    en: { two: "And how was your booking?", twoText: "Re:solve took care of it, and of your messages. The stars are enough.", twoRate: "Rate Re:solve on Google",
+      ask: "Leave a review,<br>then watch your <em>videos</em>", hope: "Hope you enjoyed it, please let us know!", day: "Boat trip of ", rate: "Leave a Google review", then: "Then come back to this page.",
       enjoy: "Enjoy your <em>videos</em>", tap: "Tap a video to watch it or to save it on your phone.", save: "Save on my phone", close: "Close", prev: "Previous", next: "Next", video: "Video", photo: "Photo", soon: "Your videos are <em>coming</em>", later: "We are still choosing the best moments. Open this same link again a little later.",
       bad: "This link is not <em>complete</em>", again: "Open it again from our message, or write to us.", oops: "The videos did not <em>load</em>", retry: "Try again", help: "Write to us on WhatsApp" },
-    fr: { ask: "Laissez un avis<br>et regardez vos <em>vidéos</em>", hope: "On espère que ça vous a plu, dites-le-nous !", day: "Sortie en bateau du ", rate: "Laisser un avis Google", then: "Puis revenez sur cette page.",
+    fr: { two: "Et votre réservation ?", twoText: "Re:solve s’en est occupé, et de vos messages aussi. Les étoiles suffisent.", twoRate: "Noter Re:solve sur Google",
+      ask: "Laissez un avis<br>et regardez vos <em>vidéos</em>", hope: "On espère que ça vous a plu, dites-le-nous !", day: "Sortie en bateau du ", rate: "Laisser un avis Google", then: "Puis revenez sur cette page.",
       enjoy: "Voici vos <em>vidéos</em>", tap: "Touchez une vidéo pour la regarder ou la garder sur votre téléphone.", save: "Garder sur mon téléphone", close: "Fermer", prev: "Précédente", next: "Suivante", video: "Vidéo", photo: "Photo", soon: "Vos vidéos <em>arrivent</em>", later: "Nous choisissons encore les meilleurs moments. Rouvrez ce même lien un peu plus tard.",
       bad: "Ce lien n’est pas <em>complet</em>", again: "Rouvrez-le depuis notre message, ou écrivez-nous.", oops: "Les vidéos n’ont pas <em>chargé</em>", retry: "Réessayer", help: "Nous écrire sur WhatsApp" },
-    pt: { ask: "Deixe uma avaliação,<br>depois veja os <em>vídeos</em>", hope: "Esperamos que tenha gostado, conte-nos!", day: "Passeio de barco de ", rate: "Deixar avaliação no Google", then: "Depois volte a esta página.",
+    pt: { two: "E como correu a reserva?", twoText: "A Re:solve tratou dela e das suas mensagens. Bastam as estrelas.", twoRate: "Avaliar a Re:solve no Google",
+      ask: "Deixe uma avaliação,<br>depois veja os <em>vídeos</em>", hope: "Esperamos que tenha gostado, conte-nos!", day: "Passeio de barco de ", rate: "Deixar avaliação no Google", then: "Depois volte a esta página.",
       enjoy: "Aqui estão os seus <em>vídeos</em>", tap: "Toque num vídeo para o ver ou guardar no telemóvel.", save: "Guardar no telemóvel", close: "Fechar", prev: "Anterior", next: "Seguinte", video: "Vídeo", photo: "Fotografia", soon: "Os seus vídeos estão a <em>chegar</em>", later: "Ainda estamos a escolher os melhores momentos. Volte a abrir esta ligação um pouco mais tarde.",
       bad: "Esta ligação não está <em>completa</em>", again: "Abra-a de novo a partir da nossa mensagem ou escreva-nos.", oops: "Os vídeos não <em>abriram</em>", retry: "Tentar de novo", help: "Escrever-nos no WhatsApp" },
-    es: { ask: "Deje una reseña<br>y vea sus <em>vídeos</em>", hope: "Esperamos que le haya gustado. ¡Díganos!", day: "Paseo en barco del ", rate: "Dejar una reseña en Google", then: "Después vuelva a esta página.",
+    es: { two: "¿Y qué tal la reserva?", twoText: "Re:solve se ocupó de ella y de sus mensajes. Con las estrellas basta.", twoRate: "Valorar a Re:solve en Google",
+      ask: "Deje una reseña<br>y vea sus <em>vídeos</em>", hope: "Esperamos que le haya gustado. ¡Díganos!", day: "Paseo en barco del ", rate: "Dejar una reseña en Google", then: "Después vuelva a esta página.",
       enjoy: "Aquí están sus <em>vídeos</em>", tap: "Toque un vídeo para verlo o guardarlo en su teléfono.", save: "Guardar en mi teléfono", close: "Cerrar", prev: "Anterior", next: "Siguiente", video: "Vídeo", photo: "Foto", soon: "Sus vídeos están en <em>camino</em>", later: "Aún estamos eligiendo los mejores momentos. Vuelva a abrir este mismo enlace un poco más tarde.",
       bad: "Este enlace no está <em>completo</em>", again: "Ábralo otra vez desde nuestro mensaje o escríbanos.", oops: "Los vídeos no se han <em>abierto</em>", retry: "Intentar de nuevo", help: "Escribirnos por WhatsApp" },
-    de: { ask: "Erst bewerten,<br>dann <em>Videos</em> ansehen", hope: "Hat es Ihnen gefallen? Sagen Sie es uns!", day: "Bootstour am ", rate: "Auf Google bewerten", then: "Kommen Sie danach auf diese Seite zurück.",
+    de: { two: "Und wie war die Buchung?", twoText: "Darum und um Ihre Nachrichten hat sich Re:solve gekümmert. Die Sterne genügen.", twoRate: "Re:solve auf Google bewerten",
+      ask: "Erst bewerten,<br>dann <em>Videos</em> ansehen", hope: "Hat es Ihnen gefallen? Sagen Sie es uns!", day: "Bootstour am ", rate: "Auf Google bewerten", then: "Kommen Sie danach auf diese Seite zurück.",
       enjoy: "Hier sind Ihre <em>Videos</em>", tap: "Tippen Sie auf ein Video, um es anzusehen oder auf dem Handy zu speichern.", save: "Auf dem Handy speichern", close: "Schließen", prev: "Zurück", next: "Weiter", video: "Video", photo: "Foto", soon: "Ihre Videos kommen <em>bald</em>", later: "Wir suchen noch die besten Momente aus. Öffnen Sie diesen Link etwas später noch einmal.",
       bad: "Dieser Link ist nicht <em>vollständig</em>", again: "Öffnen Sie ihn noch einmal aus unserer Nachricht oder schreiben Sie uns.", oops: "Die Videos wurden nicht <em>geladen</em>", retry: "Noch einmal versuchen", help: "Uns auf WhatsApp schreiben" },
-    it: { ask: "Recensiteci,<br>poi guardate i <em>video</em>", hope: "Speriamo vi sia piaciuto, ditecelo!", day: "Gita in barca di ", rate: "Recensiteci su Google", then: "Poi tornate su questa pagina.",
+    it: { two: "E la prenotazione?", twoText: "Se n’è occupata Re:solve, e anche dei vostri messaggi. Bastano le stelle.", twoRate: "Recensire Re:solve su Google",
+      ask: "Recensiteci,<br>poi guardate i <em>video</em>", hope: "Speriamo vi sia piaciuto, ditecelo!", day: "Gita in barca di ", rate: "Recensiteci su Google", then: "Poi tornate su questa pagina.",
       enjoy: "Ecco i vostri <em>video</em>", tap: "Toccate un video per guardarlo o salvarlo sul telefono.", save: "Salva sul telefono", close: "Chiudi", prev: "Precedente", next: "Successivo", video: "Video", photo: "Foto", soon: "I vostri video stanno <em>arrivando</em>", later: "Stiamo ancora scegliendo i momenti migliori. Riaprite questo stesso link un po’ più tardi.",
       bad: "Questo link non è <em>completo</em>", again: "Riapritelo dal nostro messaggio o scriveteci.", oops: "I video non si sono <em>aperti</em>", retry: "Riprova", help: "Scriveteci su WhatsApp" }
   };
@@ -137,11 +149,22 @@ h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
   function send(how) { return fetch(api, { method: "POST", body: JSON.stringify({ how: how }), keepalive: true }); }
   function say(title, inside) { $("h").innerHTML = title; $("do").innerHTML = inside; }
 
+  // The second review (Re:solve): only a test for now, seen with &re=1 in the link. Asked once per phone.
+  var second = { key: "cb-rated2-" + t, on: false };
+  try { if (q.has("re")) sessionStorage.setItem("cb-re", "1"); second.on = !!sessionStorage.getItem("cb-re") && !localStorage.getItem(second.key); } catch (e) {}
+  function toResolve(e) {
+    e.preventDefault();
+    try { localStorage.setItem(second.key, "1"); } catch (x) {}
+    leave("/maps/resolve/");
+  }
+  function leave(to) { // the rating page brings the person back here
+    try { sessionStorage.removeItem("cb-gone"); sessionStorage.setItem("cb-back", "/v?" + (t.length > 6 ? "t=" : "") + t); } catch (x) {}
+    location.href = to;
+  }
   function toGoogle(e) {
     e.preventDefault();
     memory = true; rated(true); send("google").catch(function () {});
-    try { sessionStorage.removeItem("cb-gone"); sessionStorage.setItem("cb-back", "/v?" + (t.length > 6 ? "t=" : "") + t); } catch (x) {}
-    location.href = "/maps";
+    leave("/maps");
   }
   var play = '<svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="31" fill="#fff"/><path d="M25 20.5v21l17-10.5z" fill="#01213c"/></svg>';
   var line = function (path) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>'; };
@@ -160,7 +183,9 @@ h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
         html[f.kind] += '<button class="tile' + (film && ratio >= 1 ? " wide" : "") + (film && count.video === 1 ? " alone" : "") + '" type="button" data-i="' + i + '" style="--r:' + ratio.toFixed(4) + '" aria-label="' + (film ? w.video : w.photo) + " " + (film ? i + 1 : i + 1 - count.video) + '">' +
           '<img src="' + thumb(f, film ? 1000 : 500) + '" alt="" loading="' + (i < 4 ? "eager" : "lazy") + '">' + (film ? play + (f.seconds ? "<span>" + clock(f.seconds) + "</span>" : "") : "") + "</button>";
       });
-      say(w.enjoy, '<p class="note">' + w.tap + "</p>" + (count.video ? '<div class="films">' + html.video + "</div>" : "") + (count.photo ? '<div class="photos">' + html.photo + "</div>" : ""));
+      var resolve = w.twoText.replace("Re:solve", "<b>Re<i>:</i>solve</b>");
+      say(w.enjoy, (second.on ? '<div class="re"><strong>' + w.two + "</strong><p>" + resolve + '</p><a class="stars" id="re" href="/maps/resolve/" aria-label="' + w.twoRate + '">' + star + star + star + star + star + "</a></div>" : "") + '<p class="note">' + w.tap + "</p>" + (count.video ? '<div class="films">' + html.video + "</div>" : "") + (count.photo ? '<div class="photos">' + html.photo + "</div>" : ""));
+      if ($("re")) $("re").onclick = toResolve;
       d.querySelectorAll(".tile").forEach(function (b) {
         b.onclick = function () { view(r.files, +b.getAttribute("data-i")); };
         b.firstChild.onerror = function () { this.remove(); }; // a film sent a minute ago has no picture yet
