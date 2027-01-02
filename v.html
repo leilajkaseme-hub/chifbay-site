@@ -139,8 +139,8 @@ h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
 
   // The way to the videos: a rating for Chifbay, back here, a rating for Re:solve (Theo looks after the booking and the messages
   // himself), back here, the videos. Remembered on this phone: each person of the group is asked once.
-  var steps = [{ key: key, to: "/maps", title: w.ask, text: w.hope, rate: w.rate, count: w.one },
-    { key: key + "-2", to: "/maps/resolve/", title: w.last, text: w.lastText, rate: w.lastRate, count: w.two }];
+  var steps = [{ key: key, to: "/maps", app: "0xc6061b15ca7432d:0x9bf0aed7b5ddaecc", form: "ChIJLUOnXLFhYAwRzK7dtdeu8Js", title: w.ask, text: w.hope, rate: w.rate, count: w.one },
+    { key: key + "-2", to: "/maps/resolve/", app: "0x4643b6840003d93d:0xe3cb058618fcd120", form: "ChIJPdkDAIS2Q0YRINH8GIYFy-M", title: w.last, text: w.lastText, rate: w.lastRate, count: w.two }];
   function done(step, set) {
     try { if (set) localStorage.setItem(step.key, "1"); return step.memory || !!localStorage.getItem(step.key); } catch (e) { return step.memory; }
   }
@@ -152,8 +152,36 @@ h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
     try { sessionStorage.removeItem("cb-gone"); sessionStorage.setItem("cb-back", "/v?" + (t.length > 6 ? "t=" : "") + t); } catch (x) {}
     location.href = to;
   }
+  // iPhone: the finger itself touches Google's link, so the app opens without « Open this page in Google Maps? » (Safari asks when
+  // a script opens it, and always in a private tab). 10 ms later this page loads itself again: that stops Google's web page, not
+  // the app. Still on the screen after 2.2 s = no Google Maps: the form in the browser. Same idea as automation/maps-links/rate.js.
+  var ua = navigator.userAgent, iphone = (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && /Safari\//.test(ua);
+  function keep(v) { try { if (v) sessionStorage.setItem("cb-try", v); else sessionStorage.removeItem("cb-try"); } catch (e) {} }
+  function link(step) { return iphone ? "https://www.google.com/maps/place//data=!4m3!3m2!1s" + step.app + "!12e1" : step.to; }
+  function watch() {
+    var was = "", step = next(), left = false, moving = false;
+    try { was = sessionStorage.getItem("cb-try") || ""; } catch (e) {}
+    keep("");
+    if (!was || !step) return;
+    if (was === "gone") { done(step, true); return; } // the phone had closed this page meanwhile
+    function back() { if (!step) return; keep(""); step.memory = true; done(step, true); step = null; if (trip) draw(); }
+    d.addEventListener("visibilitychange", function () { if (d.hidden) { if (!moving) { left = true; keep("gone"); } } else if (left) back(); });
+    addEventListener("pagehide", function () { moving = true; });
+    addEventListener("blur", function () { left = true; });
+    setTimeout(function () {
+      if (left || d.hidden || !step) return;
+      var form = step.form; back();
+      location.href = "https://search.google.com/local/writereview?placeid=" + form;
+    }, 2200);
+  }
   function toGoogle(e) {
     var step = next();
+    if (iphone) {
+      if (step === steps[0]) send("google").catch(function () {});
+      keep("1");
+      setTimeout(function () { location.replace(location.pathname + location.search.replace(/&_=\d+/, "") + "&_=" + Date.now()); }, 10);
+      return;
+    }
     e.preventDefault();
     step.memory = true; done(step, true);
     if (step === steps[0]) send("google").catch(function () {});
@@ -198,7 +226,7 @@ h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
 
   function draw() {
     $("day").textContent = w.day + new Date(trip.day + "T12:00:00Z").toLocaleDateString(d.documentElement.lang === "en" ? "en-GB" : d.documentElement.lang, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
-    var step = next(), ask = step ? '<a class="stars" href="' + step.to + '" data-rate aria-label="' + step.rate + '">' + star + star + star + star + star + '</a><a class="go" href="' + step.to + '" data-rate>' + step.rate + "</a>" : "";
+    var step = next(), ask = step ? '<a class="stars" href="' + link(step) + '" data-rate aria-label="' + step.rate + '">' + star + star + star + star + star + '</a><a class="go" href="' + link(step) + '" data-rate>' + step.rate + "</a>" : "";
     if (!trip.ready) say(w.soon, ask + '<p class="note">' + w.later + "</p>");
     else if (!step) gallery();
     else {
@@ -218,6 +246,7 @@ h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
   }
   try { sessionStorage.removeItem("cb-back"); sessionStorage.removeItem("cb-gone"); } catch (e) {}
   addEventListener("pageshow", function (e) { if (e.persisted && trip) draw(); });
+  watch();
   load();
 })();
 </script>
