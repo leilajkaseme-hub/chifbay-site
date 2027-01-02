@@ -105,11 +105,14 @@ PROMPT = """You are checking a video from a small private boat trip in Madeira (
 goes on the company's public Google Maps profile, and writing the short post that goes with it.
 Trip: {when}. Video length: {dur:.1f} s. The video has no sound.
 
-1. "windows": the parts that may be published, as [start, end] in seconds, in order, best moments only, 2 s each at least,
-   {max:.0f} s in total at most. If everything is fine give one window for the whole video. LEAVE OUT every second with:
-   a child or teenager who can be recognised; a skipper or crew member filmed up close; a swimsuit or bare body up close
-   (from far, swimming or jumping, is fine); someone unwell, drunk, or in an awkward position; a phone screen, papers or
-   anything that shows private data; a blurred, very dark or shaky shot; a black screen.
+1. "windows": the parts to publish, as [start, end] in seconds, in order, 1.5 s each at least, {max:.0f} s in total at most.
+   KEEP the life on board: adults laughing, eating, raising a glass, posing, taking photos, diving, jumping, swimming, the food,
+   the boat, the cliffs, the sea. Adults who can be recognised are fine, a guest holding a phone is fine. Keep as much as you
+   can: if nothing below applies, give one window for the whole video.
+   LEAVE OUT only the seconds with: a child or teenager whose face can be seen; a skipper or crew member as the subject, up close
+   (small or behind the guests is fine); a body in a swimsuit as the subject, close or from behind (a dive, a jump or a swim is
+   fine); someone unwell or in an embarrassing position; readable private data (a message, a document); a blurred, very dark or
+   black shot.
 2. "still": one second inside those windows that makes the best single photo (sharp, bright, tells what the trip is),
    with no title, logo or web address written over the picture.
    "focus_y": where its subject is, from 0 (top) to 1 (bottom).

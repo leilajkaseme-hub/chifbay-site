@@ -21,7 +21,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: gbp
+  group: ${{ github.event.inputs.day != '' && github.event.inputs.day != null && format('gbp-trial-{0}', github.run_id) || 'gbp' }}   # a trial touches nothing: it can run beside
   cancel-in-progress: false
 
 defaults:
