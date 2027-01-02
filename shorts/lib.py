@@ -208,6 +208,10 @@ class QuotaGone(RuntimeError):
     """Every model is out of free quota for today: stop and let tomorrow's run continue."""
 
 
+class Busy(RuntimeError):
+    """No model answered now (busy): a later run tries again."""
+
+
 def gemini(parts, *, schema_hint=True, temperature=0.4, media_low=False, models=None, timeout=300, key=None):
     """One generateContent call that returns (parsed JSON, model). A model that is busy (503) or out of its free
     daily quota (429) hands over to the next; without `key`, the next free key is tried when one is spent.
@@ -250,7 +254,7 @@ def gemini(parts, *, schema_hint=True, temperature=0.4, media_low=False, models=
             time.sleep(45 * (attempt + 1))      # busy models: wait, they come back
     if all(key_spent(k, want) for k in ([key] if key else gemini_keys())):
         raise QuotaGone("all Gemini models are out of free quota on every key")
-    raise RuntimeError("no Gemini model answered")
+    raise Busy("no Gemini model answered")
 
 
 # ---- the video store (Cloudflare Worker chifbay-media) -----------------------------------------

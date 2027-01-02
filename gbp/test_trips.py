@@ -31,7 +31,7 @@ ok = "On Saturday afternoon the sea was flat and we stopped below the cliffs for
 eq(t.text_fault(ok, []), "", "good text")
 for bad, why in [("Only €400. ", "a price"), ("Call +351 912 345 678. ", "a phone number"), ("So good! ", "an exclamation mark"), ("Sea — sky. ", "a long dash"),
                  ("A family of four. ", "words about who the guests are"), ("See chifbay.com. ", "a web address"), ("Up to 8 guests. ", "more than 5 guests"), ("#madeira ", "a hashtag"), ("On our Karnic R8S. ", "the model of the boat")]:
-    eq(t.text_fault(bad + ok, []), why, bad)
+    eq(t.text_fault(bad + ok, []).split(" («")[0], why, bad)
 eq(t.text_fault(ok, [ok[:120]]), "the same opening as an older post", "repeated opening")
 eq(t.spoken_day(dt.date(2027, 1, 2), "Afternoon"), "Saturday afternoon", "spoken day")
 print(f"{n} checks ok")

@@ -10,7 +10,8 @@ text, puts the files on the media store and leaves one JSON per post for `node g
   python3 gbp/trips.py --out DIR --day 2026-12-31 --part Morning --local   try one trip, upload nothing, record nothing
 
 Which film: the finished 20 second one first ("20 segundos"). Without it, we wait WAIT_DAYS, then take the best of the others.
-Never posted: a second where a child or a skipper up close can be recognised, a swimsuit up close, a blurred or dark shot.
+Never posted: a child, even from far (checked a second time on the finished film), a skipper up close, a swimsuit as the
+subject, a blurred or dark shot.
 Nothing good left = no post, the reason is written in gbp/ledger.jsonl, and it is tried again only if a new film arrives.
 To keep a trip off Google: put a file or a folder called "NO GOOGLE" in its folder.
 """
@@ -109,7 +110,8 @@ Trip: {when}. Video length: {dur:.1f} s. The video has no sound.
    KEEP the life on board: adults laughing, eating, raising a glass, posing, taking photos, diving, jumping, swimming, the food,
    the boat, the cliffs, the sea. Adults who can be recognised are fine, a guest holding a phone is fine. Keep as much as you
    can: if nothing below applies, give one window for the whole video.
-   LEAVE OUT only the seconds with: a child or teenager whose face can be seen; a skipper or crew member as the subject, up close
+   LEAVE OUT only the seconds with: any child or teenager, even from far, from behind or in
+   the water (if you are not sure of the age, leave it out); a skipper or crew member as the subject, up close
    (small or behind the guests is fine); a body in a swimsuit as the subject, close or from behind (a dive, a jump or a swim is
    fine); someone unwell or in an embarrassing position; readable private data (a message, a document); a blurred, very dark or
    black shot.
@@ -124,7 +126,8 @@ Trip: {when}. Video length: {dur:.1f} s. The video has no sound.
      recent posts.
    - Voice: "we", warm, plain, short sentences, like a small local crew. No hype, no "unforgettable", no "imagine", no question
      as a first line, no hashtag, no emoji, no price, no phone number, no web address, no long dash, no exclamation mark.
-   - Never describe or name the guests (no age, origin, couple, family, look). "Our guests" is enough.
+   - Never describe or name the guests (no age, origin, look). "Our guests" is enough. Never these words: child, kids, family,
+     couple, honeymoon, birthday, teenager, baby.
    - Never promise wildlife or weather. Do not give the make or model of the boat: "our boat".
 6. "why": if no window can be kept, the reason in a few words, else "".
 
@@ -151,8 +154,9 @@ def text_fault(text, recent):
     if not 120 <= len(t) <= 700:
         return f"{len(t)} characters"
     for rx, what in BAD_TEXT:
-        if rx.search(t):
-            return what
+        m = rx.search(t)
+        if m:
+            return f"{what} (« {m[0].strip()} »)"
     start = t[:40].lower()
     return "the same opening as an older post" if any(r[:40].lower() == start for r in recent) else ""
 
@@ -183,21 +187,35 @@ def look(film, when, spoken, recent, tmp):
     prompt = PROMPT.format(when=when, spoken=spoken, dur=info["dur"], max=MAX_LEN, facts=json.dumps(facts, ensure_ascii=False, indent=1),
                            recent="\n".join("- " + r for r in recent[:12]) or "- none")
     video = {"inline_data": {"mime_type": "video/mp4", "data": base64.b64encode(small.read_bytes()).decode()}}
-    note = ""
+    v, model = lib.gemini([video, {"text": prompt}])
+    v = v[0] if isinstance(v, list) and v else v
+    if not isinstance(v, dict):
+        raise lib.Busy("Gemini gave no usable answer")
+    wins = good_windows(v.get("windows"), info["dur"])
+    if not wins:
+        return None, str(v.get("why") or "no part of it can be published")[:200], info
     for _ in range(3):
-        v, model = lib.gemini([video, {"text": prompt + note}])
-        v = v[0] if isinstance(v, list) and v else v
-        if not isinstance(v, dict):
-            continue
-        wins = good_windows(v.get("windows"), info["dur"])
-        if not wins:
-            return None, str(v.get("why") or "no part of it can be published")[:200], info
         fault = text_fault(v.get("text"), recent)
         if not fault:
             return {**v, "windows": wins, "model": model}, "", info
-        lib.log(f"  text refused ({fault}), again")
-        note = f"\n\nYour last text was refused: {fault}. Write another one."
+        lib.log(f"  text refused: {fault}")        # only the words are written again, the film is not sent a second time
+        w, _m = lib.gemini([{"text": f"{prompt}\n\nYou already watched the video. Seen: {v.get('seen')}. Your text was refused: {fault}.\n"
+                                     f"Your text:\n{v.get('text')}\n\nWrite it again without that. Answer with one JSON object with the key text only."}])
+        v["text"] = (w[0] if isinstance(w, list) and w else w).get("text") if isinstance(w, (dict, list)) else ""
     return None, "no good text after 3 tries", info
+
+
+def child_in(mp4, tmp):
+    """A second, separate look at the finished film: is there a child anywhere? Yes or not sure = the film is not posted."""
+    small = tmp / "check.mp4"
+    lib.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp4), "-an", "-vf", "fps=4,scale='if(gt(iw,ih),960,-2)':'if(gt(iw,ih),-2,960)'",
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-pix_fmt", "yuv420p", str(small)])
+    a, _ = lib.gemini([{"inline_data": {"mime_type": "video/mp4", "data": base64.b64encode(small.read_bytes()).decode()}},
+                       {"text": "Look at every person in this video, also the small ones far away, on a paddle board or in the water. Is any of them a child or "
+                                "a teenager, or could be one? Answer with one JSON object: {\"child\": true or false, \"where\": \"second and place, or empty\"}. "
+                                "When you are not sure, answer true."}], temperature=0.1)
+    a = a[0] if isinstance(a, list) and a else a
+    return "" if isinstance(a, dict) and a.get("child") is False else f"a child in the film ({(a or {}).get('where') if isinstance(a, dict) else a})"
 
 
 def cut(film, v, info, tmp):
@@ -291,6 +309,11 @@ def main():
                         lib.log(f"  not used: {why}")
                         continue
                     mp4, jpg, secs = cut(film, v, info, tmp)
+                    child = child_in(mp4, tmp)
+                    if child:
+                        reasons.append(f"{film['name']}: {child}")
+                        lib.log(f"  not used: {child}")
+                        continue
                     slug = f"gbp-{d:%y%m%d}-{part.lower()}{(m[2] or '').strip()}"
                     post = {"outing": outing, "summary": v["text"].strip(), "url": LINKS.get(v.get("kind"), LINKS["night"]), "action": "BOOK"}
                     if a.local:
@@ -314,5 +337,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except lib.QuotaGone as e:
-        lib.log(f"{e}: the next run tries again")
+    except (lib.QuotaGone, lib.Busy) as e:
+        lib.log(f"::warning::{e}: the next run tries again")
