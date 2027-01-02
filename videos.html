@@ -46,7 +46,7 @@ h1 em{font:italic 400 1.1em/.9 var(--it);letter-spacing:-.02em}
 .alt{padding:8px 12px;min-height:44px;border:0;background:none;color:var(--ink);font:500 16px/1.4 var(--sans);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}
 a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:12px}
 .go:focus-visible{border-radius:999px}
-.ask h1{font-size:clamp(30px,9.2vw,50px);line-height:1.02;max-width:none}
+.ask h1{font-size:clamp(28px,8.8vw,48px);line-height:1.02;max-width:none}
 .ask .day{color:var(--ink)}
 /* the videos */
 main.has{justify-content:flex-start}
@@ -87,7 +87,7 @@ h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
 .boat{left:auto;right:-30px;top:50%;height:min(100svh,900px);transform:translateY(-50%);--fade:linear-gradient(transparent,#000 22%,#000 72%,transparent 97%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
 .alt{padding-left:0}
 }
-@media(max-height:700px) and (max-width:859px){main{padding-top:16px;padding-bottom:12px}h1{margin-top:14px;font-size:42px}.day{margin-top:8px}.do{padding-top:33svh;gap:12px}.stars svg{width:36px;height:36px}.ask h1{font-size:min(9.2vw,35px)}.ask .do{padding-top:30svh}}
+@media(max-height:700px) and (max-width:859px){main{padding-top:16px;padding-bottom:12px}h1{margin-top:14px;font-size:42px}.day{margin-top:8px}.do{padding-top:33svh;gap:12px}.stars svg{width:36px;height:36px}.ask h1{font-size:min(8.8vw,33px)}.ask .do{padding-top:30svh}}
 </style>
 </head>
 <body>
@@ -104,22 +104,22 @@ h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
 <script>
 (function () {
   var W = {
-    en: { ask: "Tell us how it was,<br>then enjoy your <em>videos</em>", hope: "Hope you enjoyed it!", day: "Boat trip of ", rate: "Leave a Google review", then: "Then come back to this page.",
+    en: { ask: "Leave a review,<br>then watch your <em>videos</em>", hope: "Hope you enjoyed it, please let us know!", day: "Boat trip of ", rate: "Leave a Google review", then: "Then come back to this page.",
       enjoy: "Enjoy your <em>videos</em>", tap: "Tap a video to watch it or to save it on your phone.", save: "Save on my phone", close: "Close", prev: "Previous", next: "Next", video: "Video", photo: "Photo", soon: "Your videos are <em>coming</em>", later: "We are still choosing the best moments. Open this same link again a little later.",
       bad: "This link is not <em>complete</em>", again: "Open it again from our message, or write to us.", oops: "The videos did not <em>load</em>", retry: "Try again", help: "Write to us on WhatsApp" },
-    fr: { ask: "Votre avis d’abord,<br>vos <em>vidéos</em> juste après", hope: "On espère que ça vous a plu !", day: "Sortie en bateau du ", rate: "Laisser un avis Google", then: "Puis revenez sur cette page.",
+    fr: { ask: "Laissez un avis<br>et regardez vos <em>vidéos</em>", hope: "On espère que ça vous a plu, dites-le-nous !", day: "Sortie en bateau du ", rate: "Laisser un avis Google", then: "Puis revenez sur cette page.",
       enjoy: "Voici vos <em>vidéos</em>", tap: "Touchez une vidéo pour la regarder ou la garder sur votre téléphone.", save: "Garder sur mon téléphone", close: "Fermer", prev: "Précédente", next: "Suivante", video: "Vidéo", photo: "Photo", soon: "Vos vidéos <em>arrivent</em>", later: "Nous choisissons encore les meilleurs moments. Rouvrez ce même lien un peu plus tard.",
       bad: "Ce lien n’est pas <em>complet</em>", again: "Rouvrez-le depuis notre message, ou écrivez-nous.", oops: "Les vidéos n’ont pas <em>chargé</em>", retry: "Réessayer", help: "Nous écrire sur WhatsApp" },
-    pt: { ask: "Conte-nos como foi<br>e veja os seus <em>vídeos</em>", hope: "Esperamos que tenha gostado!", day: "Passeio de barco de ", rate: "Deixar avaliação no Google", then: "Depois volte a esta página.",
+    pt: { ask: "Deixe uma avaliação,<br>depois veja os <em>vídeos</em>", hope: "Esperamos que tenha gostado, conte-nos!", day: "Passeio de barco de ", rate: "Deixar avaliação no Google", then: "Depois volte a esta página.",
       enjoy: "Aqui estão os seus <em>vídeos</em>", tap: "Toque num vídeo para o ver ou guardar no telemóvel.", save: "Guardar no telemóvel", close: "Fechar", prev: "Anterior", next: "Seguinte", video: "Vídeo", photo: "Fotografia", soon: "Os seus vídeos estão a <em>chegar</em>", later: "Ainda estamos a escolher os melhores momentos. Volte a abrir esta ligação um pouco mais tarde.",
       bad: "Esta ligação não está <em>completa</em>", again: "Abra-a de novo a partir da nossa mensagem ou escreva-nos.", oops: "Os vídeos não <em>abriram</em>", retry: "Tentar de novo", help: "Escrever-nos no WhatsApp" },
-    es: { ask: "Cuéntenos qué tal<br>y vea sus <em>vídeos</em>", hope: "¡Esperamos que le haya gustado!", day: "Paseo en barco del ", rate: "Dejar una reseña en Google", then: "Después vuelva a esta página.",
+    es: { ask: "Deje una reseña<br>y vea sus <em>vídeos</em>", hope: "Esperamos que le haya gustado. ¡Díganos!", day: "Paseo en barco del ", rate: "Dejar una reseña en Google", then: "Después vuelva a esta página.",
       enjoy: "Aquí están sus <em>vídeos</em>", tap: "Toque un vídeo para verlo o guardarlo en su teléfono.", save: "Guardar en mi teléfono", close: "Cerrar", prev: "Anterior", next: "Siguiente", video: "Vídeo", photo: "Foto", soon: "Sus vídeos están en <em>camino</em>", later: "Aún estamos eligiendo los mejores momentos. Vuelva a abrir este mismo enlace un poco más tarde.",
       bad: "Este enlace no está <em>completo</em>", again: "Ábralo otra vez desde nuestro mensaje o escríbanos.", oops: "Los vídeos no se han <em>abierto</em>", retry: "Intentar de nuevo", help: "Escribirnos por WhatsApp" },
-    de: { ask: "Erst Ihre Bewertung,<br>dann Ihre <em>Videos</em>", hope: "Wir hoffen, es hat Ihnen gefallen!", day: "Bootstour am ", rate: "Auf Google bewerten", then: "Kommen Sie danach auf diese Seite zurück.",
+    de: { ask: "Erst bewerten,<br>dann <em>Videos</em> ansehen", hope: "Hat es Ihnen gefallen? Sagen Sie es uns!", day: "Bootstour am ", rate: "Auf Google bewerten", then: "Kommen Sie danach auf diese Seite zurück.",
       enjoy: "Hier sind Ihre <em>Videos</em>", tap: "Tippen Sie auf ein Video, um es anzusehen oder auf dem Handy zu speichern.", save: "Auf dem Handy speichern", close: "Schließen", prev: "Zurück", next: "Weiter", video: "Video", photo: "Foto", soon: "Ihre Videos kommen <em>bald</em>", later: "Wir suchen noch die besten Momente aus. Öffnen Sie diesen Link etwas später noch einmal.",
       bad: "Dieser Link ist nicht <em>vollständig</em>", again: "Öffnen Sie ihn noch einmal aus unserer Nachricht oder schreiben Sie uns.", oops: "Die Videos wurden nicht <em>geladen</em>", retry: "Noch einmal versuchen", help: "Uns auf WhatsApp schreiben" },
-    it: { ask: "Prima la recensione,<br>poi i vostri <em>video</em>", hope: "Speriamo vi sia piaciuto!", day: "Gita in barca di ", rate: "Recensiteci su Google", then: "Poi tornate su questa pagina.",
+    it: { ask: "Recensiteci,<br>poi guardate i <em>video</em>", hope: "Speriamo vi sia piaciuto, ditecelo!", day: "Gita in barca di ", rate: "Recensiteci su Google", then: "Poi tornate su questa pagina.",
       enjoy: "Ecco i vostri <em>video</em>", tap: "Toccate un video per guardarlo o salvarlo sul telefono.", save: "Salva sul telefono", close: "Chiudi", prev: "Precedente", next: "Successivo", video: "Video", photo: "Foto", soon: "I vostri video stanno <em>arrivando</em>", later: "Stiamo ancora scegliendo i momenti migliori. Riaprite questo stesso link un po’ più tardi.",
       bad: "Questo link non è <em>completo</em>", again: "Riapritelo dal nostro messaggio o scriveteci.", oops: "I video non si sono <em>aperti</em>", retry: "Riprova", help: "Scriveteci su WhatsApp" }
   };
