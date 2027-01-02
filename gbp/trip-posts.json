@@ -1,5 +1,5 @@
 {
- "_about": "Posts for the profile when the Journal has no fresh article (post.mjs --journal falls back to these, in order, each once). The photo is picked by post.mjs from gbp/ig-photos.json. Facts as in ig-auto/brand.json: no price, no long dash, max 5 guests, swimming on the Day Trip only.",
+ "_about": "Posts for the profile when the Journal has no fresh article (post.mjs --journal falls back to these, in order, each once). The photo is picked by post.mjs from gbp/ig-photos.json. Facts as in ig-auto/brand.json: no price, no long dash, max 5 guests, swimming on the Day Trip only. Captions: one short, simple line (Theo, 2 Jan 2027).",
  "posts": [
   {
    "id": "t1029-r02",
@@ -14,27 +14,27 @@
   {
    "id": "t1029-r08",
    "url": "https://chifbay.com/book-day",
-   "summary": "The swim stop. On the Day Trip we anchor in a quiet bay under the cliffs, you jump in, swim, or just stay on board with a drink and something to eat. 2h30 or 3h, leaving Funchal marina at 10:00 or 14:00. Swimming is part of the Day Trip only."
+   "summary": "The swim stop."
   },
   {
    "id": "t1029-r06",
    "url": "https://chifbay.com/experiences",
-   "summary": "Every trip comes with a 360 video of your time on board, filmed with our Insta360, so you can relive the cliffs, the swim and the ride back from any angle. Private boat trips in Madeira, skipper included."
+   "summary": "Under the cliffs of Cabo Girão."
   },
   {
    "id": "t1029-r07",
    "url": "https://chifbay.com/private-boat-tour-madeira",
-   "summary": "Salt in your hair on the way back to Funchal, with the south coast of Madeira on one side and the open Atlantic on the other. Private boat, your own group only, two skippers on board. Book a Day Trip or a Sunset Trip on our site."
+   "summary": "Salt in your hair, back to Funchal."
   },
   {
    "id": "t1029-r10",
    "url": "https://chifbay.com/book-day",
-   "summary": "Nobody wants to turn back yet. A day on our boat: Câmara de Lobos, the Cabo Girão cliffs, a swim stop, food and drinks on board. Up to 5 guests, leaving Funchal marina at 10:00 or 14:00."
+   "summary": "Nobody wants to turn back yet."
   },
   {
    "id": "t1029-r03",
    "url": "https://chifbay.com/sunset-cruise",
-   "summary": "No plans, just the sea. Our Sunset Trip leaves Funchal marina 1 h 30 to 2 h before the sun goes down, so the time moves through the year. 2h or 2h30 along the coast with drinks and snacks on board. Private, for your group only."
+   "summary": "No plans, just the sea."
   }
  ]
 }

@@ -27,11 +27,13 @@ eq(t.good_windows([[0, 50]], 60.0), [(0.0, 29.0)], "29 s at most")
 eq(t.good_windows([[0, 3], [2, 4], [10, 10.5]], 20.0), [], "under 5 s in all")
 eq(t.good_windows([[0, 4], [3, 9]], 20.0), [(0.0, 4.0), (4.0, 9.0)], "no second twice")
 eq(t.good_windows([["a", 3], None, [5]], 20.0), [], "broken answer")
-ok = "On Saturday afternoon the sea was flat and we stopped below the cliffs for a swim. " * 2
+ok = "Saturday swim below the cliffs."
 eq(t.text_fault(ok, []), "", "good text")
 for bad, why in [("Only €400. ", "a price"), ("Call +351 912 345 678. ", "a phone number"), ("So good! ", "an exclamation mark"), ("Sea — sky. ", "a long dash"),
                  ("A family of four. ", "words about who the guests are"), ("See chifbay.com. ", "a web address"), ("Up to 8 guests. ", "more than 5 guests"), ("#madeira ", "a hashtag"), ("On our Karnic R8S. ", "the model of the boat")]:
     eq(t.text_fault(bad + ok, []).split(" («")[0], why, bad)
-eq(t.text_fault(ok, [ok[:120]]), "the same opening as an older post", "repeated opening")
+eq(t.text_fault(ok, [ok]), "the same caption as an older post", "repeated caption")
+eq(t.text_fault(ok * 4, []), "124 characters", "one short line only")
+eq(t.text_fault("Madeira, 00:00.", []), "", "his own style")
 eq(t.spoken_day(dt.date(2027, 1, 2), "Afternoon"), "Saturday afternoon", "spoken day")
 print(f"{n} checks ok")

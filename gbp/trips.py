@@ -3,8 +3,8 @@
 
 The films land in Drive, usually the day after: PUBLISH / "Jan 2, 27" / "Jan 2, 27 Afternoon" (the booking Worker makes
 the folder, booking-api/trip-drive.js). For each trip folder that has a film and no post yet, this script picks the film,
-cuts it for Google (30 s at most, no sound: the songs are only allowed on Instagram), has Gemini look at it, writes the
-text, puts the files on the media store and leaves one JSON per post for `node gbp/post.mjs --file`.
+cuts it for Google (30 s at most, no sound: the songs are only allowed on Instagram), has Gemini look at it, writes a
+caption of one short line (Theo, 2 Jan 2027: « short and simple »), puts the files on the media store and leaves one JSON per post for `node gbp/post.mjs --file`.
 
   python3 gbp/trips.py --out DIR            at most one trip per run (--max N)
   python3 gbp/trips.py --out DIR --day 2026-12-31 --part Morning --local   try one trip, upload nothing, record nothing
@@ -120,21 +120,15 @@ Trip: {when}. Video length: {dur:.1f} s. The video has no sound.
    "focus_y": where its subject is, from 0 (top) to 1 (bottom).
 3. "kind": "day", "sunset", "sunrise" or "night", from the light you see.
 4. "seen": 2 to 5 things really visible in those windows, a few words each.
-5. "text": the post, in English, 200 to 480 characters, 2 short paragraphs.
-   - First paragraph: what happened on this trip, only things you can SEE in the windows. Say the day simply ("{spoken}").
-   - Second paragraph: one useful fact for someone choosing a trip, taken ONLY from the facts below, a different one from the
-     recent posts.
-   - Voice: "we", warm, plain, short sentences, like a small local crew. No hype, no "unforgettable", no "imagine", no question
-     as a first line, no hashtag, no emoji, no price, no phone number, no web address, no long dash, no exclamation mark.
-   - Never describe or name the guests (no age, origin, look). "Our guests" is enough. Never these words: child, kids, family,
-     couple, honeymoon, birthday, teenager, baby.
-   - Never promise wildlife or weather. Do not give the make or model of the boat: "our boat".
+5. "text": the caption, in English. ONE short line, 3 to 9 words, 60 characters at most. Simple words, the way a friend would
+   write under a photo. It names one thing you can SEE in the windows, or the moment of the day ("{spoken}").
+   The right tone: "Madeira, 00:00." / "Thursday morning swim." / "Lunch with this view." / "First jump of the day."
+   No selling, no facts about the trip, no list, no hype, no question, no hashtag, no emoji, no price, no phone number, no web
+   address, no long dash, no exclamation mark. Say nothing about who the guests are. Never these words: child, kids, family,
+   couple, honeymoon, birthday, teenager, baby. No place name unless you are sure of it, no make or model of the boat.
 6. "why": if no window can be kept, the reason in a few words, else "".
 
-Facts:
-{facts}
-
-Recent posts, do not repeat their openings or their fact:
+Recent captions, write a different one:
 {recent}
 
 Answer with one JSON object with exactly these keys: windows, still, focus_y, kind, seen, text, why."""
@@ -151,14 +145,13 @@ BAD_TEXT = [
 
 def text_fault(text, recent):
     t = (text or "").strip()
-    if not 120 <= len(t) <= 700:
+    if not 8 <= len(t) <= 70 or "\n" in t:
         return f"{len(t)} characters"
     for rx, what in BAD_TEXT:
         m = rx.search(t)
         if m:
             return f"{what} (« {m[0].strip()} »)"
-    start = t[:40].lower()
-    return "the same opening as an older post" if any(r[:40].lower() == start for r in recent) else ""
+    return "the same caption as an older post" if any(r.strip().lower() == t.lower() for r in recent) else ""
 
 
 def good_windows(raw, dur):
@@ -182,9 +175,7 @@ def look(film, when, spoken, recent, tmp):
     small = tmp / "small.mp4"
     lib.run(["ffmpeg", "-v", "error", "-y", *lib.drive_input(film["id"]), "-t", str(MAX_RAW_SECONDS), "-an", "-map_metadata", "-1",
              "-vf", "fps=6,scale='if(gt(iw,ih),640,-2)':'if(gt(iw,ih),-2,640)'", "-c:v", "libx264", "-preset", "veryfast", "-crf", "28", "-pix_fmt", "yuv420p", str(small)])
-    facts = lib.read_json(HERE.parent / "ig-auto" / "brand.json", {})["facts"]
-    facts = {k: v for k, v in facts.items() if k != "never_say"}
-    prompt = PROMPT.format(when=when, spoken=spoken, dur=info["dur"], max=MAX_LEN, facts=json.dumps(facts, ensure_ascii=False, indent=1),
+    prompt = PROMPT.format(when=when, spoken=spoken, dur=info["dur"], max=MAX_LEN,
                            recent="\n".join("- " + r for r in recent[:12]) or "- none")
     video = {"inline_data": {"mime_type": "video/mp4", "data": base64.b64encode(small.read_bytes()).decode()}}
     v, model = lib.gemini([video, {"text": prompt}])

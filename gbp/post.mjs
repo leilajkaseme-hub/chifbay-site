@@ -13,6 +13,7 @@
 //
 // Photos: the approved Instagram posts and stories, cut for Google (gbp/ig-photos.py), never the Journal hero and never
 // a raw trip photo. No long dashes (Theo's rule). One post a day at most.
+// Captions: one short, simple line (Theo, 2 Jan 2027: « dont make captions like that be short and simple »). Journal = its title.
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { existsSync, readFileSync } from "node:fs";
@@ -103,7 +104,7 @@ async function main() {
   if (args.includes("--journal")) {
     const d = JSON.parse(execFileSync("node", [join(SITE, "scripts", "gbp-draft.mjs"), "--json"], { encoding: "utf8" }));
     if (d.summary) {
-      body = { languageCode: "en", topicType: "STANDARD", summary: clean(d.summary), callToAction: { ...d.callToAction, url: tagged(d.callToAction.url) },
+      body = { languageCode: "en", topicType: "STANDARD", summary: clean(d.article?.title ?? d.summary), callToAction: { ...d.callToAction, url: tagged(d.callToAction.url) },
                media: [{ mediaFormat: "PHOTO", sourceUrl: igPhoto(d.summary) }] };
     } else {
       const t = tripPost();
