@@ -110,7 +110,8 @@ Trip: {when}. Video length: {dur:.1f} s. The video has no sound.
    a child or teenager who can be recognised; a skipper or crew member filmed up close; a swimsuit or bare body up close
    (from far, swimming or jumping, is fine); someone unwell, drunk, or in an awkward position; a phone screen, papers or
    anything that shows private data; a blurred, very dark or shaky shot; a black screen.
-2. "still": one second inside those windows that makes the best single photo (sharp, bright, tells what the trip is).
+2. "still": one second inside those windows that makes the best single photo (sharp, bright, tells what the trip is),
+   with no title, logo or web address written over the picture.
    "focus_y": where its subject is, from 0 (top) to 1 (bottom).
 3. "kind": "day", "sunset", "sunrise" or "night", from the light you see.
 4. "seen": 2 to 5 things really visible in those windows, a few words each.
@@ -121,7 +122,7 @@ Trip: {when}. Video length: {dur:.1f} s. The video has no sound.
    - Voice: "we", warm, plain, short sentences, like a small local crew. No hype, no "unforgettable", no "imagine", no question
      as a first line, no hashtag, no emoji, no price, no phone number, no web address, no long dash, no exclamation mark.
    - Never describe or name the guests (no age, origin, couple, family, look). "Our guests" is enough.
-   - Never promise wildlife or weather.
+   - Never promise wildlife or weather. Do not give the make or model of the boat: "our boat".
 6. "why": if no window can be kept, the reason in a few words, else "".
 
 Facts:
@@ -138,6 +139,7 @@ BAD_TEXT = [
     (re.compile(r"\b(unforgettable|imagine|hidden gem|breathtaking|magical|paradise|guarantee\w*|cheapest|unlimited|nestled|boasts?)\b", re.I), "a forbidden word"),
     (re.compile(r"\b(child|children|kids?|family|families|couple|honeymoon\w*|birthday|teenagers?|toddler|baby)\b", re.I), "words about who the guests are"),
     (re.compile(r"\b([6-9]|[1-9]\d)\s+(guests|people)\b", re.I), "more than 5 guests"),
+    (re.compile(r"\bkarnic\b|\bR8S\b", re.I), "the model of the boat"),
 ]
 
 
