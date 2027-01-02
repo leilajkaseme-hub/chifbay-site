@@ -255,6 +255,12 @@ h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
     }).catch(broken);
   }
   try { sessionStorage.removeItem("cb-back"); sessionStorage.removeItem("cb-gone"); } catch (e) {}
+  // Theo's test link, /v?<code>&new: this phone forgets the two reviews. « new » then leaves the address, so coming back from Google goes on.
+  if (q.has("new")) {
+    keep("");
+    try { steps.forEach(function (x) { localStorage.removeItem(x.key); }); } catch (e) {}
+    history.replaceState(null, "", location.pathname + location.search.replace(/&new(=[^&]*)?(?=&|$)/, ""));
+  }
   addEventListener("pageshow", function (e) { if (e.persisted && trip) draw(); });
   watch();
   load();
