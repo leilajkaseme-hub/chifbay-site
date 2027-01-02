@@ -505,6 +505,20 @@
     }
   }
 
+  // The same tap, counted in our own portal too, by source. Not on the pages of a
+  // guest who has already booked, and not "share this" links (wa.me without a number).
+  function countTap(kind) {
+    if (!CFG.PAGEVIEW_URL || /\/(booking-done|ticket|v|videos|review)(\.html)?$/.test(location.pathname)) return;
+    try {
+      if (localStorage.getItem("cb_self") === "1") return;
+    } catch (e) { /* private mode: count the tap */ }
+    try {
+      var payload = JSON.stringify({ k: kind, p: location.pathname });
+      if (navigator.sendBeacon) navigator.sendBeacon(CFG.PAGEVIEW_URL, new Blob([payload], { type: "text/plain" }));
+      else fetch(CFG.PAGEVIEW_URL, { method: "POST", mode: "no-cors", body: payload, keepalive: true });
+    } catch (e) { /* never let counting break the link */ }
+  }
+
   function tourFromHref(href) {
     for (var slug in TOUR_VALUE) {
       if (href.indexOf(slug) !== -1) return TOUR_VALUE[slug];
@@ -529,10 +543,11 @@
     }
     if (href.indexOf("wa.me/") !== -1 || href.indexOf("api.whatsapp.com") !== -1) {
       fire("contact_whatsapp", "Contact", { method: "whatsapp" });
+      if (/wa\.me\/\d|[?&]phone=/.test(href)) countTap("whatsapp");
       return;
     }
     if (href.indexOf("mailto:") === 0) { fire("contact_email", "Contact", { method: "email" }); return; }
-    if (href.indexOf("tel:") === 0) { fire("contact_phone", "Contact", { method: "phone" }); }
+    if (href.indexOf("tel:") === 0) { fire("contact_phone", "Contact", { method: "phone" }); countTap("tel"); }
   }
 
   function start() {
