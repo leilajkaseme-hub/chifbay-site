@@ -157,7 +157,13 @@ h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
   // the app. Still on the screen after 2.2 s = no Google Maps: the form in the browser. Same idea as automation/maps-links/rate.js.
   var ua = navigator.userAgent, iphone = (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && /Safari\//.test(ua);
   function keep(v) { try { if (v) sessionStorage.setItem("cb-try", v); else sessionStorage.removeItem("cb-try"); } catch (e) {} }
-  function link(step) { return iphone ? "https://www.google.com/maps/place//data=!4m3!3m2!1s" + step.app + "!12e1" : step.to; }
+  // Android: the same, the finger touches the address of the form in the app; no app = the form in the browser (spare page).
+  var android = /Android/.test(ua) && !/; wv\)/.test(ua), web = function (step) { return "https://search.google.com/local/writereview?placeid=" + step.form; };
+  function link(step) {
+    if (android) return web(step).replace("https", "intent").replace("/writereview?", "/writereview/mobile?") +
+      "#Intent;scheme=https;action=android.intent.action.VIEW;package=com.google.android.apps.maps;S.browser_fallback_url=" + encodeURIComponent(web(step)) + ";end";
+    return iphone ? "https://www.google.com/maps/place//data=!4m3!3m2!1s" + step.app + "!12e1" : step.to;
+  }
   function watch() {
     var was = "", step = next(), left = false, moving = false;
     try { was = sessionStorage.getItem("cb-try") || ""; } catch (e) {}
@@ -170,8 +176,8 @@ h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
     addEventListener("blur", function () { left = true; });
     setTimeout(function () {
       if (left || d.hidden || !step) return;
-      var form = step.form; back();
-      location.href = "https://search.google.com/local/writereview?placeid=" + form;
+      var form = web(step); back();
+      location.href = form;
     }, 2200);
   }
   function toGoogle(e) {
@@ -182,9 +188,13 @@ h1{grid-row:3;margin:0;font-size:clamp(64px,6.6vw,92px);max-width:6.4em}
       setTimeout(function () { location.replace(location.pathname + location.search.replace(/&_=\d+/, "") + "&_=" + Date.now()); }, 10);
       return;
     }
-    e.preventDefault();
+    if (!android) e.preventDefault();
     step.memory = true; done(step, true);
     if (step === steps[0]) send("google").catch(function () {});
+    if (android) { // the next step shows when the person is back
+      d.addEventListener("visibilitychange", function see() { if (!d.hidden) { d.removeEventListener("visibilitychange", see); draw(); } });
+      return;
+    }
     leave(step.to);
   }
   var play = '<svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="31" fill="#fff"/><path d="M25 20.5v21l17-10.5z" fill="#01213c"/></svg>';
