@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2027-01-01T21:16:26.732Z",
+  "updatedAt": "2027-01-02T07:16:31.873Z",
   "aggregate": {
     "rating": 5,
-    "count": 75,
-    "withComment": 62,
+    "count": 76,
+    "withComment": 63,
     "bySource": {
-      "google": 42,
+      "google": 43,
       "tripadvisor": 16,
       "getyourguide": 17
     }
@@ -54,6 +54,21 @@
       "photos": [],
       "reply": {
         "text": "Thank you so much, Chyna 🤩 We’re delighted you had such a wonderful time with us. What a beautiful way to end 2026!Wishing you all a wonderful New Year🎉\nThe team Chifbay⚓️"
+      }
+    },
+    {
+      "id": "google-acad24825fdcf4b1",
+      "source": "google",
+      "rating": 5,
+      "author": "Ângela Alves",
+      "country": "",
+      "countryFlag": "",
+      "date": "2026-12-25",
+      "text": "Super bom",
+      "translation": "Great!",
+      "photos": [],
+      "reply": {
+        "text": "Muito obrigado Ângela, foi um prazer ter-te a bordo"
       }
     },
     {
